@@ -1918,3 +1918,70 @@ document.getElementById("hs-apple-reset")
     tapApple
   );
 })();
+
+
+
+// ===== HeartSync Paipai Drum Animation =====
+(function () {
+  const apple = document.getElementById("apple-learning");
+  const paipai = document.getElementById("hs-apple-paipai");
+  const progress = document.getElementById("hs-apple-progress");
+
+  if (!apple || !paipai || !progress) return;
+
+  const folder = "assets/mascots/";
+
+  const poses = {
+    ready: "01_ready.png",
+    ap: "02_left_tap_AP.png",
+    ple: "03_right_tap_ple.png",
+    finish: "04_finish.png"
+  };
+
+  let finishTimer = null;
+
+  function showPose(name) {
+    paipai.src = folder + poses[name];
+  }
+
+  function resetPose() {
+    clearTimeout(finishTimer);
+    showPose("ready");
+  }
+
+  function updatePose() {
+    if (apple.hidden) return;
+
+    clearTimeout(finishTimer);
+
+    const message = progress.textContent;
+
+    if (message.includes("第一拍：AP")) {
+      showPose("ap");
+    } else if (message.includes("Apple 練習完成")) {
+      showPose("ple");
+
+      finishTimer = setTimeout(function () {
+        if (!apple.hidden &&
+            progress.textContent.includes("Apple 練習完成")) {
+          showPose("finish");
+        }
+      }, 550);
+    }
+  }
+
+  document.getElementById("hs-apple-drum")
+    ?.addEventListener("click", updatePose);
+
+  window.addEventListener(
+    "heartsync:drum-hit",
+    updatePose
+  );
+
+  document.getElementById("hs-apple-reset")
+    ?.addEventListener("click", resetPose);
+
+  document.getElementById("world-fruits-btn")
+    ?.addEventListener("click", resetPose);
+})();
+// ===== End Paipai Drum Animation =====
