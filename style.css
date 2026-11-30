@@ -3592,15 +3592,18 @@ background-size: 100% 100% !important;
 /* ===== HeartSync Visual Upgrade Step 11 ===== */
 /* 右側節奏知識卡美化 */
 
-#apple-learning .hs-apple-beat-card {
+
+#apple-learning .hs-apple-panel:nth-child(2) > .hs-apple-beat-card {
 
   box-sizing: border-box !important;
 
   width: min(100%, 265px) !important;
   min-height: 155px !important;
 
+
   margin: 0 auto !important;
   padding: 14px !important;
+  text-align: center !important;
 
   display: flex !important;
   flex-direction: column !important;
