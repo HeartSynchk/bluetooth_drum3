@@ -2069,6 +2069,30 @@ transparent 76%
 
 /* 桌面寬螢幕：拍拍、鼓、知識卡並排 */
 @media (min-width: 1200px) {
+    /* 微調右側區塊的上下距離 */
+  #apple-learning .hs-apple-panel:nth-child(2) {
+    row-gap: 14px !important;
+  }
+
+  /* 讓拍拍和按鈕更靠近一些 */
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-character {
+    gap: 10px !important;
+    align-self: start !important;
+  }
+
+  /* Watch 按鈕微微往上收 */
+  #apple-learning #hs-apple-watch {
+    justify-self: start !important;
+    margin-top: -8px !important;
+  }
+
+  /* 音訊模式也微微往上收 */
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-audio-choice {
+    justify-self: start !important;
+    margin-top: -6px !important;
+  }
 
   #apple-learning .hs-apple-panel:nth-child(2) {
     grid-template-columns:
