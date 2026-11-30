@@ -3128,3 +3128,69 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Visual Upgrade Step 3 ===== */
+
+
+/* ===== HeartSync Visual Upgrade Step 4 ===== */
+/* AP · ple 繪本風格音節設計 */
+
+@media (min-width: 1200px) {
+
+  /* 兩個音節之間保留分隔空間 */
+  #apple-learning .hs-apple-syllables {
+    gap: 38px !important;
+  }
+
+  /* 音節標籤的圓潤造型 */
+  #apple-learning .hs-apple-syllables span {
+    position: relative;
+    border-radius: 999px !important;
+
+    border: 2px solid rgba(255,255,255,0.9)
+      !important;
+
+    box-shadow:
+      0 6px 14px rgba(135, 84, 78, 0.09),
+      inset 0 2px 2px rgba(255,255,255,0.7)
+      !important;
+  }
+
+  /* AP：重音使用較明亮的粉紅 */
+  #apple-learning #hs-apple-ap {
+    background: linear-gradient(
+      145deg,
+      #FFF0F5,
+      #FFC9D9
+    ) !important;
+
+    color: #AD3F5C !important;
+  }
+
+  /* ple：輕音使用奶油蜜桃色 */
+  #apple-learning #hs-apple-ple {
+    background: linear-gradient(
+      145deg,
+      #FFF8EF,
+      #F5E1CD
+    ) !important;
+
+    color: #795449 !important;
+  }
+
+  /* 音節之間的小圓點 */
+  #apple-learning #hs-apple-ap::after {
+    content: "·";
+    position: absolute;
+    right: -27px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    color: #9B6555;
+    pointer-events: none;
+  }
+
+}
+
+/* ===== End Visual Upgrade Step 4 ===== */
