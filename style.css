@@ -3624,6 +3624,10 @@ background-size: 100% 100% !important;
   align-items: center;
   justify-content: center;
   gap: 12px;
+
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 #apple-learning .hs-apple-note-icon {
@@ -3652,7 +3656,7 @@ background-size: 100% 100% !important;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
-  text-align: left;
+  text-align: center;
 }
 
 #apple-learning .hs-apple-beat-title small {
@@ -3667,8 +3671,11 @@ background-size: 100% 100% !important;
 #apple-learning .hs-apple-beat-pill {
 
   display: block;
-  width: 100%;
+  width: fit-content;
+  min-width: 170px;
+  max-width: 100%;
   box-sizing: border-box;
+  margin: 0 auto;
 
   background: #FFF0DC;
   border-radius: 999px;
