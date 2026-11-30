@@ -3587,3 +3587,106 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Visual Upgrade Step 10 ===== */
+
+
+/* ===== HeartSync Visual Upgrade Step 11 ===== */
+/* 右側節奏知識卡美化 */
+
+#apple-learning .hs-apple-beat-card {
+
+  box-sizing: border-box !important;
+
+  width: min(100%, 265px) !important;
+  min-height: 155px !important;
+
+  margin: 0 auto !important;
+  padding: 14px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 12px !important;
+
+  background: #FFF9F3 !important;
+  border: 2px solid #F6DCC6 !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 5px 12px rgba(155,99,64,0.08) !important;
+}
+
+/* 上半部：音符和文字 */
+
+#apple-learning .hs-apple-beat-top {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#apple-learning .hs-apple-note-icon {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 56px;
+  width: 56px;
+  height: 62px;
+
+  background: #FFE8D9;
+  border-radius: 15px;
+
+  color: #713729;
+  font-size: 38px;
+  line-height: 1;
+}
+
+/* 四分音符標題 */
+
+#apple-learning .hs-apple-beat-title {
+
+  color: #80513F;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+
+#apple-learning .hs-apple-beat-title small {
+
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 下半部：AP - ple 節拍提示 */
+
+#apple-learning .hs-apple-beat-pill {
+
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  background: #FFF0DC;
+  border-radius: 999px;
+
+  padding: 8px 10px;
+
+  color: #754431;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#apple-learning .hs-apple-beat-pill strong {
+
+  color: #DE4160;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ===== End Visual Upgrade Step 11 ===== */
