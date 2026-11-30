@@ -1808,21 +1808,28 @@ document.getElementById("hs-apple-watch")
       progress.textContent = "準備播放 Apple 示範...";
 
       // 關閉音效時，仍可觀看視覺節奏
-      if (window.heartSyncSession?.sound === false) {
-        ap.classList.add("is-active");
 
-        demoTimers.push(setTimeout(function () {
-          ap.classList.remove("is-active");
-          ple.classList.add("is-active");
-        }, 800));
+if (window.heartSyncSession?.sound === false) {
+  ap.classList.add("is-active");
+  progress.textContent = "① AP：重拍";
 
-        demoTimers.push(setTimeout(function () {
-          stopAppleDemo();
-          progress.textContent = "示範完成！";
-        }, 800));
+  demoTimers.push(setTimeout(function () {
+    if (applePage.hidden) return;
 
-        return;
-      }
+    ap.classList.remove("is-active");
+    ple.classList.add("is-active");
+    progress.textContent = "② ple：輕拍";
+  }, 800));
+
+  demoTimers.push(setTimeout(function () {
+    if (applePage.hidden) return;
+
+    stopAppleDemo();
+    progress.textContent = "示範完成！";
+  }, 1600));
+
+  return;
+}
 
       // 依照 MP3 實際播放進度控制燈光
      
