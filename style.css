@@ -3690,3 +3690,14 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Visual Upgrade Step 11 ===== */
+
+
+/* ===== HeartSync Step 11 Icon Cleanup ===== */
+/* 移除舊版節奏知識卡的額外音符 */
+
+#apple-learning .hs-apple-beat-card::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* ===== End Step 11 Icon Cleanup ===== */
