@@ -3387,3 +3387,61 @@ background-size: 100% 100% !important;
 
 
 
+/* ===== HeartSync Step 7 Corrected ===== */
+/* Tap the Drum 粉紅色視覺引導 */
+
+#apple-learning .hs-apple-tap-banner {
+
+  display: table !important;
+  box-sizing: border-box !important;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 4px auto 8px !important;
+  padding: 12px 26px !important;
+
+  background: linear-gradient(
+    135deg,
+    #FF8298,
+    #EC5F7C
+  ) !important;
+
+  border: 2px solid #FFF5F6;
+  border-radius: 999px;
+
+  box-shadow:
+    0 6px 14px rgba(214, 96, 121, 0.20),
+    inset 0 2px 2px rgba(255,255,255,0.3);
+
+  color: #FFFFFF !important;
+
+  font-size: 19px !important;
+  font-weight: 700 !important;
+
+  line-height: 1.4;
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* 原本會隨敲鼓更新的提示文字 */
+
+#apple-learning #hs-apple-progress {
+
+  display: block !important;
+
+  margin: 4px auto 12px !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  color: #86665D !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+}
+
+/* ===== End Step 7 Corrected ===== */
