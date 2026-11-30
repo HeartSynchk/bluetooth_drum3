@@ -3001,3 +3001,92 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Visual Upgrade Step 2 ===== */
+
+
+/* ===== HeartSync Visual Upgrade Step 2 ===== */
+/* 繪本風格角色對話氣泡 */
+
+@media (min-width: 1200px) {
+
+  /* 心心：柔和粉紅對話氣泡 */
+  #apple-learning
+  .hs-apple-panel:first-child
+  .hs-apple-character > div {
+    position: relative !important;
+    overflow: visible !important;
+    background: linear-gradient(
+      145deg,
+      #FFF9FB,
+      #FFEAF2
+    ) !important;
+    border: 2px solid #EFB9CC !important;
+    border-radius: 28px 28px 28px 14px !important;
+    box-shadow:
+      0 7px 18px rgba(185, 104, 129, 0.10)
+      !important;
+  }
+
+  /* 心心氣泡的小尾巴 */
+  #apple-learning
+  .hs-apple-panel:first-child
+  .hs-apple-character > div::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 48%;
+    width: 16px;
+    height: 16px;
+    background: #FFF1F6;
+    border-left: 2px solid #EFB9CC;
+    border-bottom: 2px solid #EFB9CC;
+    transform: rotate(45deg);
+  }
+
+  /* 拍拍：溫暖奶油色對話氣泡 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-character > div {
+    position: relative !important;
+    overflow: visible !important;
+    background: linear-gradient(
+      145deg,
+      #FFFDF9,
+      #FFF0E3
+    ) !important;
+    border: 2px solid #EDC8AB !important;
+    border-radius: 28px !important;
+    box-shadow:
+      0 7px 18px rgba(169, 112, 79, 0.09)
+      !important;
+  }
+
+  /* 拍拍氣泡的小尾巴 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-character > div::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 40%;
+    width: 16px;
+    height: 16px;
+    background: #FFF0E3;
+    border-right: 2px solid #EDC8AB;
+    border-bottom: 2px solid #EDC8AB;
+    transform: rotate(45deg);
+  }
+
+  /* 拍拍文字改成溫暖棕色 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  .hs-apple-character strong {
+    color: #895A4B !important;
+  }
+
+  #apple-learning #hs-apple-rhythm-line {
+    color: #806354 !important;
+  }
+
+}
+
+/* ===== End Visual Upgrade Step 2 ===== */
