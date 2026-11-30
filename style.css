@@ -3090,3 +3090,41 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Visual Upgrade Step 2 ===== */
+
+
+/* ===== HeartSync Visual Upgrade Step 3 ===== */
+/* 互動鼓視覺精緻化 */
+
+@media (min-width: 1200px) {
+
+  /* 放大鼓圖片，不改變敲擊按鈕尺寸 */
+  #apple-learning #hs-apple-drum > img {
+    transform: scale(1.45) !important;
+    transform-origin: center center !important;
+
+    filter: drop-shadow(
+      0 9px 12px rgba(181, 91, 66, 0.18)
+    ) !important;
+  }
+
+  /* 尚未亮起的 LED：溫暖奶油色 */
+  #apple-learning
+  .hs-apple-led-ring circle:not(.is-on) {
+    fill: #E8D7C3 !important;
+    stroke: #FFF7EE !important;
+  }
+
+  /* 已亮起的 LED：金黃色光點 */
+  #apple-learning
+  .hs-apple-led-ring circle.is-on {
+    fill: #FFD16A !important;
+    stroke: #E5AE48 !important;
+
+    filter: drop-shadow(
+      0 0 4px rgba(255, 196, 75, 0.55)
+    ) !important;
+  }
+
+}
+
+/* ===== End Visual Upgrade Step 3 ===== */
