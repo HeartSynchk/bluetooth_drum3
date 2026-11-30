@@ -1921,67 +1921,95 @@ document.getElementById("hs-apple-reset")
 
 
 
-// ===== HeartSync Paipai Drum Animation =====
+
+/* ===== HeartSync Paipai Animation V2 ===== */
 (function () {
-  const apple = document.getElementById("apple-learning");
-  const paipai = document.getElementById("hs-apple-paipai");
+  const page = document.getElementById("apple-learning");
+  const panda = document.getElementById("hs-apple-paipai");
   const progress = document.getElementById("hs-apple-progress");
 
-  if (!apple || !paipai || !progress) return;
+  if (!page || !panda || !progress) return;
 
+  // 提前載入並解碼四張動作圖片
   const folder = "assets/mascots/";
-
-  const poses = {
+  const files = {
     ready: "01_ready.png",
     ap: "02_left_tap_AP.png",
     ple: "03_right_tap_ple.png",
     finish: "04_finish.png"
   };
 
+  const images = {};
+
+  Object.entries(files).forEach(([name, file]) => {
+    const image = new Image();
+    image.src = folder + file;
+    image.decode?.().catch(() => {});
+    images[name] = image;
+  });
+
   let finishTimer = null;
+  let lastMessage = "";
 
   function showPose(name) {
-    paipai.src = folder + poses[name];
-  }
+    const image = images[name];
+    if (!image) return;
 
-  function resetPose() {
-    clearTimeout(finishTimer);
-    showPose("ready");
-  }
-
-  function updatePose() {
-    if (apple.hidden) return;
-
-    clearTimeout(finishTimer);
-
-    const message = progress.textContent;
-
-    if (message.includes("第一拍：AP")) {
-      showPose("ap");
-    } else if (message.includes("Apple 練習完成")) {
-      showPose("ple");
-
-      finishTimer = setTimeout(function () {
-        if (!apple.hidden &&
-            progress.textContent.includes("Apple 練習完成")) {
-          showPose("finish");
-        }
-      }, 550);
+    if (panda.src !== image.src) {
+      panda.src = image.src;
     }
   }
 
-  document.getElementById("hs-apple-drum")
-    ?.addEventListener("click", updatePose);
+  // 直接跟隨原有敲鼓進度，不再增加敲鼓事件
+  function syncPose() {
+    if (page.hidden) return;
 
-  window.addEventListener(
-    "heartsync:drum-hit",
-    updatePose
-  );
+    const message = progress.textContent.trim();
+    if (message === lastMessage) return;
 
-  document.getElementById("hs-apple-reset")
-    ?.addEventListener("click", resetPose);
+    lastMessage = message;
+    clearTimeout(finishTimer);
 
-  document.getElementById("world-fruits-btn")
-    ?.addEventListener("click", resetPose);
+    if (message.includes("Apple 練習完成")) {
+      showPose("ple");
+
+      finishTimer = setTimeout(() => {
+        if (
+          !page.hidden &&
+          progress.textContent.includes("Apple 練習完成")
+        ) {
+          showPose("finish");
+        }
+      }, 260);
+
+    } else if (
+      message.includes("第一拍：AP") ||
+      message.includes("① AP")
+    ) {
+      showPose("ap");
+
+    } else if (message.includes("② ple")) {
+      showPose("ple");
+
+    } else if (
+      message.includes("點擊鼓面") ||
+      message.includes("示範完成") ||
+      message.includes("先看看") ||
+      message.includes("一起聽聽")
+    ) {
+      showPose("ready");
+    }
+  }
+
+  // 當原有遊戲更新拍數提示時，立即切換圖片
+  const observer = new MutationObserver(syncPose);
+
+  observer.observe(progress, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+
+  syncPose();
 })();
-// ===== End Paipai Drum Animation =====
+/* ===== End HeartSync Paipai Animation V2 ===== */
