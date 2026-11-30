@@ -1980,7 +1980,8 @@ document.getElementById("hs-apple-reset")
         ) {
           showPose("finish");
         }
-      }, 260);
+
+      }, 800);
 
     } else if (
       message.includes("第一拍：AP") ||
