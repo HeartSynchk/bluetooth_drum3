@@ -3194,3 +3194,81 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Visual Upgrade Step 4 ===== */
+
+
+
+/* ===== HeartSync Visual Upgrade Step 5 ===== */
+/* 音樂知識卡繪本風格 */
+
+@media (min-width: 1200px) {
+
+  /* 右側音樂知識卡 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-beat-card {
+
+    position: relative !important;
+    box-sizing: border-box !important;
+
+    min-height: 94px !important;
+    padding: 12px 10px 12px 48px !important;
+
+    background: linear-gradient(
+      145deg,
+      #FFFCF6,
+      #FFF0DB
+    ) !important;
+
+    border: 2px solid #F2D6AE !important;
+    border-radius: 23px !important;
+
+    box-shadow:
+      0 7px 16px rgba(166, 99, 54, 0.10),
+      inset 0 2px 0 rgba(255,255,255,0.85)
+      !important;
+
+    color: #775045 !important;
+    text-align: left !important;
+    line-height: 1.65 !important;
+
+  }
+
+  /* 左側小音符裝飾 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-beat-card::before {
+
+    content: "♪";
+
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 31px;
+    height: 39px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+      145deg,
+      #FFF2E3,
+      #FFE0C5
+    );
+
+    color: #A65C41;
+    font-size: 28px;
+    font-weight: 700;
+
+    box-shadow:
+      inset 0 0 0 1px #F4D5BC;
+
+    pointer-events: none;
+  }
+
+}
+
+/* ===== End Visual Upgrade Step 5 ===== */
