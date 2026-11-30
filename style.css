@@ -3453,4 +3453,55 @@ background-size: 100% 100% !important;
   white-space: nowrap;
 }
 
+
+/* ===== HeartSync Visual Upgrade Step 8 ===== */
+/* 鼓下方引導與聲音模式重新排列 */
+
+@media (min-width: 1200px) {
+
+  /* 右側三欄重新安排 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2) {
+
+    grid-template-areas:
+      "heading heading heading"
+      "syllables syllables syllables"
+      "panda drum beat"
+      "watch progress audio"
+      "guide guide guide" !important;
+
+    grid-template-rows:
+      auto auto minmax(230px, auto)
+      auto auto !important;
+  }
+
+  /* 粉紅色敲鼓提示置中於鼓下方 */
+  #apple-learning #hs-apple-progress {
+
+    justify-self: center !important;
+    align-self: center !important;
+
+    margin: 0 auto !important;
+  }
+
+  /* 聲音模式移到右側，垂直排列 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-audio-choice {
+
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+
+    align-items: stretch !important;
+    justify-self: center !important;
+
+    gap: 6px !important;
+    margin: 0 !important;
+  }
+
+}
+
+/* ===== End Visual Upgrade Step 8 ===== */
+
 /* ===== End Step 7 Position Fix ===== */
