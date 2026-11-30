@@ -2870,3 +2870,44 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Step 3 ===== */
+
+
+
+/* ===== HeartSync Visual Upgrade Step 1 ===== */
+/* 放大右側視覺主角 */
+
+@media (min-width: 1200px) {
+
+  /* 給角色和鼓保留合理的展示空間 */
+  #apple-learning .hs-apple-panel:nth-child(2) {
+    grid-template-rows:
+      auto auto minmax(230px, auto)
+      auto auto auto !important;
+  }
+
+  /* 拍拍展示區 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-character {
+    min-height: 230px !important;
+    gap: 4px !important;
+  }
+
+  /* 放大拍拍，保留完整身體 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-character img {
+    width: 142px !important;
+    height: 142px !important;
+    object-fit: contain !important;
+  }
+
+  /* 放大互動鼓與 LED 圓環 */
+  #apple-learning #hs-apple-drum {
+    width: 205px !important;
+    height: 205px !important;
+  }
+
+}
+
+/* ===== End Visual Upgrade Step 1 ===== */
