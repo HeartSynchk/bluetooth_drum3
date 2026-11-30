@@ -3505,3 +3505,38 @@ background-size: 100% 100% !important;
 /* ===== End Visual Upgrade Step 8 ===== */
 
 /* ===== End Step 7 Position Fix ===== */
+
+
+
+/* ===== HeartSync Visual Upgrade Step 9 ===== */
+/* Apple 音節教學說明 */
+
+#apple-learning .hs-apple-syllables {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  column-gap: 18px !important;
+  row-gap: 8px !important;
+}
+
+#apple-learning .hs-apple-syllable-explain {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  text-align: center !important;
+  color: #86513D !important;
+
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+#apple-learning .hs-apple-syllable-explain strong {
+  color: #D94D68;
+  font-weight: 800;
+}
+
+/* ===== End Visual Upgrade Step 9 ===== */
