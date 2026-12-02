@@ -1905,8 +1905,13 @@ progress.textContent = appleText("appleWatchBeatPle");
           stopAppleDemo();
 
 
+
 progress.textContent =
-  appleText("appleWatchDrumDone");
+  hits === 0
+    ? appleText("appleWatchDrumDone")
+    : hits === 1
+      ? appleText("appleProgressFirst")
+      : appleText("appleProgressDone");
         }, 1900));
 
         return;
