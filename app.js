@@ -276,7 +276,9 @@ worldComingSoon: 'Coming Soon',
 appleListenAgain: '🔊 Listen Again',
 appleWatchRhythm: '▶ ② Watch Rhythm',
 appleXinIntro: 'Listen to the word Apple with me!',
-      
+
+applePaipaiIntro: '♩ A quarter note is one beat! Watch me play two beats!',
+appleStarIntro: '星星：Welcome to the fruit world! Take your time and learn at your own pace.',
 appleHome: 'Home',
 appleMap: 'Learning Map',
 appleJourney: 'My Journey',
@@ -342,6 +344,7 @@ appleNext: 'Next →',
       value4Title: '安全信任',
       value4Body: `堅持使用安全無毒的硬體設計、低刺激的燈光防護模式，以及嚴格的個人資料隱私保護（匿名化處理與家長自主權），建立值得信任的產品體驗。`,
 
+appleStarIntro: '星星：歡迎來到水果世界！我們可以按照自己的速度慢慢學習。',
 appleSectionTitle: '發音與節奏',
 
 // 感官設定
@@ -410,7 +413,8 @@ appleStepListen: '🔊 ① 聽一聽',
 appleStepWatch: '♪ ② 看節奏',
 appleStepTap: '🥁 ③ 敲鼓',
 appleNext: '下一個 →',
-      
+
+applePaipaiIntro: '♩ 是四分音符，一個代表一拍！先看我敲兩拍！',     
 appleXinIntro: '我們一起聽聽 Apple 怎麼讀吧！',
     }
   };
@@ -1588,11 +1592,11 @@ english.textContent =
 
 
 rhythm.textContent =
-  "♩ 是四分音符，一個代表一拍！先看我敲兩拍！";
+  window.heartSyncTranslate("applePaipaiIntro");
 
-    star.textContent =
-      "星星：歡迎來到水果世界！" +
-      "我們可以按照自己的速度慢慢學習。";
+
+star.textContent =
+  window.heartSyncTranslate("appleStarIntro");
   }
 
   function openApple() {
