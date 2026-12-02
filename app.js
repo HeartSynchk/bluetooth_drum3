@@ -1533,8 +1533,9 @@ firstBeatTime = null;
     english.textContent =
       "我們一起聽聽 Apple 怎麼讀吧！";
 
-    rhythm.textContent =
-      "準備好就跟著我敲兩下吧！";
+
+rhythm.textContent =
+  "♩ 是四分音符，一個代表一拍！先看我敲兩拍！";
 
     star.textContent =
       "星星：歡迎來到水果世界！" +
