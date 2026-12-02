@@ -1620,7 +1620,22 @@ function appleText(key) {
 }
 
 
+
 function refreshAppleText() {
+
+  // 完成兩拍後，讓進度文字跟隨網站語言
+  if (
+    !applePage.hidden &&
+    hits >= getCurrentTotalBeats()
+  ) {
+    const translatedProgress =
+      appleText("appleProgressDone");
+
+    if (progress.textContent !== translatedProgress) {
+      progress.textContent = translatedProgress;
+    }
+  }
+
   if (appleDialogueState === "listen") {
     english.textContent =
       appleText("appleEnglishBreakdown");
