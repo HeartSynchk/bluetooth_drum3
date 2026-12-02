@@ -1340,10 +1340,16 @@ hitDisplay.textContent =
 const APPLE_LED_COUNT = 46;
 
 // ===== HeartSync Word Rhythm Settings =====
+
 const WORD_RHYTHMS = {
   apple: {
     beats: 2,
     syllables: ["AP", "ple"]
+  },
+
+  grape: {
+    beats: 1,
+    syllables: ["GRAPE"]
   },
 
   banana: {
@@ -1353,7 +1359,12 @@ const WORD_RHYTHMS = {
 };
 
 // 目前仍然教 Apple
-const APPLE_TOTAL_BEATS = WORD_RHYTHMS.apple.beats;
+
+let currentWord = "apple";
+
+function getCurrentTotalBeats() {
+  return WORD_RHYTHMS[currentWord].beats;
+}
 
   const svgNS = "http://www.w3.org/2000/svg";
 
@@ -1408,7 +1419,7 @@ const APPLE_TOTAL_BEATS = WORD_RHYTHMS.apple.beats;
   }
 
   // Apple 保留原本的呼叫方式
-  function updateAppleLedRing(totalBeats = APPLE_TOTAL_BEATS) {
+function updateAppleLedRing(totalBeats = getCurrentTotalBeats()) {
     updateWordLedRing(hits, totalBeats);
   }
   // ===== End 通用 LED 燈環 =====
@@ -1572,7 +1583,7 @@ rhythm.textContent =
 
 function tapApple() {
  
-  if (applePage.hidden || hits >= APPLE_TOTAL_BEATS) return;
+if (applePage.hidden || hits >= getCurrentTotalBeats()) return;
 
 
   // 孩子開始敲鼓時，停止示範
@@ -1627,7 +1638,8 @@ star.textContent =
     }
 
     
-if (hits === APPLE_TOTAL_BEATS) {
+
+if (hits === getCurrentTotalBeats()) {
 
       ple.classList.add("is-active");
 
