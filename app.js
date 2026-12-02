@@ -311,6 +311,8 @@ appleNext: 'Next →',
 appleWatchDrumDone: 'Demo complete! Now try tapping twice.',
 appleWatchVoicePreparing: 'Preparing the Apple rhythm demo...',
 
+appleWatchBeatAP: '① AP: Strong beat',
+appleWatchBeatPle: '② ple: Soft beat',
     },
 
     zh: {
@@ -445,6 +447,10 @@ appleXinIntro: '我們一起聽聽 Apple 怎麼讀吧！',
 
 appleWatchDrumDone: '示範完成！現在可以跟著敲兩下。',
 appleWatchVoicePreparing: '準備播放 Apple 節奏示範...',
+
+
+appleWatchBeatAP: '① AP：重拍',
+appleWatchBeatPle: '② ple：輕拍',
     }
   };
 
@@ -1864,7 +1870,8 @@ refreshAppleText();
           if (applePage.hidden) return;
 
           ap.classList.add("is-active");
-          progress.textContent = "① AP：重拍";
+         
+progress.textContent = appleText("appleWatchBeatAP");
 
           if (window.heartSyncSession?.sound === true) {
             playAppleBeat(true);
@@ -1878,7 +1885,8 @@ refreshAppleText();
           ap.classList.remove("is-active");
           ple.classList.add("is-active");
 
-          progress.textContent = "② ple：輕拍";
+
+progress.textContent = appleText("appleWatchBeatPle");
 
           if (window.heartSyncSession?.sound === true) {
             playAppleBeat(false);
