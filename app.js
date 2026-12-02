@@ -1652,6 +1652,22 @@ function refreshAppleText() {
     progress.textContent =
       appleText("appleProgressFirst");
   }
+  
+  // 0 拍時，讓準備提示跟隨語言切換
+  const currentAppleProgress =
+    progress.textContent.trim();
+
+  if (
+    !applePage.hidden &&
+    hits === 0 &&
+    (
+      currentAppleProgress === "點擊鼓面，開始第一拍" ||
+      currentAppleProgress === "Tap the drum to begin the first beat"
+    )
+  ) {
+    progress.textContent =
+      appleText("appleProgressStart");
+  }
   if (appleDialogueState === "listen") {
     english.textContent =
       appleText("appleEnglishBreakdown");
