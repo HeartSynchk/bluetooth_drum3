@@ -1772,9 +1772,6 @@ if (hits === 2 && firstBeatTime !== null) {
 rhythm.textContent =
   appleText("appleRhythmFirst");
 
-
-star.textContent =
-  "星星：你已經開始了！按照自己的速度就好。";
     }
 
     
