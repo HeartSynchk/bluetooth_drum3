@@ -3827,3 +3827,225 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End XingXing Pose Styling ===== */
+
+
+
+/* ===== HeartSync Apple Screen Fit V1 ===== */
+/* Desktop: fit the learning journey into one view */
+
+@media (min-width: 1200px) and (max-height: 1050px) {
+
+  /* Remove remaining outer spacing */
+  body:has(#apple-learning:not([hidden])) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(#apple-learning:not([hidden])) #play {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Full-height game layout */
+  #apple-learning {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 8px 14px 10px !important;
+  }
+
+  /* Compact navigation */
+  #apple-learning .hs-journey-header {
+    padding: 0 6px 5px !important;
+  }
+
+  #apple-learning .hs-journey-symbol {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  #apple-learning .hs-journey-logo {
+    font-size: 30px !important;
+  }
+
+  #apple-learning .hs-journey-links
+  > .hs-journey-nav-btn {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Compact progress bar */
+  #apple-learning .hs-apple-top {
+    padding: 5px 14px !important;
+    margin-bottom: 8px !important;
+    gap: 12px !important;
+  }
+
+  #apple-learning #apple-back {
+    padding: 8px 12px !important;
+    font-size: 16px !important;
+  }
+
+  #apple-learning .hs-apple-level {
+    font-size: 15px !important;
+  }
+
+  /* Equal-height learning panels */
+  #apple-learning .hs-apple-grid {
+    flex: 1 0 auto;
+    min-height: 0;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+
+  #apple-learning .hs-apple-panel {
+    padding: 10px 13px !important;
+  }
+
+  /* XinXin and English panel */
+  #apple-learning .hs-apple-panel:first-child
+  .hs-apple-character {
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+  #apple-learning .hs-apple-panel:first-child
+  .hs-apple-character img {
+    width: 82px !important;
+    height: 82px !important;
+  }
+
+  #apple-learning .hs-apple-panel:first-child
+  .hs-apple-character > div {
+    padding: 9px 12px !important;
+  }
+
+  /* Keep the apple fully visible */
+  #apple-learning .hs-apple-fruit {
+    margin: 5px auto !important;
+  }
+
+  #apple-learning #hs-apple-image {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: clamp(170px, 28dvh, 245px) !important;
+    object-fit: contain !important;
+  }
+
+  #apple-learning #hs-apple-listen {
+    min-height: 48px !important;
+    margin: 6px auto 0 !important;
+    padding: 9px 16px !important;
+    font-size: 16px !important;
+  }
+
+  /* Compact Rhythm panel */
+  #apple-learning .hs-apple-panel:nth-child(2) {
+    grid-template-rows:
+      auto auto minmax(160px, auto)
+      auto auto !important;
+    row-gap: 3px !important;
+    padding: 10px 12px !important;
+  }
+
+  #apple-learning .hs-apple-panel:nth-child(2) > h3 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+  }
+
+  #apple-learning .hs-apple-syllables {
+    margin: 0 auto !important;
+    row-gap: 2px !important;
+  }
+
+  #apple-learning .hs-apple-syllables span {
+    min-width: 90px !important;
+    height: 56px !important;
+    padding: 6px 14px !important;
+    font-size: 28px !important;
+  }
+
+  #apple-learning .hs-apple-syllable-explain {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* PaiPai and drum */
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-character {
+    min-height: 0 !important;
+  }
+
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-character > div {
+    padding: 7px 10px !important;
+  }
+
+  #apple-learning #hs-apple-rhythm-line {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-character img {
+    width: 110px !important;
+    height: 110px !important;
+  }
+
+  #apple-learning #hs-apple-drum {
+    width: 168px !important;
+    height: 168px !important;
+    margin: 0 auto !important;
+  }
+
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-beat-card {
+    min-height: 118px !important;
+    padding: 8px 10px !important;
+  }
+
+  /* Drum guidance */
+  #apple-learning #hs-apple-progress::before {
+    padding: 6px 15px !important;
+    margin-bottom: 3px !important;
+    font-size: 15px !important;
+  }
+
+  /* Star encouragement */
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-guide {
+    min-height: 60px !important;
+    padding: 3px 8px !important;
+    margin-top: 0 !important;
+  }
+
+  #apple-learning #hs-apple-xingxing {
+    width: 62px !important;
+    height: 62px !important;
+    flex-basis: 62px !important;
+  }
+
+  /* Bottom navigation */
+  #apple-learning .hs-apple-bottom-nav {
+    margin-top: 7px !important;
+    padding: 5px 10px !important;
+  }
+
+  #apple-learning .hs-apple-bottom-nav button {
+    min-height: 42px !important;
+    padding: 8px 12px !important;
+  }
+}
+
+/* ===== End Apple Screen Fit V1 ===== */
