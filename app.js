@@ -308,7 +308,7 @@ appleStepListen: '🔊 ① Listen',
 appleStepWatch: '♪ ② Watch Rhythm',
 appleStepTap: '🥁 ③ Tap',
 appleNext: 'Next →',
-
+appleWatchDrumDone: 'Demo complete! Now try tapping twice.',
 
 
     },
@@ -442,6 +442,8 @@ appleNext: '下一個 →',
 
 applePaipaiIntro: '♩ 是四分音符，一個代表一拍！先看我敲兩拍！',     
 appleXinIntro: '我們一起聽聽 Apple 怎麼讀吧！',
+
+appleWatchDrumDone: '示範完成！現在可以跟著敲兩下。',
     }
   };
 
@@ -1888,8 +1890,9 @@ refreshAppleText();
 
           stopAppleDemo();
 
-          progress.textContent =
-            "示範完成！現在可以跟著敲兩下。";
+
+progress.textContent =
+  appleText("appleWatchDrumDone");
         }, 1900));
 
         return;
