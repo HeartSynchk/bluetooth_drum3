@@ -1636,6 +1636,22 @@ function refreshAppleText() {
     }
   }
 
+  
+  // 第一拍完成后，切换语言时更新进度
+  const appleFirstProgressText =
+    progress.textContent.trim();
+
+  if (
+    !applePage.hidden &&
+    hits === 1 &&
+    (
+      appleFirstProgressText === "第一拍：AP" ||
+      appleFirstProgressText === "First beat: AP"
+    )
+  ) {
+    progress.textContent =
+      appleText("appleProgressFirst");
+  }
   if (appleDialogueState === "listen") {
     english.textContent =
       appleText("appleEnglishBreakdown");
@@ -1794,7 +1810,8 @@ if (hits === 2 && firstBeatTime !== null) {
     if (hits === 1) {
       ap.classList.add("is-active");
 
-      progress.textContent = "第一拍：AP";
+    
+progress.textContent = appleText("appleProgressFirst");
 
    
 
@@ -2224,8 +2241,10 @@ if (
       }, 800);
 
     } else if (
-      message.includes("第一拍：AP") ||
-      message.includes("① AP")
+
+message.includes("第一拍：AP") ||
+message.includes("First beat: AP") ||
+message.includes("① AP")
     ) {
       showPose("ap");
 
