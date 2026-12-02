@@ -273,6 +273,19 @@ worldShapes: 'Shapes',
 worldFamily: 'Family',
 
 worldComingSoon: 'Coming Soon',
+
+appleProgressStart: 'Tap the drum to begin the first beat',
+appleProgressFirst: 'First beat: AP',
+appleProgressDone: 'Apple practice completed!',
+appleEnglishIntro: "Let's listen to how Apple is pronounced!",
+appleEnglishBreakdown: 'Apple has two parts: AP and ple. AP is stressed.',
+appleRhythmIntro: 'Follow along and tap the drum twice when you are ready!',
+appleRhythmFirst: 'Boom! The first beat is done. Next comes ple.',
+appleRhythmDone: 'Boom boom! You completed both beats!',
+appleStarWelcome: 'Star: Welcome to the Fruit World! We can learn slowly at your own pace.',
+appleStarFirst: 'Star: We have started! Take your time with the next beat.',
+appleStarDone: 'Star: You completed this practice! Would you like to try again or keep exploring?',
+appleStarListen: 'Star: You can listen as many times as you like. There is no rush.'
 appleListenAgain: '🔊 Listen Again',
 appleWatchRhythm: '▶ ② Watch Rhythm',
 appleXinIntro: 'Listen to the word Apple with me!',
@@ -392,6 +405,19 @@ worldFood: '食物',
 worldShapes: '形狀',
 worldFamily: '家庭',
 worldComingSoon: '即將推出',
+
+appleProgressStart: '點擊鼓面，開始第一拍',
+appleProgressFirst: '第一拍：AP',
+appleProgressDone: 'Apple 練習完成！',
+appleEnglishIntro: '我們一起聽聽 Apple 怎麼讀吧！',
+appleEnglishBreakdown: 'Apple 分成 AP 和 ple，AP 讀得較重。',
+appleRhythmIntro: '準備好就跟著我敲兩下吧！',
+appleRhythmFirst: '咚！第一下完成了，接下來是 ple。',
+appleRhythmDone: '咚咚！兩下都敲完了！',
+appleStarWelcome: '星星：歡迎來到水果世界！我們可以按照自己的速度慢慢學習。',
+appleStarFirst: '星星：我們已經開始了！慢慢敲下一下。',
+appleStarDone: '星星：你完成了這次練習！想再試一次，還是繼續探索？',
+appleStarListen: '星星：可以多聽幾次，不用著急。'
 
 appleListenAgain: '🔊 再聽一次',
 appleWatchRhythm: '▶ ② 看節奏',
@@ -1570,6 +1596,66 @@ appleRhythmAudio.currentTime = 0;
   ple.classList.toggle("is-active", hits >= 2);
 }
 
+
+let appleDialogueState = "welcome";
+
+function appleText(key) {
+  return window.heartSyncTranslate
+    ? window.heartSyncTranslate(key)
+    : key;
+}
+
+function refreshAppleText() {
+
+
+appleDialogueState = "welcome";
+refreshAppleText();
+  
+  } else if (appleDialogueState === "first") {
+
+    english.textContent =
+      appleText("appleEnglishIntro");
+
+    rhythm.textContent =
+      appleText("appleRhythmFirst");
+
+    star.textContent =
+      appleText("appleStarFirst");
+
+  } else if (appleDialogueState === "done") {
+
+    english.textContent =
+      appleText("appleEnglishIntro");
+
+    rhythm.textContent =
+      appleText("appleRhythmDone");
+
+    star.textContent =
+      appleText("appleStarDone");
+
+  } else {
+
+    english.textContent =
+      appleText("appleEnglishIntro");
+
+    rhythm.textContent =
+      appleText("appleRhythmIntro");
+
+    star.textContent =
+      appleText("appleStarWelcome");
+  }
+}
+
+// 切換網站語言時，同步更新 Apple 動態對白
+const appleLanguageSelect =
+  document.getElementById("language-select");
+
+if (appleLanguageSelect) {
+  appleLanguageSelect.addEventListener(
+    "change",
+    refreshAppleText
+  );
+}
 function resetApple() {
   stopAppleDemo();
     hits = 0;
@@ -1641,8 +1727,12 @@ if (applePage.hidden || hits >= getCurrentTotalBeats()) return;
 // ===== Apple Rhythm Timing =====
 
 // 記錄第一拍時間
+
 if (hits === 1) {
-  firstBeatTime = performance.now();
+  ap.classList.add("is-active");
+
+  appleDialogueState = "first";
+  refreshAppleText();
 }
 
 // 計算兩拍之間的時間差
