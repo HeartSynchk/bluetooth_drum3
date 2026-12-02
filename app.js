@@ -1786,7 +1786,7 @@ document.getElementById("hs-apple-watch")
           if (window.heartSyncSession?.sound === true) {
             playAppleBeat(false);
           }
-        }, 320));
+        }, 900));
 
         // 示範完成
         demoTimers.push(setTimeout(function () {
@@ -1796,7 +1796,7 @@ document.getElementById("hs-apple-watch")
 
           progress.textContent =
             "示範完成！現在可以跟著敲兩下。";
-        }, 1650));
+        }, 1900));
 
         return;
       }
