@@ -1605,12 +1605,15 @@ function appleText(key) {
     : key;
 }
 
+
 function refreshAppleText() {
+  if (appleDialogueState === "listen") {
+    english.textContent =
+      appleText("appleEnglishBreakdown");
 
+    star.textContent =
+      appleText("appleStarListen");
 
-appleDialogueState = "welcome";
-refreshAppleText();
-  
   } else if (appleDialogueState === "first") {
 
     english.textContent =
