@@ -2439,11 +2439,13 @@ if (
         }, 1800);
       }
 
-    } else if (
-      message.includes("第一拍：AP") ||
-      message.includes("① AP")
-    ) {
-      setPose(star, poses.star.encourage);
+
+} else if (
+  message.includes("第一拍：AP") ||
+  message.includes("First beat: AP") ||
+  message.includes("① AP")
+) {
+  setPose(star, poses.star.encourage);
 
     } else if (message.includes("② ple")) {
       setPose(star, poses.star.cheer);
