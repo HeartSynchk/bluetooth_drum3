@@ -1613,17 +1613,17 @@ appleRhythmAudio.currentTime = 0;
 
 let appleDialogueState = "welcome";
 
+
 function appleText(key) {
   return window.heartSyncTranslate
     ? window.heartSyncTranslate(key)
     : key;
-  
+}
+
 function appleStarText(key) {
   return appleText(key)
     .replace(/^(?:星星|Star)\s*[:：]\s*/i, "");
 }
-}
-
 
 
 function refreshAppleText() {
