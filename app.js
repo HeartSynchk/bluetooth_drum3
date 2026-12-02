@@ -1795,7 +1795,8 @@ if (hits === getCurrentTotalBeats()) {
       ple.classList.add("is-active");
 
 
-progress.textContent = "Apple 練習完成！";
+
+progress.textContent = appleText("appleProgressDone");
 
 appleDialogueState = "done";
 refreshAppleText();
