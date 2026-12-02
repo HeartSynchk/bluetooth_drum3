@@ -2021,3 +2021,163 @@ document.getElementById("hs-apple-reset")
   syncPose();
 })();
 /* ===== End HeartSync Paipai Animation V2 ===== */
+
+
+
+/* ===== HeartSync XinXin & XingXing PNG Poses ===== */
+(function () {
+  const page = document.getElementById("apple-learning");
+  const xin = document.getElementById("hs-apple-xinxin");
+  const star = document.getElementById("hs-apple-xingxing");
+  const progress = document.getElementById("hs-apple-progress");
+  const listen = document.getElementById("hs-apple-listen");
+
+  if (!page || !xin || !star || !progress || !listen) return;
+
+  const folder = "assets/mascots/";
+
+  const poses = {
+    xin: {
+      ready: "XinXin_01_ready.png",
+      listen: "XinXin_02_listen.png",
+      speak: "XinXin_03_speak.png",
+      finish: "XinXin_04_finish.png"
+    },
+    star: {
+      ready: "xingxing01_ready.png",
+      encourage: "xingxing02_encourage.png",
+      cheer: "xingxing03_cheer.png",
+      finish: "xingxing04_finish.png"
+    }
+  };
+
+  // 預先載入圖片，減少首次切換延遲
+  Object.values(poses).forEach(group => {
+    Object.values(group).forEach(file => {
+      const img = new Image();
+      img.src = folder + file;
+      img.decode?.().catch(() => {});
+    });
+  });
+
+  let listenTimer = null;
+  let speakTimer = null;
+  let cheerTimer = null;
+  let lastMessage = "";
+
+  function setPose(element, file) {
+    const src = folder + file;
+    if (element.getAttribute("src") !== src) {
+      element.src = src;
+    }
+  }
+
+  function resetPoses() {
+    clearTimeout(listenTimer);
+    clearTimeout(speakTimer);
+    clearTimeout(cheerTimer);
+    setPose(xin, poses.xin.ready);
+    setPose(star, poses.star.ready);
+    lastMessage = "";
+  }
+
+  // 心心：傾聽 → 發音 → 回到準備
+  listen.addEventListener("click", function () {
+    if (page.hidden) return;
+
+    clearTimeout(listenTimer);
+    clearTimeout(speakTimer);
+
+    setPose(xin, poses.xin.listen);
+
+    listenTimer = setTimeout(() => {
+      if (!page.hidden) {
+        setPose(xin, poses.xin.speak);
+      }
+    }, 600);
+
+    speakTimer = setTimeout(() => {
+      if (page.hidden) return;
+
+      const finished = progress.textContent.includes(
+        "Apple 練習完成"
+      );
+
+      setPose(
+        xin,
+        finished ? poses.xin.finish : poses.xin.ready
+      );
+    }, 2100);
+  });
+
+  // 星星：跟隨 Apple 學習進度
+  function syncPoses() {
+    if (page.hidden) return;
+
+    const message = progress.textContent.trim();
+    if (message === lastMessage) return;
+
+    lastMessage = message;
+    clearTimeout(cheerTimer);
+
+    if (message.includes("Apple 練習完成")) {
+      clearTimeout(listenTimer);
+      clearTimeout(speakTimer);
+
+      setPose(xin, poses.xin.finish);
+      setPose(star, poses.star.cheer);
+
+      const reduced =
+        page.classList.contains("hs-apple-reduced") ||
+        window.matchMedia?.(
+          "(prefers-reduced-motion: reduce)"
+        )?.matches;
+
+      if (reduced) {
+        setPose(star, poses.star.finish);
+      } else {
+        cheerTimer = setTimeout(() => {
+          if (
+            !page.hidden &&
+            progress.textContent.includes("Apple 練習完成")
+          ) {
+            setPose(star, poses.star.finish);
+          }
+        }, 800);
+      }
+
+    } else if (
+      message.includes("第一拍：AP") ||
+      message.includes("① AP")
+    ) {
+      setPose(star, poses.star.encourage);
+
+    } else if (message.includes("② ple")) {
+      setPose(star, poses.star.cheer);
+
+    } else if (
+      message.includes("點擊鼓面") ||
+      message.includes("示範完成") ||
+      message.includes("先看看") ||
+      message.includes("一起聽聽")
+    ) {
+      setPose(star, poses.star.ready);
+    }
+  }
+
+  new MutationObserver(syncPoses).observe(progress, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+
+  document.getElementById("world-fruits-btn")
+    ?.addEventListener("click", resetPoses);
+
+  document.getElementById("hs-apple-reset")
+    ?.addEventListener("click", resetPoses);
+
+  document.getElementById("apple-back")
+    ?.addEventListener("click", resetPoses);
+})();
+/* ===== End XinXin & XingXing PNG Poses ===== */
