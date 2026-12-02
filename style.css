@@ -4149,3 +4149,44 @@ html:lang(zh) #apple-learning #hs-apple-progress::before {
 }
 
 /* ===== End Xinxin Name Label ===== */
+
+
+
+/* ===== Xingxing Golden Name Label ===== */
+
+#apple-learning .hs-apple-guide {
+  overflow: visible;
+}
+
+#apple-learning #hs-apple-star {
+  position: relative;
+  overflow: visible;
+  padding-top: 12px !important;
+}
+
+#apple-learning #hs-apple-star::before {
+  content: "星星";
+
+  position: absolute;
+  top: -20px;
+  left: 8px;
+
+  display: inline-block;
+  padding: 5px 13px;
+
+  background: #FFD65F;
+  color: #79501B;
+
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  z-index: 2;
+
+  box-shadow: 0 3px 8px rgba(180, 130, 40, 0.16);
+}
+
+/* ===== End Xingxing Name Label ===== */
