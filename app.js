@@ -1768,8 +1768,9 @@ if (hits === 2 && firstBeatTime !== null) {
       progress.textContent = "第一拍：AP";
 
    
+
 rhythm.textContent =
-  "咚！AP 是重拍。接著輕輕敲 ple！";
+  appleText("appleRhythmFirst");
 
 
 star.textContent =
