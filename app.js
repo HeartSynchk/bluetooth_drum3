@@ -1857,6 +1857,72 @@ if (!secondBeatPlayed && time >= 0.32) {
   // ===== End Watch Rhythm =====
 
 
+/* ===== PaiPai Quarter Note Voice ===== */
+
+const noteCard = applePage.querySelector(
+  ".hs-apple-beat-card"
+);
+
+if (noteCard && !document.getElementById("hs-apple-note-audio")) {
+  const noteButton = document.createElement("button");
+  noteButton.type = "button";
+  noteButton.id = "hs-apple-note-audio";
+
+  noteButton.style.cssText =
+    "display:block;margin:5px auto 0;" +
+    "padding:5px 12px;border-radius:12px;" +
+    "border:1px solid #E8C9A6;" +
+    "background:#FFF9F0;color:#76503D;" +
+    "font-size:13px;cursor:pointer;";
+
+  const languageSelect =
+    document.getElementById("language-select");
+
+  function updateNoteButton() {
+    noteButton.textContent =
+      languageSelect?.value === "zh"
+        ? "🔊 聽音符介紹"
+        : "🔊 Hear the Note";
+  }
+
+  updateNoteButton();
+  languageSelect?.addEventListener(
+    "change", updateNoteButton
+  );
+
+  noteButton.addEventListener("click", function () {
+    stopAppleDemo();
+
+    if (!("speechSynthesis" in window)) {
+      noteButton.textContent = "Voice unavailable";
+      return;
+    }
+
+    const chinese = languageSelect?.value === "zh";
+
+    const speech = new SpeechSynthesisUtterance(
+      chinese
+        ? "這是四分音符！在這個遊戲裡，" +
+          "一個四分音符代表一拍。" +
+          "Apple 有兩個音節，我們練習兩拍！"
+        : "This is a quarter note! " +
+          "In this game, it gets one beat. " +
+          "Apple has two syllables. " +
+          "Let's practice two beats!"
+    );
+
+    speech.lang = chinese ? "zh-TW" : "en-US";
+    speech.rate = 0.85;
+    speech.pitch = 1.05;
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+  });
+
+  noteCard.appendChild(noteButton);
+}
+
+/* ===== End PaiPai Quarter Note Voice ===== */
   // 網頁模擬敲鼓
   drum.addEventListener("click", tapApple);
 
