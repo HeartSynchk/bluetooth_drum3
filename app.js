@@ -1614,6 +1614,7 @@ appleRhythmAudio.currentTime = 0;
 let appleDialogueState = "welcome";
 
 
+
 function appleText(key) {
   return window.heartSyncTranslate
     ? window.heartSyncTranslate(key)
@@ -1678,18 +1679,18 @@ function refreshAppleText() {
       appleText("appleEnglishBreakdown");
 
     star.textContent =
-      appleText("appleStarListen");
+      appleStarText("appleStarListen")
 
   } else if (appleDialogueState === "first") {
 
     english.textContent =
-      appleText("appleEnglishIntro");
+      appleStarText("appleStarFirst")
 
     rhythm.textContent =
-      appleText("appleRhythmFirst");
+      appleStarText("appleStarDone")
 
     star.textContent =
-      appleText("appleStarFirst");
+      appleStarText("appleStarWelcome")
 
   } else if (appleDialogueState === "done") {
 
@@ -1754,8 +1755,7 @@ rhythm.textContent =
 
 
 star.textContent =
-  window.heartSyncTranslate("appleStarIntro");
-  }
+  appleStarText("appleStarIntro");
 
   function openApple() {
     worldPage.hidden = true;
