@@ -309,7 +309,7 @@ appleStepWatch: '♪ ② Watch Rhythm',
 appleStepTap: '🥁 ③ Tap',
 appleNext: 'Next →',
 appleWatchDrumDone: 'Demo complete! Now try tapping twice.',
-
+appleWatchVoicePreparing: 'Preparing the Apple rhythm demo...',
 
     },
 
@@ -444,6 +444,7 @@ applePaipaiIntro: '♩ 是四分音符，一個代表一拍！先看我敲兩拍
 appleXinIntro: '我們一起聽聽 Apple 怎麼讀吧！',
 
 appleWatchDrumDone: '示範完成！現在可以跟著敲兩下。',
+appleWatchVoicePreparing: '準備播放 Apple 節奏示範...',
     }
   };
 
@@ -1908,7 +1909,8 @@ progress.textContent =
       ap.classList.remove("is-active");
       ple.classList.remove("is-active");
 
-      progress.textContent = "準備播放 Apple 示範...";
+progress.textContent =
+  appleText("appleWatchVoicePreparing");
 
       // 關閉音效時，仍可觀看視覺節奏
 
