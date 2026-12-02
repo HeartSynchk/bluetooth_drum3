@@ -4087,3 +4087,18 @@ max-height: min(43dvh, 380px) !important;
 }
 
 /* ===== End Apple Screen Fit V1 ===== */
+
+
+/* ===== Apple Drum Label Language ===== */
+
+/* English */
+html:lang(en) #apple-learning #hs-apple-progress::before {
+  content: "🥁 Tap the Drum" !important;
+}
+
+/* 中文 */
+html:lang(zh) #apple-learning #hs-apple-progress::before {
+  content: "🥁 敲敲鼓" !important;
+}
+
+/* ===== End Apple Drum Label Language ===== */
