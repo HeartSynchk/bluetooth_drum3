@@ -4102,3 +4102,50 @@ html:lang(zh) #apple-learning #hs-apple-progress::before {
 }
 
 /* ===== End Apple Drum Label Language ===== */
+
+
+/* ===== Xinxin Pink Name Label ===== */
+
+#apple-learning
+.hs-apple-panel:first-child
+.hs-apple-character > div {
+  position: relative !important;
+  overflow: visible !important;
+  padding: 30px 14px 12px !important;
+}
+
+/* 心心：粉紅色浮動名字標籤 */
+#apple-learning
+.hs-apple-panel:first-child
+.hs-apple-character strong {
+  position: absolute !important;
+  top: -13px;
+  left: 12px;
+
+  display: inline-block;
+  padding: 5px 13px;
+
+  background: #F36F98;
+  color: #FFFFFF !important;
+
+  border-radius: 999px;
+
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+
+  white-space: nowrap;
+  z-index: 2;
+
+  transform: rotate(-3deg);
+
+  box-shadow:
+    0 3px 8px rgba(196, 91, 128, 0.18);
+}
+
+/* 對話只顯示學習內容 */
+#apple-learning #hs-apple-english-line {
+  margin: 0 !important;
+}
+
+/* ===== End Xinxin Name Label ===== */
