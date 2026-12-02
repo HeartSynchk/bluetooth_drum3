@@ -1679,56 +1679,7 @@ english.textContent =
     });
 
   
-/* ===== Apple Watch Rhythm Demo ===== */
 
-document.getElementById("hs-apple-watch")
-  .addEventListener("click", function () {
-
-    stopAppleDemo();
-
-    // 示範不計入孩子的敲鼓次數
-    ap.classList.remove("is-active");
-    ple.classList.remove("is-active");
-
-    progress.textContent = "先看看 AP 和 ple 的節奏！";
-
-    // 第一拍：AP
-    demoTimers.push(setTimeout(function () {
-      if (applePage.hidden) return;
-
-      ap.classList.add("is-active");
-      progress.textContent = "① AP：重拍";
-
-    }, 200));
-
-    // 第二拍：ple
-    demoTimers.push(setTimeout(function () {
-      if (applePage.hidden) return;
-
-      ap.classList.remove("is-active");
-      ple.classList.add("is-active");
-      progress.textContent = "② ple：輕拍";
-
-    }, 1200));
-
-    // 示範完成
-    demoTimers.push(setTimeout(function () {
-      if (applePage.hidden) return;
-
-      stopAppleDemo();
-
-      progress.textContent =
-        hits === 0
-          ? "示範完成！準備好就敲兩下吧！"
-          : hits === 1
-            ? "第一拍已完成，下一拍是 ple。"
-            : "Apple 練習完成！";
-
-    }, 2200));
-
-  });
-
-/* ===== End Watch Rhythm Demo ===== */
 
   
 
