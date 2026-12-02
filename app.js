@@ -275,6 +275,7 @@ worldFamily: 'Family',
 worldComingSoon: 'Coming Soon',
 appleListenAgain: '🔊 Listen Again',
 appleWatchRhythm: '▶ ② Watch Rhythm',
+appleXinIntro: 'Listen to the word Apple with me!',
       
 appleHome: 'Home',
 appleMap: 'Learning Map',
@@ -409,6 +410,8 @@ appleStepListen: '🔊 ① 聽一聽',
 appleStepWatch: '♪ ② 看節奏',
 appleStepTap: '🥁 ③ 敲鼓',
 appleNext: '下一個 →',
+      
+appleXinIntro: '我們一起聽聽 Apple 怎麼讀吧！',
     }
   };
 
@@ -1579,8 +1582,9 @@ firstBeatTime = null;
 
     progress.textContent = "點擊鼓面，開始第一拍";
 
-    english.textContent =
-      "我們一起聽聽 Apple 怎麼讀吧！";
+
+english.textContent =
+  window.heartSyncTranslate("appleXinIntro");
 
 
 rhythm.textContent =
