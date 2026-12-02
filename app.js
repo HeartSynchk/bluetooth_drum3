@@ -1616,11 +1616,13 @@ if (hits === 2 && firstBeatTime !== null) {
 
       progress.textContent = "第一拍：AP";
 
-      rhythm.textContent =
-        "咚！第一下完成了，接下來是 ple。";
+   
+rhythm.textContent =
+  "咚！AP 是重拍。接著輕輕敲 ple！";
 
-      star.textContent =
-        "星星：我們已經開始了！慢慢敲下一下。";
+
+star.textContent =
+  "星星：你已經開始了！按照自己的速度就好。";
     }
 
     
@@ -1630,12 +1632,14 @@ if (hits === APPLE_TOTAL_BEATS) {
 
       progress.textContent = "Apple 練習完成！";
 
-      rhythm.textContent =
-        "咚咚！兩下都敲完了！";
 
-      star.textContent =
-        "星星：你完成了這次練習！" +
-        "想再試一次，還是繼續探索？";
+rhythm.textContent =
+  "咚、嗒！AP 重、ple 輕，兩拍都完成了！";
+
+
+star.textContent =
+  "星星：你完成了一次練習！" +
+  "可以再玩一次，也可以繼續探索。";
     }
   }
 
@@ -1653,8 +1657,9 @@ if (hits === APPLE_TOTAL_BEATS) {
   // 心心：播放英文
   document.getElementById("hs-apple-listen")
     .addEventListener("click", function () {
-      english.textContent =
-        "Apple 分成 AP 和 ple，AP 讀得較重。";
+
+english.textContent =
+  "Apple 是蘋果的英文！聽一聽，也可以試著說一次。";
 
       star.textContent =
         "星星：可以多聽幾次，不用著急。";
