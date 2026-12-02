@@ -2175,16 +2175,24 @@ document.getElementById("hs-apple-reset")
     lastMessage = message;
     clearTimeout(finishTimer);
 
-    if (message.includes("Apple 練習完成")) {
+  
+if (
+  message.includes("Apple 練習完成") ||
+  message.includes("Apple practice completed")
+) {
       showPose("ple");
 
       finishTimer = setTimeout(() => {
-        if (
-          !page.hidden &&
-          progress.textContent.includes("Apple 練習完成")
-        ) {
-          showPose("finish");
-        }
+
+if (
+  !page.hidden &&
+  (
+    progress.textContent.includes("Apple 練習完成") ||
+    progress.textContent.includes("Apple practice completed")
+  )
+) {
+  showPose("finish");
+}
 
       }, 800);
 
