@@ -1943,7 +1943,9 @@ if (window.heartSyncSession?.sound === false) {
     if (applePage.hidden) return;
 
     stopAppleDemo();
-    progress.textContent = "示範完成！";
+
+progress.textContent =
+  appleText("appleWatchVoiceDone");
   }, 1600));
 
   return;
