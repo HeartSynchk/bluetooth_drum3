@@ -313,6 +313,9 @@ appleWatchVoicePreparing: 'Preparing the Apple rhythm demo...',
 
 appleWatchBeatAP: '① AP: Strong beat',
 appleWatchBeatPle: '② ple: Soft beat',
+
+
+appleWatchVoiceDone: 'Demo complete! Now try tapping twice at your own pace.',
     },
 
     zh: {
@@ -451,6 +454,8 @@ appleWatchVoicePreparing: '準備播放 Apple 節奏示範...',
 
 appleWatchBeatAP: '① AP：重拍',
 appleWatchBeatPle: '② ple：輕拍',
+
+appleWatchVoiceDone: '示範完成！現在可以按照自己的速度敲兩下。',
     }
   };
 
@@ -1990,11 +1995,12 @@ if (!secondBeatPlayed && time >= 0.32) {
       }
 
       // 音頻結束才結束示範
-      appleRhythmAudio.onended = function () {
-        stopAppleDemo();
-        progress.textContent =
-          "示範完成！現在可以慢慢敲兩下。";
-      };
+  
+appleRhythmAudio.onended = function () {
+  stopAppleDemo();
+  progress.textContent =
+    appleText("appleWatchVoiceDone");
+};
 
       // 從頭開始播放
       appleRhythmAudio.currentTime = 0;
