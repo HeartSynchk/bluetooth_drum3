@@ -3910,6 +3910,40 @@ background-size: 100% 100% !important;
     padding: 10px 13px !important;
   }
 
+  
+/* Balance the English learning panel */
+#apple-learning .hs-apple-panel:first-child {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  row-gap: 6px;
+}
+
+/* Centre the apple in the available space */
+#apple-learning .hs-apple-panel:first-child
+.hs-apple-fruit {
+  min-height: 0;
+  width: 100%;
+  margin: 0 auto !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make the apple more prominent */
+#apple-learning .hs-apple-panel:first-child
+#hs-apple-image {
+  max-height: min(36dvh, 315px) !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Keep Listen Again near the panel bottom */
+#apple-learning .hs-apple-panel:first-child
+#hs-apple-listen {
+  justify-self: center;
+  width: min(100%, 360px);
+  margin: 6px auto 0 !important;
+}
   /* XinXin and English panel */
   #apple-learning .hs-apple-panel:first-child
   .hs-apple-character {
