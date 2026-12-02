@@ -1707,6 +1707,8 @@ if (appleLanguageSelect) {
 function resetApple() {
   stopAppleDemo();
     hits = 0;
+  
+appleDialogueState = "welcome";
   updateAppleLedRing();
   
 firstBeatTime = null;
@@ -1718,7 +1720,8 @@ firstBeatTime = null;
     ple.classList.remove("is-active");
     drum.classList.remove("is-hit");
 
-    progress.textContent = "點擊鼓面，開始第一拍";
+
+progress.textContent = appleText("appleProgressStart");
 
 
 english.textContent =
@@ -2252,8 +2255,10 @@ message.includes("① AP")
       showPose("ple");
 
     } else if (
-      message.includes("點擊鼓面") ||
-      message.includes("示範完成") ||
+
+message.includes("點擊鼓面") ||
+message.includes("Tap the drum") ||
+message.includes("示範完成") ||
       message.includes("先看看") ||
       message.includes("一起聽聽")
     ) {
