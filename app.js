@@ -2185,11 +2185,22 @@ document.getElementById("hs-apple-reset")
   function syncPose() {
     if (page.hidden) return;
 
-    const message = progress.textContent.trim();
-    if (message === lastMessage) return;
 
-    lastMessage = message;
-    clearTimeout(finishTimer);
+const message = progress.textContent.trim();
+if (message === lastMessage) return;
+
+// 切換語言時，不重新播放完成動畫
+const isCompleted = (text) =>
+  text.includes("Apple 練習完成") ||
+  text.includes("Apple practice completed");
+
+if (isCompleted(message) && isCompleted(lastMessage)) {
+  lastMessage = message;
+  return;
+}
+
+lastMessage = message;
+clearTimeout(finishTimer);
 
   
 if (
@@ -2337,11 +2348,22 @@ const finished =
   function syncPoses() {
     if (page.hidden) return;
 
-    const message = progress.textContent.trim();
-    if (message === lastMessage) return;
 
-    lastMessage = message;
-    clearTimeout(cheerTimer);
+const message = progress.textContent.trim();
+if (message === lastMessage) return;
+
+// 切換語言時，保留已完成的角色姿勢
+const isCompleted = (text) =>
+  text.includes("Apple 練習完成") ||
+  text.includes("Apple practice completed");
+
+if (isCompleted(message) && isCompleted(lastMessage)) {
+  lastMessage = message;
+  return;
+}
+
+lastMessage = message;
+clearTimeout(cheerTimer);
 
 
 if (
