@@ -3932,7 +3932,7 @@ background-size: 100% 100% !important;
 /* Make the apple more prominent */
 #apple-learning .hs-apple-panel:first-child
 #hs-apple-image {
-  max-height: min(36dvh, 315px) !important;
+max-height: min(43dvh, 380px) !important;
   max-width: 100% !important;
   object-fit: contain !important;
 }
