@@ -1944,8 +1944,13 @@ if (window.heartSyncSession?.sound === false) {
 
     stopAppleDemo();
 
+
 progress.textContent =
-  appleText("appleWatchVoiceDone");
+  hits === 0
+    ? appleText("appleWatchVoiceDone")
+    : hits === 1
+      ? appleText("appleProgressFirst")
+      : appleText("appleProgressDone");
   }, 1600));
 
   return;
