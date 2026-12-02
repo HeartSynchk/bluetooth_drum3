@@ -272,7 +272,8 @@ worldFood: 'Food',
 worldShapes: 'Shapes',
 worldFamily: 'Family',
 worldComingSoon: 'Coming Soon'
-
+appleListenAgain: '🔊 Listen Again',
+appleWatchRhythm: '▶ ② Watch Rhythm',
 
 
 
@@ -368,10 +369,10 @@ worldNumbers: '數字',
 worldFood: '食物',
 worldShapes: '形狀',
 worldFamily: '家庭',
-worldComingSoon: '即將推出'
+worldComingSoon: '即將推出',
 
-
-
+appleListenAgain: '🔊 再聽一次',
+appleWatchRhythm: '▶ ② 看節奏',
 
     }
   };
