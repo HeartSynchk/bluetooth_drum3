@@ -1934,14 +1934,15 @@ progress.textContent =
 
 if (window.heartSyncSession?.sound === false) {
   ap.classList.add("is-active");
-  progress.textContent = "① AP：重拍";
 
+progress.textContent = appleText("appleWatchBeatAP");
   demoTimers.push(setTimeout(function () {
     if (applePage.hidden) return;
 
     ap.classList.remove("is-active");
     ple.classList.add("is-active");
-    progress.textContent = "② ple：輕拍";
+
+progress.textContent = appleText("appleWatchBeatPle");
   }, 800));
 
   demoTimers.push(setTimeout(function () {
@@ -1997,12 +1998,12 @@ if (!secondBeatPlayed && time >= 0.32) {
           time >= 0.32 && time < 0.63
         );
 
-        if (time >= 0.32) {
-          progress.textContent = "② ple：輕拍";
-        } else if (time >= 0.10) {
-          progress.textContent = "① AP：重拍";
-        }
 
+if (time >= 0.32) {
+  progress.textContent = appleText("appleWatchBeatPle");
+} else if (time >= 0.10) {
+  progress.textContent = appleText("appleWatchBeatAP");
+}
         requestAnimationFrame(syncAppleLights);
       }
 
