@@ -1780,16 +1780,12 @@ if (hits === getCurrentTotalBeats()) {
 
       ple.classList.add("is-active");
 
-      progress.textContent = "Apple 練習完成！";
 
+progress.textContent = "Apple 練習完成！";
 
-rhythm.textContent =
-  "咚、嗒！AP 重、ple 輕，兩拍都完成了！";
-
-
-star.textContent =
-  "星星：你完成了一次練習！" +
-  "可以再玩一次，也可以繼續探索。";
+appleDialogueState = "done";
+refreshAppleText();
+  
     }
   }
 
