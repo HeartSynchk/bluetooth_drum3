@@ -1804,11 +1804,9 @@ refreshAppleText();
   document.getElementById("hs-apple-listen")
     .addEventListener("click", function () {
 
-english.textContent =
-  "Apple 是蘋果的英文！聽一聽，也可以試著說一次。";
 
-      star.textContent =
-        "星星：可以多聽幾次，不用著急。";
+appleDialogueState = "listen";
+refreshAppleText();
 
       if ("speechSynthesis" in window) {
         speechSynthesis.cancel();
