@@ -3766,3 +3766,56 @@ background-size: 100% 100% !important;
 }
 
 /* ===== End Step 11 Icon Cleanup ===== */
+
+
+
+/* ===== XingXing: Clearer PNG Pose Changes ===== */
+
+#apple-learning .hs-apple-guide #hs-apple-xingxing {
+  width: 96px !important;
+  height: 96px !important;
+  flex: 0 0 96px !important;
+  object-fit: contain;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+/* 01 Ready */
+#apple-learning #hs-apple-xingxing[src$="xingxing01_ready.png"] {
+  transform: rotate(0deg) scale(1);
+}
+
+/* 02 Encourage */
+#apple-learning #hs-apple-xingxing[src$="xingxing02_encourage.png"] {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+/* 03 Cheer */
+#apple-learning #hs-apple-xingxing[src$="xingxing03_cheer.png"] {
+  transform: translateY(-8px) rotate(9deg) scale(1.12);
+}
+
+/* 04 Finish */
+#apple-learning #hs-apple-xingxing[src$="xingxing04_finish.png"] {
+  transform: rotate(15deg) scale(1.15);
+}
+
+@media (max-width: 700px) {
+  #apple-learning .hs-apple-guide #hs-apple-xingxing {
+    width: 72px !important;
+    height: 72px !important;
+    flex-basis: 72px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #apple-learning #hs-apple-xingxing {
+    transition: none !important;
+  }
+}
+
+#apple-learning.hs-apple-reduced #hs-apple-xingxing {
+  transition: none !important;
+}
+
+/* ===== End XingXing Pose Styling ===== */
