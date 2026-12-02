@@ -275,6 +275,23 @@ worldFamily: 'Family',
 worldComingSoon: 'Coming Soon',
 appleListenAgain: '🔊 Listen Again',
 appleWatchRhythm: '▶ ② Watch Rhythm',
+      
+appleHome: 'Home',
+appleMap: 'Learning Map',
+appleJourney: 'My Journey',
+appleFruit: '🍎 Fruits',
+appleLevel: 'Level 1 · Easy (Simple Beats)',
+appleQuarterNote: 'Quarter Note',
+appleOneBeat: '(1 beat)',
+appleBeatLabel: 'Beat:',
+appleDrumOnly: '🥁 Drum Only',
+appleVoiceDrum: '🍎 Voice + Drum',
+applePracticeAgain: 'Practice Again',
+applePrev: '← Previous',
+appleStepListen: '🔊 ① Listen',
+appleStepWatch: '♪ ② Watch Rhythm',
+appleStepTap: '🥁 ③ Tap',
+appleNext: 'Next →',
 
 
 
@@ -375,6 +392,23 @@ worldComingSoon: '即將推出',
 appleListenAgain: '🔊 再聽一次',
 appleWatchRhythm: '▶ ② 看節奏',
 
+      
+appleHome: '首頁',
+appleMap: '學習地圖',
+appleJourney: '我的旅程',
+appleFruit: '🍎 水果',
+appleLevel: '第 1 關 · 簡單節拍',
+appleQuarterNote: '四分音符',
+appleOneBeat: '（1拍）',
+appleBeatLabel: '節拍：',
+appleDrumOnly: '🥁 只有鼓聲',
+appleVoiceDrum: '🍎 發音＋鼓聲',
+applePracticeAgain: '再練習一次',
+applePrev: '← 上一個',
+appleStepListen: '🔊 ① 聽一聽',
+appleStepWatch: '♪ ② 看節奏',
+appleStepTap: '🥁 ③ 敲鼓',
+appleNext: '下一個 →',
     }
   };
 
