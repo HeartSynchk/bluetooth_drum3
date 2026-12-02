@@ -271,7 +271,8 @@ worldNumbers: 'Numbers',
 worldFood: 'Food',
 worldShapes: 'Shapes',
 worldFamily: 'Family',
-worldComingSoon: 'Coming Soon'
+
+worldComingSoon: 'Coming Soon',
 appleListenAgain: '🔊 Listen Again',
 appleWatchRhythm: '▶ ② Watch Rhythm',
 
