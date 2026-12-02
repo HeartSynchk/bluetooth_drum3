@@ -2143,7 +2143,7 @@ document.getElementById("hs-apple-reset")
           ) {
             setPose(star, poses.star.finish);
           }
-        }, 800);
+        }, 1800);
       }
 
     } else if (
