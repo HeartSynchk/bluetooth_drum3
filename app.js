@@ -2305,9 +2305,10 @@ if (
     speakTimer = setTimeout(() => {
       if (page.hidden) return;
 
-      const finished = progress.textContent.includes(
-        "Apple 練習完成"
-      );
+
+const finished =
+  progress.textContent.includes("Apple 練習完成") ||
+  progress.textContent.includes("Apple practice completed");
 
       setPose(
         xin,
@@ -2326,7 +2327,11 @@ if (
     lastMessage = message;
     clearTimeout(cheerTimer);
 
-    if (message.includes("Apple 練習完成")) {
+
+if (
+  message.includes("Apple 練習完成") ||
+  message.includes("Apple practice completed")
+) {
       clearTimeout(listenTimer);
       clearTimeout(speakTimer);
 
@@ -2343,12 +2348,16 @@ if (
         setPose(star, poses.star.finish);
       } else {
         cheerTimer = setTimeout(() => {
-          if (
-            !page.hidden &&
-            progress.textContent.includes("Apple 練習完成")
-          ) {
-            setPose(star, poses.star.finish);
-          }
+         
+if (
+  !page.hidden &&
+  (
+    progress.textContent.includes("Apple 練習完成") ||
+    progress.textContent.includes("Apple practice completed")
+  )
+) {
+  setPose(star, poses.star.finish);
+}
         }, 1800);
       }
 
