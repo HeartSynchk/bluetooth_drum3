@@ -3987,10 +3987,13 @@ background-size: 100% 100% !important;
     min-height: 0 !important;
   }
 
-  #apple-learning .hs-apple-panel:nth-child(2)
-  > .hs-apple-character > div {
-    padding: 7px 10px !important;
-  }
+
+#apple-learning .hs-apple-panel:nth-child(2)
+> .hs-apple-character > div {
+  min-height: 76px !important;
+  padding: 26px 10px 8px !important;
+  box-sizing: border-box !important;
+}
 
   #apple-learning #hs-apple-rhythm-line {
     font-size: 14px !important;
