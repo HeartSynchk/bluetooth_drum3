@@ -202,6 +202,7 @@ gameLoop();
       storyTitle: 'Our Story',
       storyPlaceholder: 'Coming Soon',
       
+appleSectionTitle: 'Pronunciation & Rhythm',
 vmvTitle: 'Our Vision, Mission & Core Values',
 
 visionTitle: 'Vision',
@@ -321,6 +322,7 @@ worldComingSoon: 'Coming Soon'
       value4Title: '安全信任',
       value4Body: `堅持使用安全無毒的硬體設計、低刺激的燈光防護模式，以及嚴格的個人資料隱私保護（匿名化處理與家長自主權），建立值得信任的產品體驗。`,
 
+appleSectionTitle: '發音與節奏',
 
 // 感官設定
 connectionTitle: '連接你的 HeartSync 電子鼓',
