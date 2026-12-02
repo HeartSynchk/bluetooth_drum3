@@ -285,7 +285,7 @@ appleRhythmDone: 'Boom boom! You completed both beats!',
 appleStarWelcome: 'Star: Welcome to the Fruit World! We can learn slowly at your own pace.',
 appleStarFirst: 'Star: We have started! Take your time with the next beat.',
 appleStarDone: 'Star: You completed this practice! Would you like to try again or keep exploring?',
-appleStarListen: 'Star: You can listen as many times as you like. There is no rush.'
+appleStarListen: 'Star: You can listen as many times as you like. There is no rush.',
 appleListenAgain: '🔊 Listen Again',
 appleWatchRhythm: '▶ ② Watch Rhythm',
 appleXinIntro: 'Listen to the word Apple with me!',
@@ -417,7 +417,7 @@ appleRhythmDone: '咚咚！兩下都敲完了！',
 appleStarWelcome: '星星：歡迎來到水果世界！我們可以按照自己的速度慢慢學習。',
 appleStarFirst: '星星：我們已經開始了！慢慢敲下一下。',
 appleStarDone: '星星：你完成了這次練習！想再試一次，還是繼續探索？',
-appleStarListen: '星星：可以多聽幾次，不用著急。'
+appleStarListen: '星星：可以多聽幾次，不用著急。',
 
 appleListenAgain: '🔊 再聽一次',
 appleWatchRhythm: '▶ ② 看節奏',
