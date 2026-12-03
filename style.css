@@ -2086,7 +2086,7 @@ body:has(#apple-learning:not([hidden])) #play {
   #apple-learning .hs-apple-panel:nth-child(2)
   > .hs-apple-character {
     gap: 10px !important;
-    align-self: start !important;
+align-self: center !important;
   }
 
   /* Watch 按鈕微微往上收 */
