@@ -1754,12 +1754,16 @@ rhythm.textContent =
   window.heartSyncTranslate("applePaipaiIntro");
 
 
+
 star.textContent =
   appleStarText("appleStarIntro");
+}
 
-  function openApple() {
-    worldPage.hidden = true;
-    applePage.hidden = false;
+// ===== 結束 resetApple =====
+
+function openApple() {
+  worldPage.hidden = true;
+  applePage.hidden = false;
 
     
     // 根據 Sensory Settings 切換 Apple 圖片
