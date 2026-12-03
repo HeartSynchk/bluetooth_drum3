@@ -1261,26 +1261,33 @@ display:block;
   <nav class="hs-journey-links"
        aria-label="Journey Navigation">
 
-    <a class="hs-journey-nav-btn" href="#home">
-      Home 首頁
-    </a>
 
-    <button
-      type="button"
-      class="hs-journey-nav-btn"
-      onclick="document.getElementById('apple-back').click()"
-    >
-      Learning Map 學習地圖
-    </button>
+<a class="hs-journey-nav-btn"
+   href="#home"
+   data-i18n="appleHome">
+  Home
+</a>
 
-    <button
-      type="button"
-      class="hs-journey-nav-btn"
-      disabled
-      title="My Journey 功能開發中"
-    >
-      My Journey 我的旅程
-    </button>
+
+<button
+  type="button"
+  class="hs-journey-nav-btn"
+  data-i18n="appleMap"
+  onclick="document.getElementById('apple-back').click()"
+>
+  Learning Map
+</button>
+    
+
+<button
+  type="button"
+  class="hs-journey-nav-btn"
+  data-i18n="appleJourney"
+  disabled
+  title="My Journey 功能開發中"
+>
+  My Journey
+</button>
 
   </nav>
 
