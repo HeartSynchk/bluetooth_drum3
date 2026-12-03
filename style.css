@@ -3987,7 +3987,7 @@ max-height: min(43dvh, 380px) !important;
   /* Compact Rhythm panel */
   #apple-learning .hs-apple-panel:nth-child(2) {
     grid-template-rows:
-      auto auto minmax(160px, auto)
+auto auto minmax(220px, 1fr)
       auto auto !important;
     row-gap: 3px !important;
     padding: 10px 12px !important;
