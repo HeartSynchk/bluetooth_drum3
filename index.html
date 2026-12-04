@@ -1884,38 +1884,127 @@ style="
 
 
 
-<!-- HeartSync Parents Area -->
-<section id="parents" style="
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 45px 25px;
-  background: #FFFFFF;
-  border-radius: 22px;
-  text-align: center;
-">
-  <h2 data-i18n="parentsTitle" style="color: #633F4E; font-size: 32px;">
-    Parents Area
-  </h2>
+<!-- ===== HeartSync Parents Area V1 ===== -->
 
-  <p data-i18n="parentsIntro" style="color: #80636B; font-size: 18px;">
-    Your child's learning journey, all in one place.
-  </p>
+<section id="parents" hidden
+         aria-labelledby="hs-parents-title">
 
-  <div style="
-    background: #F5E7DB;
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 16px;
-  ">
-    <h3 data-i18n="parentsComing" style="color: #633F4E;">
-      Coming Soon
+  <div class="hs-parents-hero">
+
+    <div class="hs-parents-brand">
+      ♡ HEARTSYNC
+    </div>
+
+    <h2 id="hs-parents-title"
+        data-i18n="parentsTitle">
+      Parents Area
+    </h2>
+
+    <h3 data-i18n="parentsMotto">
+      Every Word Can Become a Rhythm.
     </h3>
 
-    <p data-i18n="parentsMessage" style="color: #80636B;">
-      Learning progress and activity records will be available in the future.
+    <p data-i18n="parentsWelcome">
+      Create meaningful learning experiences
+      for your child, one word at a time.
     </p>
+
   </div>
+
+  <div class="hs-parents-grid">
+
+    <!-- Create a Learning Word -->
+
+    <article class="hs-parent-card hs-parent-create">
+
+      <div class="hs-parent-icon" aria-hidden="true">
+        📖
+      </div>
+
+      <h3 data-i18n="parentsCreateTitle">
+        Create a Learning Word
+      </h3>
+
+      <p data-i18n="parentsCreateDesc">
+        Turn English words into personalised
+        pronunciation and rhythm activities.
+      </p>
+
+      <button type="button"
+              id="hs-parent-create-btn"
+              data-i18n="parentsCreateButton"
+              disabled>
+        + Create a Word
+      </button>
+
+    </article>
+
+
+    <!-- My Word Library -->
+
+    <article class="hs-parent-card hs-parent-library">
+
+      <div class="hs-parent-icon" aria-hidden="true">
+        📚
+      </div>
+
+      <h3 data-i18n="parentsLibraryTitle">
+        My Word Library
+      </h3>
+
+      <p data-i18n="parentsLibraryDesc">
+        Manage, edit and explore your
+        personalised learning words.
+      </p>
+
+      <button type="button"
+              id="hs-parent-library-btn"
+              data-i18n="parentsLibraryButton"
+              disabled>
+        View My Words
+      </button>
+
+    </article>
+
+
+    <!-- Learning Journey -->
+
+    <article class="hs-parent-card hs-parent-journey">
+
+      <div class="hs-parent-card-top">
+
+        <div class="hs-parent-icon" aria-hidden="true">
+          ⭐
+        </div>
+
+        <span class="hs-parent-badge"
+              data-i18n="parentsComing">
+          Coming Soon
+        </span>
+
+      </div>
+
+      <h3 data-i18n="parentsJourneyTitle">
+        Learning Journey
+      </h3>
+
+      <p data-i18n="parentsJourneyDesc">
+        Discover your child's learning experiences
+        and celebrate their growth.
+      </p>
+
+    </article>
+
+  </div>
+
+  <div class="hs-parents-footer"
+       data-i18n="visionMotto">
+    Music Lights Brighter Tomorrows.
+  </div>
+
 </section>
+
+<!-- ===== End HeartSync Parents Area V1 ===== -->
 
   <script src="app.js"></script>
 </body>
