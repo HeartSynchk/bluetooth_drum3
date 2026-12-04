@@ -1683,6 +1683,21 @@ oscillator.stop(now + 0.20);
 }
 
 function stopAppleDemo() {
+  appleRhythmAudio.pause();
+  appleRhythmAudio.currentTime = 0;
+
+  demoTimers.forEach(clearTimeout);
+  demoTimers = [];
+
+  applePage.querySelectorAll(
+    ".hs-apple-syllables span"
+  ).forEach((span, index) => {
+    span.classList.toggle(
+      "is-active",
+      index < hits
+    );
+  });
+}
   
 // 停止音頻並回到開頭
 appleRhythmAudio.pause();
@@ -1712,7 +1727,50 @@ function appleStarText(key) {
     .replace(/^(?:星星|Star)\s*[:：]\s*/i, "");
 }
 
+function refreshCurrentWordText() {
+  const data = getCurrentWordData();
+  const total = getCurrentTotalBeats();
 
+  const zh =
+    document.getElementById("language-select")
+      ?.value === "zh";
+
+  english.textContent = zh
+    ? `${data.word} 有 ${total} 個音節。`
+    : `${data.word} has ${total} ${total === 1 ? "syllable" : "syllables"}.`;
+
+  if (hits >= total) {
+
+    progress.textContent = zh
+      ? `${data.word} 練習完成！`
+      : `${data.word} practice completed!`;
+
+    rhythm.textContent = zh
+      ? `你敲完 ${total} 拍了！`
+      : `You played ${total} ${total === 1 ? "beat" : "beats"}!`;
+
+    star.textContent =
+      appleStarText("appleStarDone");
+
+  } else {
+
+    progress.textContent = hits === 0
+      ? appleText("appleProgressStart")
+      : zh
+        ? `第 ${hits} 拍：${data.syllables[hits - 1]}`
+        : `Beat ${hits}: ${data.syllables[hits - 1]}`;
+
+    rhythm.textContent = zh
+      ? `下一拍是 ${data.syllables[hits]}。`
+      : `Next is ${data.syllables[hits]}.`;
+
+    star.textContent = appleStarText(
+      hits === 0
+        ? "appleStarWelcome"
+        : "appleStarFirst"
+    );
+  }
+}
 function refreshAppleText() {
 
   // 完成兩拍後，讓進度文字跟隨網站語言
@@ -1878,80 +1936,60 @@ function openApple() {
 
 
 function tapApple() {
- 
-if (applePage.hidden || hits >= getCurrentTotalBeats()) return;
+  const data = getCurrentWordData();
+  const totalBeats = getCurrentTotalBeats();
 
+  if (applePage.hidden || hits >= totalBeats) return;
 
-  // 孩子開始敲鼓時，停止示範
   stopAppleDemo();
 
+  hits++;
 
-    hits++;
+  // 更新 LED 燈環
   updateAppleLedRing();
-// ===== Apple Rhythm Timing =====
 
-// 記錄第一拍時間
+  // 更新音節進度
+  applePage.querySelectorAll(
+    ".hs-apple-syllables span"
+  ).forEach((span, index) => {
+    span.classList.toggle(
+      "is-active",
+      index < hits
+    );
+  });
 
-if (hits === 1) {
-  ap.classList.add("is-active");
+  // 鼓面光波
+  clearTimeout(lightTimer);
+  drum.classList.remove("is-hit");
 
-  appleDialogueState = "first";
-  refreshAppleText();
-}
+  void drum.offsetWidth;
 
-// 計算兩拍之間的時間差
-if (hits === 2 && firstBeatTime !== null) {
-  const beatGap = Math.round(
-    performance.now() - firstBeatTime
-  );
+  drum.classList.add("is-hit");
 
-  console.log(
-    "HeartSync Apple Beat Interval:",
-    beatGap,
-    "ms"
-  );
-}
-
-
-    // 每敲一下，鼓面出現一次柔和紅色光波
-    clearTimeout(lightTimer);
+  lightTimer = setTimeout(function () {
     drum.classList.remove("is-hit");
-    void drum.offsetWidth;
-    drum.classList.add("is-hit");
+  }, 400);
 
-    lightTimer = setTimeout(function () {
-      drum.classList.remove("is-hit");
-    }, 400);
-
-    if (hits === 1) {
-      ap.classList.add("is-active");
-
-    
-progress.textContent = appleText("appleProgressFirst");
-
-   
-
-rhythm.textContent =
-  appleText("appleRhythmFirst");
-
-    }
-
-    
-
-if (hits === getCurrentTotalBeats()) {
-
-      ple.classList.add("is-active");
-
-
-
-progress.textContent = appleText("appleProgressDone");
-
-appleDialogueState = "done";
-refreshAppleText();
-  
-    }
+  // 學習進度
+  if (hits === totalBeats) {
+    appleDialogueState = "done";
+  } else {
+    appleDialogueState = "first";
   }
 
+  if (currentWord === "apple") {
+    progress.textContent = appleText(
+      hits === totalBeats
+        ? "appleProgressDone"
+        : "appleProgressFirst"
+    );
+
+    refreshAppleText();
+
+  } else {
+    refreshCurrentWordText();
+  }
+}
   // Learning World → Apple
   fruitsBtn.addEventListener("click", openApple);
 
