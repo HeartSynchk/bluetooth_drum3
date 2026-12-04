@@ -4286,7 +4286,7 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
 @media (min-width: 1200px) and (max-height: 1050px) {
 
   #apple-learning #hs-apple-watch {
-    transform: translate(25px, -18px) !important;
+    transform: translate(35px, -18px) !important;
   }
 
 }
