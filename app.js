@@ -219,7 +219,7 @@ parentWordIntro: 'Every word is the beginning of a new adventure.',
 parentEnglishWord: 'English Word',
 parentSyllables: 'Syllables',
 
-parentSyllablesHint: 'Separate syllables with dots. Use capital letters for the stressed syllable.',
+parentSyllablesHint: 'Leave blank for an automatic suggestion, or separate syllables with dots. Capital letters mark the main stress.',
 
 parentGeneratePreview: 'Generate Preview',
 parentLearningPreview: 'LEARNING PREVIEW',
@@ -234,6 +234,25 @@ parentWordInvalid: 'Please enter one English word using letters only.',
 parentSyllablesInvalid: 'Please enter syllables separated by dots.',
 
 parentSyllablesMismatch: 'The syllables must match the spelling of the English word.',
+      // ===== Automatic Syllable Detection =====
+
+parentAutoLoading: 'Looking up pronunciation and syllables…',
+
+parentAutoSuggested: 'Suggested syllables. Please check the pronunciation and edit if needed.',
+
+parentAutoVariant: 'Suggested syllables for one pronunciation. Other pronunciations are possible; please review.',
+
+parentAutoManual: 'The dictionary suggests {n} beat(s), but the written division is uncertain. Please enter the syllables manually.',
+
+parentAutoManualStress: 'The dictionary suggests {n} beat(s), with main stress on beat {s}. Please enter and check the written syllables manually.',
+
+parentAutoManualVariant: 'This word has more than one possible syllable count or stress pattern. Please enter the syllables for your intended pronunciation.',
+
+parentAutoNotFound: 'This word is not in the pronunciation dictionary. You can still enter its syllables manually.',
+
+parentAutoUnavailable: 'The pronunciation dictionary could not be loaded. Please try again or enter syllables manually.',
+
+parentSpeechUnavailable: 'English speech could not be played on this device. Please check your browser speech settings.',
       contactTitle: 'Contact Us',
       contactIntro: "Have a question about HeartSync? We'd love to hear from you!",
       storyTitle: 'Our Story',
@@ -406,8 +425,7 @@ parentWordIntro: '每一個單詞，都是一段新冒險的開始。',
 
 parentEnglishWord: '英文單詞',
 parentSyllables: '音節',
-
-parentSyllablesHint: '請使用圓點分隔音節，並以大寫字母表示重音。',
+parentSyllablesHint: '留空即可自動建議音節，或使用圓點手動分隔音節。大寫字母代表主要重音。',
 
 parentGeneratePreview: '生成學習預覽',
 parentLearningPreview: '學習預覽',
@@ -422,6 +440,25 @@ parentWordInvalid: '請輸入一個只包含英文字母的單詞。',
 parentSyllablesInvalid: '請輸入音節，並使用圓點分隔。',
 
 parentSyllablesMismatch: '音節組合必須與英文單詞的拼寫一致。',
+      // ===== Automatic Syllable Detection =====
+
+parentAutoLoading: '正在查找發音及音節……',
+
+parentAutoSuggested: '以上為建議音節，請確認發音，並按需要修正。',
+
+parentAutoVariant: '以上為其中一種發音的音節建議，此詞可能有其他讀法，請確認。',
+
+parentAutoManual: '字典建議為 {n} 拍，但文字分段未能確定，請手動輸入音節。',
+
+parentAutoManualStress: '字典建議為 {n} 拍，主要重音在第 {s} 拍。請手動輸入並確認文字音節。',
+
+parentAutoManualVariant: '這個單詞有不同的音節數或重音讀法，請按所需發音手動輸入音節。',
+
+parentAutoNotFound: '發音字典未收錄此單詞，你仍然可以手動輸入音節。',
+
+parentAutoUnavailable: '未能載入發音字典，請再試一次或手動輸入音節。',
+
+parentSpeechUnavailable: '此裝置暫時無法播放英文發音，請檢查瀏覽器語音設定。',
       storyTitle: '我們的故事',
       storyPlaceholder: '即將推出',
       vmvTitle: '我們的願景、使命與核心價值',
@@ -3732,28 +3769,239 @@ updateLanguage();
   let previewData = null;
 
   let messageKey = "";
+let messageParams = {};
+
+let dictionaryPromise = null;
+
+let requestId = 0;
 
 
-  // ===== 中英文翻譯 =====
+// ===== 中英文翻譯 =====
 
-  function t(key) {
+function t(key) {
 
-    return window.heartSyncTranslate?.(key) ?? key;
+  return window.heartSyncTranslate?.(key) ?? key;
+
+}
+
+
+function showMessage(key, params = {}) {
+
+  messageKey = key;
+
+  messageParams = params;
+
+  let content = key ? t(key) : "";
+
+  for (const [name, value] of Object.entries(params)) {
+
+    content = content.replaceAll(
+      "{" + name + "}",
+      String(value)
+    );
 
   }
 
+  message.textContent = content;
 
-  function showMessage(key) {
+  message.style.color = [
+    "parentAutoLoading",
+    "parentAutoSuggested",
+    "parentAutoVariant"
+  ].includes(key) ? "#587C63" : "";
 
-    messageKey = key;
+}
 
-    message.textContent = key ? t(key) : "";
+
+// ===== 讀取 HeartSync 英文發音字典 =====
+
+function loadDictionary() {
+
+  if (!dictionaryPromise) {
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      12000
+    );
+
+    dictionaryPromise = fetch(
+      "./heartsync-word-dictionary.json",
+      { signal: controller.signal }
+    )
+
+    .then(response => {
+
+      if (!response.ok) {
+        throw new Error("Dictionary unavailable");
+      }
+
+      return response.json();
+
+    })
+
+    .then(data => {
+
+      if (
+        data.version !== 1 ||
+        !data.words ||
+        typeof data.words !== "object"
+      ) {
+        throw new Error("Invalid dictionary");
+      }
+
+      return data.words;
+
+    })
+
+    .catch(error => {
+
+      dictionaryPromise = null;
+
+      throw error;
+
+    })
+
+    .finally(() => clearTimeout(timeout));
 
   }
 
+  return dictionaryPromise;
+
+}
 
   // ===== 開啟自訂單詞頁面 =====
+// ===== HeartSync 自訂單詞英文發音 =====
 
+const listenBtn =
+  document.getElementById("hs-parent-preview-listen");
+
+const speechSupported =
+  "speechSynthesis" in window &&
+  "SpeechSynthesisUtterance" in window;
+
+let activeSpeech = null;
+
+
+// ===== 停止英文發音 =====
+
+function stopParentSpeech() {
+
+  if (activeSpeech) {
+
+    activeSpeech = null;
+
+    window.speechSynthesis.cancel();
+
+  }
+
+}
+
+
+// ===== 播放英文發音 =====
+
+if (listenBtn) {
+
+  listenBtn.addEventListener("click", () => {
+
+    if (
+      !previewData ||
+      !speechSupported ||
+      parents.hidden ||
+      createPanel.hidden
+    ) return;
+
+    stopParentSpeech();
+
+    try {
+
+      const speech =
+        new SpeechSynthesisUtterance(
+          previewData.word
+        );
+
+      speech.lang = "en-US";
+
+      speech.rate = 0.85;
+
+      speech.pitch = 1;
+
+      speech.volume = 1;
+
+
+      // ===== 優先選擇英文語音 =====
+
+      const voices =
+        window.speechSynthesis.getVoices();
+
+      const englishVoice =
+
+        voices.find(voice =>
+          /^en-US$/i.test(voice.lang) &&
+          voice.localService
+        )
+
+        ||
+
+        voices.find(voice =>
+          /^en-US$/i.test(voice.lang)
+        );
+
+      if (englishVoice) {
+
+        speech.voice = englishVoice;
+
+      }
+
+
+      activeSpeech = speech;
+
+
+      speech.onend = () => {
+
+        if (activeSpeech === speech) {
+
+          activeSpeech = null;
+
+        }
+
+      };
+
+
+      speech.onerror = (event) => {
+
+        if (activeSpeech !== speech) return;
+
+        activeSpeech = null;
+
+        if (
+          event.error !== "canceled" &&
+          event.error !== "interrupted"
+        ) {
+
+          showMessage("parentSpeechUnavailable");
+
+        }
+
+      };
+
+
+      window.speechSynthesis.speak(speech);
+
+    } catch (error) {
+
+      activeSpeech = null;
+
+      showMessage("parentSpeechUnavailable");
+
+    }
+
+  });
+
+}
+
+// ===== End 自訂單詞英文發音 =====
   createBtn.addEventListener("click", () => {
 
     hero.hidden = true;
@@ -3789,6 +4037,12 @@ updateLanguage();
   // ===== 顯示學習預覽 =====
 
   function renderPreview() {
+    if (listenBtn) {
+
+  listenBtn.disabled =
+    !previewData || !speechSupported;
+
+}
 
     if (!previewData) {
 
@@ -3874,121 +4128,273 @@ updateLanguage();
   }
 
 
-  // ===== 生成自訂單詞 =====
+ // ===== 生成自訂單詞 =====
 
-  form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    showMessage("");
+  const thisRequest = ++requestId;
 
-    previewData = null;
+  showMessage("");
 
-    preview.hidden = true;
+stopParentSpeech();
 
-    const word = wordInput.value.trim();
+previewData = null;
 
-    const syllables = syllablesInput.value
-      .trim()
-      .split(/[·.]/)
-      .map(part => part.trim());
+renderPreview();
 
-
-    // ===== 檢查英文單詞 =====
-
-    if (!/^[A-Za-z]+$/.test(word)) {
-
-      showMessage("parentWordInvalid");
-
-      return;
-
-    }
+  const word = wordInput.value.trim();
 
 
-    // ===== 檢查音節格式 =====
+  // ===== 檢查英文單詞 =====
 
-    if (
-      !syllables.length ||
-      syllables.some(
-        part => !/^[A-Za-z]+$/.test(part)
-      )
-    ) {
+  if (!/^[A-Za-z]+$/.test(word)) {
 
-      showMessage("parentSyllablesInvalid");
+    showMessage("parentWordInvalid");
 
-      return;
-
-    }
-
-
-    // ===== 確認拼寫一致 =====
-
-    if (
-      syllables.join("").toLowerCase() !==
-      word.toLowerCase()
-    ) {
-
-      showMessage("parentSyllablesMismatch");
-
-      return;
-
-    }
-
-
-    // ===== 建立學習資料 =====
-
-    previewData = {
-
-      word: word,
-
-      syllables: syllables,
-
-      totalBeats: syllables.length
-
-    };
-
-    renderPreview();
-
-  });
-
-
-  // ===== 修改內容後清除舊預覽 =====
-
-  function invalidatePreview() {
-
-    previewData = null;
-
-    preview.hidden = true;
-
-    showMessage("");
+    return;
 
   }
 
-  wordInput.addEventListener(
-    "input",
-    invalidatePreview
-  );
 
-  syllablesInput.addEventListener(
-    "input",
-    invalidatePreview
-  );
+  // ===== 自動識別音節及重音 =====
+
+  let syllableText = syllablesInput.value.trim();
+
+  let autoKey = "";
+
+  if (!syllableText) {
+
+    showMessage("parentAutoLoading");
+
+    let words;
+
+    try {
+
+      words = await loadDictionary();
+
+    } catch (error) {
+
+      if (
+        thisRequest === requestId &&
+        !parents.hidden &&
+        !createPanel.hidden
+      ) {
+        showMessage("parentAutoUnavailable");
+      }
+
+      return;
+
+    }
+
+    if (
+      thisRequest !== requestId ||
+      parents.hidden ||
+      createPanel.hidden
+    ) return;
 
 
-  // ===== 語言切換時更新預覽 =====
+    const lookup = word.toLowerCase();
 
-  languageSelect?.addEventListener("change", () => {
-
-    showMessage(messageKey);
-
-    renderPreview();
-
-  });
+    const entry =
+      Object.prototype.hasOwnProperty.call(
+        words,
+        lookup
+      ) ? words[lookup] : null;
 
 
-  // ===== 正式啟用建立單詞按鈕 =====
+    // ===== 字典未收錄 =====
 
-  createBtn.disabled = false;
+    if (!entry) {
+
+      showMessage("parentAutoNotFound");
+
+      return;
+
+    }
+
+
+    // ===== 取得音節及重音資料 =====
+
+    const [
+      count,
+      stress,
+      suggestion,
+      alternative
+    ] = entry;
+
+
+    // ===== 無法確定文字分段 =====
+
+    if (!suggestion) {
+
+      showMessage(
+        alternative
+          ? "parentAutoManualVariant"
+          : stress
+            ? "parentAutoManualStress"
+            : "parentAutoManual",
+
+        { n: count, s: stress }
+      );
+
+      return;
+
+    }
+
+
+    // ===== 自動填入音節 =====
+
+    syllableText = suggestion;
+
+    syllablesInput.value = suggestion;
+
+    autoKey = alternative
+      ? "parentAutoVariant"
+      : "parentAutoSuggested";
+
+  }
+
+
+  const syllables = syllableText
+
+    .split(/[·.]/)
+
+    .map(part => part.trim());
+
+
+  // ===== 檢查音節格式 =====
+
+  if (
+    !syllables.length ||
+    syllables.some(
+      part => !/^[A-Za-z]+$/.test(part)
+    )
+  ) {
+
+    showMessage("parentSyllablesInvalid");
+
+    return;
+
+  }
+
+
+  // ===== 確認拼寫一致 =====
+
+  if (
+    syllables.join("").toLowerCase() !==
+    word.toLowerCase()
+  ) {
+
+    showMessage("parentSyllablesMismatch");
+
+    return;
+
+  }
+
+
+  // ===== 建立學習資料 =====
+
+  previewData = {
+
+    word: word,
+
+    syllables: syllables,
+
+    totalBeats: syllables.length
+
+  };
+
+  renderPreview();
+
+  if (autoKey) {
+
+    showMessage(autoKey);
+
+  }
+
+});
+
+
+// ===== 修改內容後清除舊預覽 =====
+
+function invalidatePreview() {
+
+  requestId++;
+
+  previewData = null;
+
+  preview.hidden = true;
+
+  showMessage("");
+
+}
+
+
+// 更換單詞時清除舊音節
+
+wordInput.addEventListener("input", () => {
+
+  syllablesInput.value = "";
+
+  invalidatePreview();
+
+});
+
+
+// 保留家長手動修正音節功能
+
+syllablesInput.addEventListener(
+  "input",
+  invalidatePreview
+);
+
+
+// ===== 語言切換時更新預覽 =====
+
+languageSelect?.addEventListener("change", () => {
+
+  showMessage(messageKey, messageParams);
+
+  renderPreview();
+
+});
+
+
+// ===== 離開頁面時取消舊查詢 =====
+
+const panelObserver = new MutationObserver(() => {
+
+  if (parents.hidden || createPanel.hidden) {
+
+    requestId++;
+    stopParentSpeech();
+
+    if (messageKey === "parentAutoLoading") {
+
+      showMessage("");
+
+    }
+
+  }
+
+});
+
+panelObserver.observe(parents, {
+  attributes: true,
+  attributeFilter: ["hidden"]
+});
+
+panelObserver.observe(createPanel, {
+  attributes: true,
+  attributeFilter: ["hidden"]
+});
+
+
+// ===== 正式啟用建立單詞按鈕 =====
+
+createBtn.disabled = false;
 
 })();
 
