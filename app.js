@@ -203,6 +203,8 @@ gameLoop();
       storyPlaceholder: 'Coming Soon',
       
 appleSectionTitle: 'Pronunciation & Rhythm',
+      appleXinxinName: 'Xinxin',
+applePaipaiName: 'Paipai',
 vmvTitle: 'Our Vision, Mission & Core Values',
 
 visionTitle: 'Vision',
@@ -364,7 +366,8 @@ appleWatchVoiceDone: 'Demo complete! Now try tapping twice at your own pace.',
 
 appleStarIntro: '星星：歡迎來到水果世界！我們可以按照自己的速度慢慢學習。',
 appleSectionTitle: '發音與節奏',
-
+appleXinxinName: '心心',
+applePaipaiName: '拍拍',
 // 感官設定
 connectionTitle: '連接你的 HeartSync 電子鼓',
 connectionIntro: '連接你的電子鼓，或選擇不使用電子鼓繼續。',
