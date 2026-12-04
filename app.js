@@ -1752,16 +1752,157 @@ oscillator.stop(now + 0.20);
 
 // ===== HeartSync 通用學習流程 =====
 
-const wordOrder = [
-  "apple",
-  "grape",
-  "banana",
-  "peach",
-  "strawberry",
-  "pear",
-  "pineapple",
-  "watermelon"
+// ===== HeartSync 八大學習世界 =====
+
+const WORLD_COURSES = {
+  fruits: {
+    key: "worldFruits", icon: "🍎",
+    words: ["apple", "grape", "banana", "peach", "strawberry", "pear", "pineapple", "watermelon"]
+  },
+
+  transport: {
+    key: "worldTransport", icon: "🚂",
+    entries: [
+      ["Car", "汽車", "CAR", 0, "🚗"],
+      ["Taxi", "的士", "TAX i", 0, "🚕"],
+      ["Bicycle", "單車", "BI cy cle", 0, "🚲"],
+      ["Bus", "巴士", "BUS", 0, "🚌"],
+      ["Airplane", "飛機", "AIR plane", 0, "✈️"],
+      ["Train", "火車", "TRAIN", 0, "🚆"],
+      ["Boat", "船", "BOAT", 0, "⛵"],
+      ["Helicopter", "直升機", "HEL i cop ter", 0, "🚁"]
+    ]
+  },
+
+  animals: {
+    key: "worldAnimals", icon: "🐰",
+    entries: [
+      ["Cat", "貓", "CAT", 0, "🐱"],
+      ["Rabbit", "兔子", "RAB bit", 0, "🐰"],
+      ["Elephant", "大象", "EL e phant", 0, "🐘"],
+      ["Dog", "狗", "DOG", 0, "🐶"],
+      ["Monkey", "猴子", "MON key", 0, "🐵"],
+      ["Duck", "鴨", "DUCK", 0, "🦆"],
+      ["Tiger", "老虎", "TI ger", 0, "🐯"],
+      ["Butterfly", "蝴蝶", "BUT ter fly", 0, "🦋"]
+    ]
+  },
+
+  colors: {
+    key: "worldColors", icon: "🌈",
+    entries: [
+      ["Red", "紅色", "RED", 0, "#DF5959"],
+      ["Yellow", "黃色", "YEL low", 0, "#F0CD55"],
+      ["Purple", "紫色", "PUR ple", 0, "#A385C5"],
+      ["Blue", "藍色", "BLUE", 0, "#5596DB"],
+      ["Orange", "橙色", "OR ange", 0, "#EF9B48"],
+      ["Green", "綠色", "GREEN", 0, "#6BA879"],
+      ["Pink", "粉紅色", "PINK", 0, "#EBA0BB"],
+      ["Brown", "啡色", "BROWN", 0, "#96674C"]
+    ]
+  },
+
+  numbers: {
+    key: "worldNumbers", icon: "🔢",
+    entries: [
+      ["One", "一", "ONE", 0, "1"],
+      ["Two", "二", "TWO", 0, "2"],
+      ["Three", "三", "THREE", 0, "3"],
+      ["Four", "四", "FOUR", 0, "4"],
+      ["Five", "五", "FIVE", 0, "5"],
+      ["Six", "六", "SIX", 0, "6"],
+      ["Seven", "七", "SEV en", 0, "7"],
+      ["Eight", "八", "EIGHT", 0, "8"]
+    ]
+  },
+
+  food: {
+    key: "worldFood", icon: "🍞",
+    entries: [
+      ["Rice", "飯", "RICE", 0, "🍚"],
+      ["Sandwich", "三文治", "SAND wich", 0, "🥪"],
+      ["Noodles", "麵條", "NOO dles", 0, "🍜"],
+      ["Bread", "麵包", "BREAD", 0, "🍞"],
+      ["Pizza", "薄餅", "PIZ za", 0, "🍕"],
+      ["Milk", "牛奶", "MILK", 0, "🥛"],
+      ["Egg", "雞蛋", "EGG", 0, "🥚"],
+      ["Soup", "湯", "SOUP", 0, "🥣"]
+    ]
+  },
+
+  shapes: {
+    key: "worldShapes", icon: "🔺",
+    entries: [
+      ["Square", "正方形", "SQUARE", 0, "■"],
+      ["Circle", "圓形", "CIR cle", 0, "●"],
+      ["Triangle", "三角形", "TRI an gle", 0, "▲"],
+      ["Star", "星形", "STAR", 0, "★"],
+      ["Heart", "心形", "HEART", 0, "♥"],
+      ["Oval", "橢圓形", "O val", 0, "ellipse"],
+      ["Diamond", "菱形", "DIA mond", 0, "◆"],
+      ["Rectangle", "長方形", "REC tan gle", 0, "rectangle"]
+    ]
+  },
+
+  family: {
+    key: "worldFamily", icon: "🏡",
+    entries: [
+      ["Mother", "媽媽", "MOTH er", 0, "👩"],
+      ["Father", "爸爸", "FATH er", 0, "👨"],
+      ["Baby", "嬰兒", "BA by", 0, "👶"],
+      ["Sister", "姊妹", "SIS ter", 0, "👧"],
+      ["Brother", "兄弟", "BROTH er", 0, "👦"],
+      ["Grandma", "祖母／外婆", "GRAND ma", 0, "👵"],
+      ["Grandpa", "祖父／外公", "GRAND pa", 0, "👴"],
+      ["Family", "家庭", "FAM i ly", 0, "👪"]
+    ]
+  }
+};
+
+// ===== 自動建立音樂課程 =====
+
+const COURSE_PATTERNS = [
+  [1, 0.5, 0.5],
+  [0.5, 0.5, 1],
+  [0.5, 0.5, 0.5, 0.5]
 ];
+
+for (const [id, course] of Object.entries(WORLD_COURSES)) {
+  if (!course.entries) continue;
+
+  course.words = course.entries.map((entry, i) => {
+    const [word, meaning, syllables, stressIndex, symbol] = entry;
+
+    const key = id + "-" + word.toLowerCase();
+    const parts = syllables.split(" ");
+
+    const musicLevel = i < 3 ? 1 : i < 5 ? 2 : 3;
+
+    WORD_RHYTHMS[key] = {
+      word,
+      meaning,
+      syllables: parts,
+      stressIndex,
+      symbol,
+      beats: parts.length,
+      musicLevel,
+
+      ...(musicLevel === 2
+        ? { restBeats: 1 }
+        : {}),
+
+      ...(musicLevel === 3
+        ? { rhythmPattern: COURSE_PATTERNS[i - 5] }
+        : {})
+    };
+
+    return key;
+  });
+}
+
+let currentWorld = "fruits";
+
+let wordOrder = WORLD_COURSES.fruits.words;
 
 const wordImage = document.getElementById("hs-apple-image");
 const wordPrev = applePage.querySelector(".hs-step-prev");
@@ -1796,6 +1937,7 @@ function zh() {
 
 function visible() {
   return !applePage.hidden &&
+    !applePage.classList.contains("hs-memory-open") &&
     !document.getElementById("play").hidden;
 }
 
@@ -2227,23 +2369,111 @@ if (d.musicLevel === 3 && musicMode) {
       : "🔊 Hear the Notes";
   }
 }
-  const label = applePage.querySelector(
-    '[data-i18n="appleVoiceDrum"]'
-  );
+const course = WORLD_COURSES[currentWorld];
 
-  label.textContent = appleText("appleVoiceDrum")
-    .replace(
+document.getElementById("apple-back").textContent =
+  course.icon + " " + appleText(course.key);
+
+if (
+  currentWorld !== "fruits" &&
+  !hits && !reading && !demoMode
+) {
+  star.textContent = zh()
+    ? "慢慢來，按照自己的速度學習。"
+    : "Take your time and learn at your own pace.";
+}
+
+const label = applePage.querySelector(
+  '[data-i18n="appleVoiceDrum"]'
+);
+
+const voiceRadio = applePage.querySelector(
+  'input[name="hs-apple-sound"][value="both"]'
+);
+
+const canSync =
+  currentWord === "apple" ||
+  !!WORD_VOICE_CUES[currentWord];
+
+voiceRadio.disabled = !canSync;
+
+if (!canSync && voiceRadio.checked) {
+  applePage.querySelector(
+    'input[name="hs-apple-sound"][value="drum"]'
+  ).checked = true;
+}
+
+label.textContent = canSync
+  ? appleText("appleVoiceDrum").replace(
       "🍎",
-      currentWord === "grape"
-        ? "🍇"
-        : currentWord === "banana"
-          ? "🍌"
-          : "🍎"
-    );
+      ({ grape: "🍇", banana: "🍌" })[currentWord]
+        || course.icon
+    )
+  : zh()
+    ? "發音＋鼓聲（準備中）"
+    : "Voice + Drum (Soon)";
 }
 
 // ===== 通用水果圖片 =====
 
+  function coursePicture(d, review = false) {
+  if (d.picture) return d.picture;
+
+  if (!d.symbol) return d.word + ".jpg";
+
+  let art;
+
+  if (d.symbol.startsWith("#")) {
+
+    art = `<circle cx="160" cy="135" r="88"
+      fill="${d.symbol}"/>`;
+
+  } else if (d.symbol === "ellipse") {
+
+    art = `<ellipse cx="160" cy="135"
+      rx="105" ry="65" fill="#78A99A"/>`;
+
+  } else if (d.symbol === "rectangle") {
+
+    art = `<rect x="55" y="75"
+      width="210" height="120" fill="#78A99A"/>`;
+
+  } else {
+
+    art = `<text x="160" y="180"
+      text-anchor="middle" font-size="120"
+      fill="#78A99A">${d.symbol}</text>`;
+  }
+
+  const labels = review ? "" : `
+    <text x="160" y="265"
+      text-anchor="middle" font-size="36"
+      font-weight="bold" fill="#795449">
+      ${d.word}
+    </text>
+
+    <text x="160" y="305"
+      text-anchor="middle" font-size="23"
+      fill="#795449">
+      ${d.meaning}
+    </text>`;
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 320 ${review ? 280 : 340}"
+      font-family="Apple Color Emoji, Segoe UI Emoji, sans-serif">
+
+      <rect width="320" height="340"
+        rx="24" fill="#FFF8EF"/>
+
+      ${art}
+      ${labels}
+
+    </svg>`;
+
+  return "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(svg);
+}
 function renderWordPicture() {
   const d = getCurrentWordData();
 
@@ -2258,7 +2488,7 @@ function renderWordPicture() {
 
   } else {
 
-    wordImage.src = d.word + ".jpg";
+    wordImage.src = coursePicture(d);
 
   }
 
@@ -2679,8 +2909,20 @@ function watchCurrentWord() {
 
 // ===== 水果學習導航 =====
 
-fruitsBtn.addEventListener("click", () => {
-  currentWord = "apple";
+// ===== 通用學習世界入口 =====
+
+function openCourse(id) {
+  if (!memoryPanel.hidden) {
+    closeMemoryAdventure();
+  }
+
+  currentWorld = id;
+
+  wordOrder = WORLD_COURSES[id].words;
+
+  currentWord = wordOrder[0];
+
+  musicMode = false;
 
   worldPage.hidden = true;
   applePage.hidden = false;
@@ -2692,14 +2934,38 @@ fruitsBtn.addEventListener("click", () => {
 
   resetApple();
   applePage.scrollIntoView();
-});
+}
+
+for (const id of Object.keys(WORLD_COURSES)) {
+
+  const btn = document.getElementById(
+    "world-" + id + "-btn"
+  );
+
+  if (!btn) continue;
+
+  btn.disabled = false;
+
+  const badge = btn.querySelector(
+    '[data-i18n="worldComingSoon"]'
+  );
+
+  if (badge) {
+    badge.dataset.i18n = "worldAvailable";
+    badge.textContent = appleText("worldAvailable");
+  }
+
+  btn.addEventListener("click", () => {
+    openCourse(id);
+  });
+}
 
 wordPrev.addEventListener("click", () => {
   changeWord(-1);
 });
 
 wordNext.addEventListener("click", () => {
-  if (currentWord === "watermelon") {
+ if (currentWord === wordOrder[wordOrder.length - 1]) {
     openMemoryAdventure();
   } else {
     changeWord(1);
@@ -2965,9 +3231,9 @@ function renderMemory() {
   const q = memoryQuestions[memoryIndex];
   const fruit = q?.type === "fruit";
 
-  mem("memory-title").textContent = zh()
-    ? "水果記憶大冒險"
-    : "Fruits Memory Adventure";
+mem("memory-title").textContent =
+  appleText(WORLD_COURSES[currentWorld].key) +
+  (zh() ? "記憶大冒險" : " Memory Adventure");
 
   mem("memory-position").textContent = q
     ? `${memoryIndex + 1} / ${memoryQuestions.length}`
@@ -3029,7 +3295,7 @@ function renderMemory() {
         picture.className = "memory-picture";
 
         const img = document.createElement("img");
-        img.src = d.word + ".jpg";
+img.src = coursePicture(d, true);
         img.alt = d.word;
 
         picture.appendChild(img);
