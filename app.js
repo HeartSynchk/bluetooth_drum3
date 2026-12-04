@@ -224,7 +224,16 @@ parentSyllablesHint: 'Leave blank for an automatic suggestion, or separate sylla
 parentGeneratePreview: 'Generate Preview',
 parentLearningPreview: 'LEARNING PREVIEW',
 parentSaveWord: 'Save to My Word Library',
+      // ===== Custom Learning Activity =====
 
+parentTryWord: '▶ Try Learning Activity',
+
+parentCustomWorld: 'My Words',
+
+parentReturnToEditor: '← Back to Word Editor',
+parentCustomStressRequired: 'Please mark exactly one main stressed syllable using capital letters.',
+
+parentCustomStartFailed: 'Unable to open this learning activity. Please try again.',
 parentBeatCountOne: '{n} Beat',
 parentBeatCount: '{n} Beats',
 parentBeatLabel: 'Beat {n}',
@@ -430,6 +439,16 @@ parentSyllablesHint: '留空即可自動建議音節，或使用圓點手動分�
 parentGeneratePreview: '生成學習預覽',
 parentLearningPreview: '學習預覽',
 parentSaveWord: '儲存至我的單詞庫',
+      // ===== Custom Learning Activity =====
+
+parentTryWord: '▶ 試玩學習活動',
+
+parentCustomWorld: '我的單詞',
+
+parentReturnToEditor: '← 返回單詞編輯',
+      parentCustomStressRequired: '請使用大寫字母標示一個主要重音音節。',
+
+parentCustomStartFailed: '未能開啟學習活動，請再試一次。',
 
 parentBeatCountOne: '{n} 拍',
 parentBeatCount: '{n} 拍',
@@ -629,6 +648,7 @@ window.heartSyncTranslate = function (key) {
     
     // 離開 Play 時，隱藏 Apple 學習頁面
     if (pageId !== "play") {
+      window.heartSyncLeaveCustomCourse?.();
       const applePage = document.getElementById("apple-learning");
 
       if (applePage) {
@@ -639,7 +659,24 @@ window.heartSyncTranslate = function (key) {
 
     window.scrollTo(0, 0);
   }
+  
+// ===== HeartSync 共用頁面導航 =====
 
+window.heartSyncNavigate = function (pageId) {
+
+  if (!pageIds.includes(pageId)) return;
+
+  if (window.location.hash !== "#" + pageId) {
+
+    window.location.hash = pageId;
+
+  }
+
+  showPage(pageId);
+
+};
+
+// ===== End 共用頁面導航 =====
   document.querySelectorAll('nav a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function (event) {
       const pageId = link.getAttribute('href').substring(1);
@@ -1737,10 +1774,11 @@ function getCurrentTotalBeats() {
       )
     );
 
-    const lightMode =
-      window.heartSyncSession?.visual === "colourful"
-        ? "C"
-        : "G";
+ // ===== 使用獨立實體鼓燈光設定 =====
+
+const lightMode = document.querySelector(
+  'input[name="drum-light-mode"]:checked'
+)?.value === "colourful" ? "C" : "G";
 
     window.heartSyncSendDrumCommand?.(
       `SYNC:${completed}:${total}:${brightness}:${lightMode}`
@@ -2057,7 +2095,101 @@ for (const [id, course] of Object.entries(WORLD_COURSES)) {
 let currentWorld = "fruits";
 
 let wordOrder = WORLD_COURSES.fruits.words;
+// ===== HeartSync 自訂單詞課程資料 =====
 
+window.heartSyncRegisterCustomWord = function (data) {
+
+  const word = String(data?.word ?? "").trim();
+
+
+  // ===== 檢查單詞資料 =====
+
+  if (
+    !/^[A-Za-z]{1,60}$/.test(word) ||
+    !Array.isArray(data?.syllables) ||
+    !data.syllables.length
+  ) return null;
+
+
+  const syllables = data.syllables.map(part =>
+    String(part).trim()
+  );
+
+
+  // ===== 確認音節拼寫 =====
+
+  if (
+    syllables.some(
+      part => !/^[A-Za-z]+$/.test(part)
+    ) ||
+    syllables.join("").toLowerCase() !==
+      word.toLowerCase()
+  ) return null;
+
+
+  // ===== 識別主要重音 =====
+
+  const stressed = syllables.map((part, index) =>
+    part === part.toUpperCase() ? index : -1
+  ).filter(index => index !== -1);
+
+
+  if (
+    syllables.length > 1 &&
+    stressed.length !== 1
+  ) return null;
+
+
+  if (syllables.length === 1) {
+
+    syllables[0] = syllables[0].toUpperCase();
+
+  }
+
+
+  // ===== 建立自訂單詞課程 =====
+
+  const key = "custom-preview";
+
+  WORD_RHYTHMS[key] = {
+
+    word,
+
+    meaning: "",
+
+    beats: syllables.length,
+
+    syllables,
+
+    stressIndex: syllables.length === 1
+      ? 0
+      : stressed[0],
+
+    musicLevel: 1,
+
+    custom: true
+
+  };
+
+
+  // ===== 建立 My Words 學習世界 =====
+
+  WORLD_COURSES.custom = {
+
+    key: "parentCustomWorld",
+
+    icon: "📚",
+
+    words: [key]
+
+  };
+
+
+  return "custom";
+
+};
+
+// ===== End 自訂單詞課程資料 =====
 const wordImage = document.getElementById("hs-apple-image");
 const wordPrev = applePage.querySelector(".hs-step-prev");
 const wordNext = applePage.querySelector(".hs-step-next");
@@ -2611,7 +2743,26 @@ if (d.musicLevel === 3 && musicMode) {
 const course = WORLD_COURSES[currentWorld];
 
 document.getElementById("apple-back").textContent =
-  course.icon + " " + appleText(course.key);
+
+  currentWorld === "custom"
+
+    ? appleText("parentReturnToEditor")
+
+    : course.icon + " " + appleText(course.key);
+
+
+const mapButton = applePage.querySelector(
+  '[data-i18n="appleMap"]'
+);
+
+if (mapButton) {
+
+  mapButton.textContent =
+    currentWorld === "custom"
+      ? appleText("parentReturnToEditor")
+      : appleText("appleMap");
+
+}
 
 if (
   currentWorld !== "fruits" &&
@@ -2622,6 +2773,68 @@ if (
     : "Take your time and learn at your own pace.";
 }
 
+  // ===== HeartSync 自訂單詞角色對白 =====
+
+if (d.custom) {
+
+  // ===== 心心：英文音節及主要重音 =====
+
+  english.textContent = zh()
+
+    ? `${d.word} 有 ${n} 個音節：${list}。` +
+      (n > 1
+        ? `${d.syllables[d.stressIndex]} 讀得較重。`
+        : "")
+
+    : `${d.word} has ${n} ${n === 1 ? "syllable" : "syllables"}: ${list}.` +
+      (n > 1
+        ? ` ${d.syllables[d.stressIndex]} is stressed.`
+        : "");
+
+
+  // ===== 星星：陪伴式學習鼓勵 =====
+
+  if (demoMode) {
+
+    star.textContent = zh()
+      ? "一起看看拍拍怎樣演奏這個單詞吧！"
+      : "Let's watch Paipai play the rhythm!";
+
+  } else if (done) {
+
+    star.textContent = zh()
+      ? `你完成了 ${d.word} 的節奏練習！每一步都值得欣賞。`
+      : `You played the rhythm of ${d.word}! Every little step matters.`;
+
+  } else if (demoDone) {
+
+    star.textContent = zh()
+      ? "現在輪到你了，按照自己的速度慢慢敲吧！"
+      : "It's your turn now. Play at your own pace!";
+
+  } else if (reading) {
+
+    star.textContent = zh()
+      ? "你可以多聽幾次，不用着急。"
+      : "Listen as many times as you like. There is no rush.";
+
+  } else if (hits > 0) {
+
+    star.textContent = zh()
+      ? "很好呀！準備好時，再敲下一拍。"
+      : "Lovely! Tap the next beat when you are ready.";
+
+  } else {
+
+    star.textContent = zh()
+      ? "慢慢來，每一拍都是成長的一小步！"
+      : "Take your time. Every beat is a little step forward!";
+
+  }
+
+}
+
+// ===== End 自訂單詞角色對白 =====
 const label = applePage.querySelector(
   '[data-i18n="appleVoiceDrum"]'
 );
@@ -2630,27 +2843,64 @@ const voiceRadio = applePage.querySelector(
   'input[name="hs-apple-sound"][value="both"]'
 );
 
+// ===== 自訂單詞發音及節奏模式 =====
+
 const canSync =
   currentWord === "apple" ||
   !!WORD_VOICE_CUES[currentWord];
 
-voiceRadio.disabled = !canSync;
+const canSpeakThenDrum =
+  d.custom &&
+  "speechSynthesis" in window &&
+  "SpeechSynthesisUtterance" in window;
 
-if (!canSync && voiceRadio.checked) {
+const canVoice =
+  canSync || canSpeakThenDrum;
+
+
+voiceRadio.disabled = !canVoice;
+
+
+if (!canVoice && voiceRadio.checked) {
+
   applePage.querySelector(
     'input[name="hs-apple-sound"][value="drum"]'
   ).checked = true;
+
 }
 
-label.textContent = canSync
-  ? appleText("appleVoiceDrum").replace(
-      "🍎",
-      ({ grape: "🍇", banana: "🍌" })[currentWord]
-        || course.icon
-    )
-  : zh()
-    ? "發音＋鼓聲（準備中）"
-    : "Voice + Drum (Soon)";
+
+// ===== 自動更新模式名稱 =====
+
+if (d.custom) {
+
+  label.textContent = canSpeakThenDrum
+
+    ? zh()
+      ? "🔊 先發音 → 再敲鼓"
+      : "🔊 Voice → Drum"
+
+    : zh()
+      ? "此裝置不支援英文語音"
+      : "Voice unavailable";
+
+} else {
+
+  label.textContent = canSync
+
+    ? appleText("appleVoiceDrum").replace(
+        "🍎",
+        ({ grape: "🍇", banana: "🍌" })[currentWord]
+          || course.icon
+      )
+
+    : zh()
+      ? "發音＋鼓聲（準備中）"
+      : "Voice + Drum (Soon)";
+
+}
+
+// ===== End 自訂單詞發音及節奏模式 =====
 }
 
 // ===== 通用水果圖片 =====
@@ -2658,6 +2908,123 @@ label.textContent = canSync
 function coursePicture(d, review = false) {
   if (d.picture) return d.picture;
 
+  // ===== HeartSync 自訂單詞文字學習卡 =====
+
+if (d.custom) {
+
+  const colourful =
+    window.heartSyncSession?.visual === "colourful";
+
+  const background = colourful
+    ? "#FFE4D6"
+    : "#FFF8EF";
+
+  const accent = colourful
+    ? "#B85B78"
+    : "#A4677C";
+
+  const word = String(d.word ?? "");
+
+  const lines = word.match(/.{1,16}/g) || [""];
+
+  const longest = Math.max(
+    1,
+    ...lines.map(line => line.length)
+  );
+
+  const fontSize = Math.min(
+    48,
+    Math.floor(280 / longest)
+  );
+
+  const lineHeight = fontSize * 1.3;
+
+  const wordLabels = lines.map((line, index) => {
+
+    const y = 185 +
+      (index - (lines.length - 1) / 2) *
+      lineHeight;
+
+    return `
+      <text x="180" y="${y}"
+        text-anchor="middle"
+        font-size="${fontSize}"
+        font-weight="bold"
+        fill="#633F4E">
+        ${line}
+      </text>`;
+
+  }).join("");
+
+
+  const svg = `
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 360 300"
+         font-family="Arial, sans-serif">
+
+      <rect width="360"
+            height="300"
+            rx="28"
+            fill="${background}"/>
+
+      <rect x="12"
+            y="12"
+            width="336"
+            height="276"
+            rx="22"
+            fill="none"
+            stroke="${accent}"
+            stroke-opacity="0.2"
+            stroke-width="2"/>
+
+      <g transform="translate(130 38)">
+
+        <path
+          d="M50 18
+             Q30 3 8 13
+             L8 48
+             Q30 39 50 54
+             Q70 39 92 48
+             L92 13
+             Q70 3 50 18Z"
+          fill="#FFFFFF"
+          stroke="${accent}"
+          stroke-width="2.5"
+          stroke-linejoin="round"/>
+
+        <path
+          d="M50 18 V54
+             M17 23 Q31 18 41 26
+             M17 31 Q31 26 41 34
+             M59 26 Q69 18 83 23
+             M59 34 Q69 26 83 31"
+          fill="none"
+          stroke="${accent}"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+      </g>
+
+      ${wordLabels}
+
+      <text x="180"
+            y="266"
+            text-anchor="middle"
+            font-size="13"
+            letter-spacing="3"
+            fill="${accent}">
+        HEARTSYNC
+      </text>
+
+    </svg>`;
+
+  return "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(svg);
+
+}
+
+// ===== End 自訂單詞文字學習卡 =====
   // ===== 正式雙模式學習圖片 =====
 
   if (d.symbol && !review) {
@@ -2797,24 +3164,47 @@ if (getCurrentWordData().restBeats) {
   actualPoses();
   refreshAppleText();
 
-  const i = wordOrder.indexOf(currentWord);
+// ===== 自動調整課程進度 =====
 
-  const dots = applePage.querySelectorAll(
-    ".hs-apple-dots span"
-  );
+const i = wordOrder.indexOf(currentWord);
 
-  dots.forEach((dot, j) => {
-    dot.classList.toggle("is-current", i === j);
+const dotContainer = applePage.querySelector(
+  ".hs-apple-dots"
+);
+
+if (dotContainer.children.length !== wordOrder.length) {
+
+  dotContainer.replaceChildren();
+
+  wordOrder.forEach(() => {
+
+    const dot = document.createElement("span");
+
+    dotContainer.appendChild(dot);
+
   });
 
-  applePage.querySelector(
-    ".hs-apple-progress-track strong"
-  ).textContent = `${i + 1} / ${dots.length}`;
+}
 
-  wordPrev.disabled = i === 0;
-wordNext.disabled = false;
+const dots = dotContainer.querySelectorAll("span");
 
-  wordPrev.title = wordNext.title = "";
+dots.forEach((dot, j) => {
+
+  dot.classList.toggle("is-current", i === j);
+
+});
+
+applePage.querySelector(
+  ".hs-apple-progress-track strong"
+).textContent = `${i + 1} / ${wordOrder.length}`;
+
+wordPrev.disabled = i === 0;
+
+wordNext.disabled =
+  currentWorld === "custom" &&
+  i === wordOrder.length - 1;
+
+wordPrev.title = wordNext.title = "";
 }
 
 function changeWord(step) {
@@ -3184,6 +3574,103 @@ function openCourse(id) {
   applePage.scrollIntoView();
 }
 
+ // ===== HeartSync 自訂課程啟動接口 =====
+
+const customPlayPanelIds = [
+  "play-mode-selection",
+  "sensory-settings",
+  "drum-connection",
+  "heartsync-demo",
+  "learning-world-selection"
+];
+
+
+function setCustomPlayPanels(previewOpen) {
+
+  customPlayPanelIds.forEach(id => {
+
+    const panel = document.getElementById(id);
+
+    if (panel) {
+
+      panel.hidden =
+        previewOpen ||
+        id !== "play-mode-selection";
+
+    }
+
+  });
+
+}
+
+
+// ===== 開啟自訂課程 =====
+
+window.heartSyncOpenCustomCourse = function (data) {
+
+  if (
+    typeof window.heartSyncNavigate !== "function"
+  ) return false;
+
+
+  const worldId =
+    window.heartSyncRegisterCustomWord(data);
+
+  if (!worldId) return false;
+
+
+  // 保留原有感官設定
+
+  window.heartSyncSession = {
+
+    ...(window.heartSyncSession || {}),
+
+    sound:
+      document.getElementById("sensory-sound")
+        ?.checked === true
+
+  };
+
+
+  // 進入共用學習頁面
+
+  window.heartSyncNavigate("play");
+
+  setCustomPlayPanels(true);
+
+  openCourse(worldId);
+
+  return true;
+
+};
+
+
+// ===== 離開自訂課程 =====
+
+window.heartSyncLeaveCustomCourse = function () {
+
+  if (currentWorld !== "custom") return;
+
+  applePage.hidden = true;
+
+  setCustomPlayPanels(false);
+
+
+  // 恢復原有學習世界設定
+
+  currentWorld = "fruits";
+
+  wordOrder = WORLD_COURSES.fruits.words;
+
+  currentWord = wordOrder[0];
+
+  musicMode = false;
+
+  resetApple();
+
+};
+
+// ===== End 自訂課程啟動接口 =====
 for (const id of Object.keys(WORLD_COURSES)) {
 
   const btn = document.getElementById(
@@ -3213,22 +3700,58 @@ wordPrev.addEventListener("click", () => {
 });
 
 wordNext.addEventListener("click", () => {
- if (currentWord === wordOrder[wordOrder.length - 1]) {
-    openMemoryAdventure();
-  } else {
+
+  // 自訂單詞暫時不進入記憶大冒險
+
+  if (currentWorld === "custom") {
+
     changeWord(1);
+
+    return;
+
   }
+
+  // 保留原有八大主題功能
+
+  if (currentWord === wordOrder[wordOrder.length - 1]) {
+
+    openMemoryAdventure();
+
+  } else {
+
+    changeWord(1);
+
+  }
+
 });
 
 document.getElementById("apple-back")
   .addEventListener("click", () => {
+
     stopAppleDemo();
+
     clearPoses();
 
+
+    // ===== 自訂課程返回家長編輯介面 =====
+
+    if (currentWorld === "custom") {
+
+      window.heartSyncNavigate("parents");
+
+      return;
+
+    }
+
+
+    // ===== 保留原有學習世界導航 =====
+
     applePage.hidden = true;
+
     worldPage.hidden = false;
 
     worldPage.scrollIntoView();
+
   });
 
 // ===== 心心英文發音 =====
@@ -4035,8 +4558,90 @@ if (listenBtn) {
 
 
   // ===== 顯示學習預覽 =====
+// ===== HeartSync 試玩自訂學習課程 =====
 
+const tryBtn =
+  document.getElementById("hs-parent-try-word");
+
+
+if (tryBtn) {
+
+  tryBtn.addEventListener("click", () => {
+
+    if (
+      !previewData ||
+      parents.hidden ||
+      createPanel.hidden
+    ) return;
+
+
+    // ===== 確認主要重音 =====
+
+    const syllables = previewData.syllables;
+
+    const stressCount = syllables.filter(
+      part => part === part.toUpperCase()
+    ).length;
+
+
+    if (
+      syllables.length > 1 &&
+      stressCount !== 1
+    ) {
+
+      showMessage("parentCustomStressRequired");
+
+      message.scrollIntoView({
+        block: "nearest"
+      });
+
+      return;
+
+    }
+
+
+    stopParentSpeech();
+
+
+    // ===== 開啟互動學習課程 =====
+
+    try {
+
+      const opened =
+        window.heartSyncOpenCustomCourse?.(
+          previewData
+        );
+
+      if (!opened) {
+
+        showMessage("parentCustomStartFailed");
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "HeartSync custom course:",
+        error
+      );
+
+      window.heartSyncNavigate?.("parents");
+
+      showMessage("parentCustomStartFailed");
+
+    }
+
+  });
+
+}
+
+// ===== End 試玩自訂學習課程 =====
   function renderPreview() {
+    if (tryBtn) {
+
+  tryBtn.disabled = !previewData;
+
+}
     if (listenBtn) {
 
   listenBtn.disabled =
