@@ -1452,14 +1452,34 @@ const WORD_RHYTHMS = {
     musicLevel: 1
   },
 
-  banana: {
-    word: "Banana",
-    meaning: "香蕉",
-    beats: 3,
-    syllables: ["ba", "NA", "na"],
-    stressIndex: 1,
-    musicLevel: 1
-  }
+banana: {
+  word: "Banana",
+  meaning: "香蕉",
+  beats: 3,
+  syllables: ["ba", "NA", "na"],
+  stressIndex: 1,
+  musicLevel: 1
+},
+
+peach: {
+  word: "Peach",
+  meaning: "桃",
+  beats: 1,
+  syllables: ["PEACH"],
+  stressIndex: 0,
+  musicLevel: 2,
+  restBeats: 1
+},
+
+strawberry: {
+  word: "Strawberry",
+  meaning: "士多啤梨",
+  beats: 3,
+  syllables: ["STRAW", "ber", "ry"],
+  stressIndex: 0,
+  musicLevel: 2,
+  restBeats: 1
+}
 };
 
 // 目前仍然教 Apple
@@ -1684,7 +1704,13 @@ oscillator.stop(now + 0.20);
 
 // ===== HeartSync 通用學習流程 =====
 
-const wordOrder = ["apple", "grape", "banana"];
+const wordOrder = [
+  "apple",
+  "grape",
+  "banana",
+  "peach",
+  "strawberry"
+];
 
 const wordImage = document.getElementById("hs-apple-image");
 const wordPrev = applePage.querySelector(".hs-step-prev");
@@ -1835,7 +1861,52 @@ function stopAppleDemo() {
 
 // ===== 通用中英文角色對白 =====
 
+  function refreshMusicLevel() {
+  const d = getCurrentWordData();
+
+  const level = applePage.querySelector(
+    ".hs-apple-level"
+  );
+
+  const icon = applePage.querySelector(
+    ".hs-apple-note-icon"
+  );
+
+  const title = applePage.querySelector(
+    '[data-i18n="appleQuarterNote"]'
+  );
+
+  const duration = applePage.querySelector(
+    '[data-i18n="appleOneBeat"]'
+  );
+
+  if (d.musicLevel === 2) {
+
+    level.textContent = zh()
+      ? "第 2 關 · 感受停頓"
+      : "Level 2 · Feel the Pause";
+
+    icon.textContent = "𝄽";
+
+    title.textContent = zh()
+      ? "四分休止符"
+      : "Quarter Rest";
+
+    duration.textContent = zh()
+      ? "（停一拍）"
+      : "(1 beat of silence)";
+
+  } else {
+
+    level.textContent = appleText("appleLevel");
+    icon.textContent = "♩";
+    title.textContent = appleText("appleQuarterNote");
+    duration.textContent = appleText("appleOneBeat");
+
+  }
+}
 function refreshAppleText() {
+  refreshMusicLevel();
   const d = getCurrentWordData();
   const n = getCurrentTotalBeats();
 
@@ -1982,6 +2053,19 @@ function resetApple() {
   drum.classList.remove("is-hit");
 
   renderCurrentWord();
+  if (getCurrentWordData().restBeats) {
+
+  const beatCard = applePage.querySelector(
+    ".hs-apple-beat-pill"
+  );
+
+  const rest = document.createElement("strong");
+
+  rest.textContent = " · 𝄽";
+  rest.style.color = "#62805B";
+
+  beatCard.appendChild(rest);
+}
 
   const row = applePage.querySelector(
     ".hs-apple-syllables"
