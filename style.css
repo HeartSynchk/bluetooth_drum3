@@ -4300,3 +4300,9 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
 }
 
 /* ===== End Watch Rhythm Position ===== */
+
+/* ===== HeartSync 隱藏重複節拍標籤 ===== */
+
+#apple-learning .hs-apple-beat-pill {
+  display: none !important;
+}
