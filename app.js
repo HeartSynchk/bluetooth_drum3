@@ -1682,33 +1682,29 @@ oscillator.frequency.exponentialRampToValueAtTime(
 oscillator.stop(now + 0.20);
 }
 
-function stopAppleDemo() {
-  appleRhythmAudio.pause();
-  appleRhythmAudio.currentTime = 0;
+// ===== HeartSync 通用學習流程 =====
 
-  demoTimers.forEach(clearTimeout);
-  demoTimers = [];
+const wordOrder = ["apple", "grape", "banana"];
 
-  applePage.querySelectorAll(
-    ".hs-apple-syllables span"
-  ).forEach((span, index) => {
-    span.classList.toggle(
-      "is-active",
-      index < hits
-    );
-  });
-}
-  
+const wordImage = document.getElementById("hs-apple-image");
+const wordPrev = applePage.querySelector(".hs-step-prev");
+const wordNext = applePage.querySelector(".hs-step-next");
 
+const wordPanda = document.getElementById("hs-apple-paipai");
+const wordXin = document.getElementById("hs-apple-xinxin");
+const wordStar = document.getElementById("hs-apple-xingxing");
+
+const mascotFolder = "assets/mascots/";
 
 let appleDialogueState = "welcome";
-
-
+let demoToken = 0;
+let demoMode = "";
+let demoBeat = -1;
+let demoDone = "";
+let poseTimers = [];
 
 function appleText(key) {
-  return window.heartSyncTranslate
-    ? window.heartSyncTranslate(key)
-    : key;
+  return window.heartSyncTranslate(key);
 }
 
 function appleStarText(key) {
@@ -1716,898 +1712,713 @@ function appleStarText(key) {
     .replace(/^(?:星星|Star)\s*[:：]\s*/i, "");
 }
 
-function refreshCurrentWordText() {
-  const data = getCurrentWordData();
-  const total = getCurrentTotalBeats();
-
-  const zh =
-    document.getElementById("language-select")
-      ?.value === "zh";
-
-  english.textContent = zh
-    ? `${data.word} 有 ${total} 個音節。`
-    : `${data.word} has ${total} ${total === 1 ? "syllable" : "syllables"}.`;
-
-  if (hits >= total) {
-
-    progress.textContent = zh
-      ? `${data.word} 練習完成！`
-      : `${data.word} practice completed!`;
-
-    rhythm.textContent = zh
-      ? `你敲完 ${total} 拍了！`
-      : `You played ${total} ${total === 1 ? "beat" : "beats"}!`;
-
-    star.textContent =
-      appleStarText("appleStarDone");
-
-  } else {
-
-    progress.textContent = hits === 0
-      ? appleText("appleProgressStart")
-      : zh
-        ? `第 ${hits} 拍：${data.syllables[hits - 1]}`
-        : `Beat ${hits}: ${data.syllables[hits - 1]}`;
-
-    rhythm.textContent = zh
-      ? `下一拍是 ${data.syllables[hits]}。`
-      : `Next is ${data.syllables[hits]}.`;
-
-    star.textContent = appleStarText(
-      hits === 0
-        ? "appleStarWelcome"
-        : "appleStarFirst"
-    );
-  }
-}
-function refreshAppleText() {
-
-  // 完成兩拍後，讓進度文字跟隨網站語言
-  if (
-    !applePage.hidden &&
-    hits >= getCurrentTotalBeats()
-  ) {
-    const translatedProgress =
-      appleText("appleProgressDone");
-
-    if (progress.textContent !== translatedProgress) {
-      progress.textContent = translatedProgress;
-    }
-  }
-
-  
-  // 第一拍完成后，切换语言时更新进度
-  const appleFirstProgressText =
-    progress.textContent.trim();
-
-  if (
-    !applePage.hidden &&
-    hits === 1 &&
-    (
-      appleFirstProgressText === "第一拍：AP" ||
-      appleFirstProgressText === "First beat: AP"
-    )
-  ) {
-    progress.textContent =
-      appleText("appleProgressFirst");
-  }
-  
-  // 0 拍時，讓準備提示跟隨語言切換
-  const currentAppleProgress =
-    progress.textContent.trim();
-
-  if (
-    !applePage.hidden &&
-    hits === 0 &&
-    (
-      currentAppleProgress === "點擊鼓面，開始第一拍" ||
-      currentAppleProgress === "Tap the drum to begin the first beat"
-    )
-  ) {
-    progress.textContent =
-      appleText("appleProgressStart");
-  }
-  if (appleDialogueState === "listen") {
-    english.textContent =
-      appleText("appleEnglishBreakdown");
-
-    star.textContent =
-      appleStarText("appleStarListen")
-
-} else if (appleDialogueState === "first") {
-
-    // 心心：英文发音与音节
-    english.textContent =
-      appleText("appleEnglishBreakdown");
-
-    // 拍拍：第一拍完成，提示下一拍
-    rhythm.textContent =
-      appleText("appleRhythmFirst");
-
-    // 星星：温柔鼓励
-    star.textContent =
-      appleStarText("appleStarFirst");
-
-  } else if (appleDialogueState === "done") {
-
-    english.textContent =
-      appleText("appleEnglishIntro");
-
-    rhythm.textContent =
-      appleText("appleRhythmDone");
-
-star.textContent =
-  appleStarText("appleStarDone");
-
-  } else {
-
-    english.textContent =
-      appleText("appleEnglishIntro");
-
-    rhythm.textContent =
-      appleText("appleRhythmIntro");
-
-star.textContent =
-  appleStarText("appleStarWelcome");
-  }
+function zh() {
+  return document.getElementById("language-select")
+    ?.value === "zh";
 }
 
-// 切換網站語言時，同步更新 Apple 動態對白
-const appleLanguageSelect =
-  document.getElementById("language-select");
+function visible() {
+  return !applePage.hidden &&
+    !document.getElementById("play").hidden;
+}
 
-if (appleLanguageSelect) {
-  appleLanguageSelect.addEventListener(
-    "change",
-    refreshAppleText
+function parts() {
+  return applePage.querySelectorAll(
+    ".hs-apple-syllables span"
   );
 }
-function resetApple() {
-  stopAppleDemo();
-    hits = 0;
-  
-appleDialogueState = "welcome";
-  updateAppleLedRing();
-  
-firstBeatTime = null;
 
-    clearTimeout(lightTimer);
-    stopAppleDemo();
+// ===== 通用語音 =====
 
-    renderCurrentWord();
-    drum.classList.remove("is-hit");
+function speakWord(text, lang = "en-US", onEnd) {
+  if (!("speechSynthesis" in window)) return false;
 
+  const voice = new SpeechSynthesisUtterance(text);
 
-progress.textContent = appleText("appleProgressStart");
+  voice.lang = lang;
+  voice.rate = 0.85;
 
-
-english.textContent =
-  window.heartSyncTranslate("appleXinIntro");
-
-
-rhythm.textContent =
-  window.heartSyncTranslate("applePaipaiIntro");
-
-
-
-star.textContent =
-  appleStarText("appleStarIntro");
-}
-
-// ===== 結束 resetApple =====
-
-function openApple() {
-  worldPage.hidden = true;
-  applePage.hidden = false;
-
-    
-    // 根據 Sensory Settings 切換 Apple 圖片
-    const appleImage = document.getElementById("hs-apple-image");
-
-    if (appleImage) {
-      const visualMode =
-        window.heartSyncSession?.visual || "gentle";
-
-      appleImage.src = visualMode === "colourful"
-        ? appleImage.dataset.colourfulSrc
-        : appleImage.dataset.gentleSrc;
-    }
-
-
-    applePage.classList.toggle(
-      "hs-apple-reduced",
-      !!window.heartSyncSession?.reduceMotion
-    );
-
-    resetApple();
-    applePage.scrollIntoView();
+  if (onEnd) {
+    voice.onend = voice.onerror = onEnd;
   }
 
+  speechSynthesis.speak(voice);
+  return true;
+}
+
+// ===== 通用角色動畫 =====
+
+function pose(element, file) {
+  element.src = mascotFolder + file;
+}
+
+function clearPoses() {
+  poseTimers.forEach(clearTimeout);
+  poseTimers = [];
+}
+
+function reduced() {
+  return applePage.classList.contains("hs-apple-reduced") ||
+    window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    )?.matches;
+}
+
+function actualPoses(animate = false) {
+  clearPoses();
+
+  const done = hits >= getCurrentTotalBeats();
+
+  pose(
+    wordXin,
+    done
+      ? "XinXin_04_finish.png"
+      : "XinXin_01_ready.png"
+  );
+
+  pose(
+    wordPanda,
+    !hits
+      ? "01_ready.png"
+      : done && (!animate || reduced())
+        ? "04_finish.png"
+        : hits % 2
+          ? "02_left_tap_AP.png"
+          : "03_right_tap_ple.png"
+  );
+
+  pose(
+    wordStar,
+    !hits
+      ? "xingxing01_ready.png"
+      : done
+        ? animate && !reduced()
+          ? "xingxing03_cheer.png"
+          : "xingxing04_finish.png"
+        : "xingxing02_encourage.png"
+  );
+
+  if (done && animate && !reduced()) {
+    poseTimers.push(setTimeout(() => {
+      pose(wordPanda, "04_finish.png");
+    }, 800));
+
+    poseTimers.push(setTimeout(() => {
+      pose(wordStar, "xingxing04_finish.png");
+    }, 1800));
+  }
+}
+
+// ===== 停止節奏示範 =====
+
+function stopAppleDemo() {
+  demoToken++;
+
+  demoMode = demoDone = "";
+  demoBeat = -1;
+
+  appleRhythmAudio.onended = null;
+  appleRhythmAudio.pause();
+  appleRhythmAudio.currentTime = 0;
+
+  demoTimers.forEach(clearTimeout);
+  demoTimers = [];
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  parts().forEach((span, i) => {
+    span.classList.toggle("is-active", i < hits);
+  });
+}
+
+// ===== 通用中英文角色對白 =====
+
+function refreshAppleText() {
+  const d = getCurrentWordData();
+  const n = getCurrentTotalBeats();
+
+  const done = hits >= n;
+  const isApple = currentWord === "apple";
+  const reading = appleDialogueState === "listen";
+  const list = d.syllables.join(" · ");
+
+  english.textContent = isApple
+    ? appleText(
+        reading || hits && !done
+          ? "appleEnglishBreakdown"
+          : "appleXinIntro"
+      )
+    : zh()
+      ? `${d.word}（${d.meaning}）有 ${n} 個音節：${list}。` +
+        (n > 1
+          ? `${d.syllables[d.stressIndex]} 讀得較重。`
+          : "")
+      : `${d.word} has ${n} ${n === 1 ? "syllable" : "syllables"}: ${list}.` +
+        (n > 1
+          ? ` ${d.syllables[d.stressIndex]} is stressed.`
+          : "");
+
+  rhythm.textContent = isApple
+    ? appleText(
+        done
+          ? "appleRhythmDone"
+          : hits
+            ? "appleRhythmFirst"
+            : "applePaipaiIntro"
+      )
+    : done
+      ? zh()
+        ? `你敲完 ${n} 拍了！`
+        : `You played ${n} ${n === 1 ? "beat" : "beats"}!`
+      : hits
+        ? zh()
+          ? `下一拍是 ${d.syllables[hits]}。`
+          : `Next is ${d.syllables[hits]}.`
+        : zh()
+          ? `♩ 四分音符代表一拍！先看我敲 ${n} 拍！`
+          : `♩ A quarter note is one beat! Watch me play ${n} ${n === 1 ? "beat" : "beats"}!`;
+
+  star.textContent = appleStarText(
+    reading
+      ? "appleStarListen"
+      : done
+        ? "appleStarDone"
+        : hits
+          ? "appleStarFirst"
+          : "appleStarIntro"
+  );
+
+  progress.textContent = isApple
+    ? appleText(
+        done
+          ? "appleProgressDone"
+          : hits
+            ? "appleProgressFirst"
+            : "appleProgressStart"
+      )
+    : done
+      ? zh()
+        ? `${d.word} 練習完成！`
+        : `${d.word} practice completed!`
+      : hits
+        ? zh()
+          ? `第 ${hits} 拍：${d.syllables[hits - 1]}`
+          : `Beat ${hits}: ${d.syllables[hits - 1]}`
+        : appleText("appleProgressStart");
+
+  if (demoMode) {
+    progress.textContent = demoBeat < 0
+      ? zh()
+        ? "準備節奏示範..."
+        : "Get ready for the rhythm demo..."
+      : isApple
+        ? appleText(
+            demoBeat === 0
+              ? "appleWatchBeatAP"
+              : "appleWatchBeatPle"
+          )
+        : zh()
+          ? `第 ${demoBeat + 1} 拍：${d.syllables[demoBeat]}`
+          : `Beat ${demoBeat + 1}: ${d.syllables[demoBeat]}`;
+
+  } else if (demoDone && !hits) {
+    progress.textContent = isApple
+      ? appleText(
+          demoDone === "drum"
+            ? "appleWatchDrumDone"
+            : "appleWatchVoiceDone"
+        )
+      : zh()
+        ? `示範完成！按照自己的速度敲 ${n} 下吧。`
+        : `Demo complete! Try ${n} ${n === 1 ? "tap" : "taps"} at your own pace.`;
+  }
+
+  const label = applePage.querySelector(
+    '[data-i18n="appleVoiceDrum"]'
+  );
+
+  label.textContent = appleText("appleVoiceDrum")
+    .replace(
+      "🍎",
+      currentWord === "grape"
+        ? "🍇"
+        : currentWord === "banana"
+          ? "🍌"
+          : "🍎"
+    );
+}
+
+// ===== 通用水果圖片 =====
+
+function renderWordPicture() {
+  const d = getCurrentWordData();
+
+  const visual =
+    window.heartSyncSession?.visual || "gentle";
+
+  if (currentWord === "apple") {
+    wordImage.src = visual === "colourful"
+      ? wordImage.dataset.colourfulSrc
+      : wordImage.dataset.gentleSrc;
+
+  } else {
+    // 暫時使用內置水果圖卡
+    const art = currentWord === "grape"
+      ? `<path d="M160 70 Q160 34 190 30" stroke="#63855A" stroke-width="8" fill="none"/>
+         <g fill="#AC83C4" stroke="#825B96" stroke-width="3">
+         <circle cx="112" cy="89" r="26"/>
+         <circle cx="160" cy="86" r="26"/>
+         <circle cx="208" cy="92" r="26"/>
+         <circle cx="137" cy="135" r="26"/>
+         <circle cx="184" cy="135" r="26"/>
+         <circle cx="160" cy="180" r="26"/>
+         </g>`
+      : `<path d="M60 70 Q111 185 220 129 Q251 115 263 73 Q260 193 176 215 Q93 227 60 88Z" fill="#F6CC65" stroke="#BC9341" stroke-width="4"/>
+         <path d="M77 94 Q133 185 237 135" fill="none" stroke="#FFE99E" stroke-width="10" stroke-linecap="round"/>`;
+
+    const card = `
+      <svg xmlns="http://www.w3.org/2000/svg"
+           width="320" height="340"
+           viewBox="0 0 320 340">
+        ${art}
+
+        <text x="160" y="270"
+              text-anchor="middle"
+              font-family="sans-serif"
+              font-size="42"
+              font-weight="bold"
+              fill="#795449">
+          ${d.word}
+        </text>
+
+        <text x="160" y="308"
+              text-anchor="middle"
+              font-family="sans-serif"
+              font-size="24"
+              fill="#795449">
+          ${d.meaning}
+        </text>
+      </svg>`;
+
+    wordImage.src =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(card);
+  }
+
+  wordImage.alt = d.word + " " + d.meaning;
+}
+
+// ===== 重置及切換單字 =====
+
+function resetApple() {
+  stopAppleDemo();
+
+  hits = 0;
+  appleDialogueState = "welcome";
+
+  clearTimeout(lightTimer);
+  drum.classList.remove("is-hit");
+
+  renderCurrentWord();
+
+  const row = applePage.querySelector(
+    ".hs-apple-syllables"
+  );
+
+  row.style.removeProperty("gap");
+
+  if (currentWord !== "apple") {
+    row.style.setProperty("gap", "10px", "important");
+
+    parts().forEach(s => {
+      s.style.setProperty(
+        "min-width", "62px", "important"
+      );
+      s.style.setProperty(
+        "padding", "6px 10px", "important"
+      );
+      s.style.setProperty(
+        "font-size", "25px", "important"
+      );
+    });
+  }
+
+  renderWordPicture();
+  updateAppleLedRing();
+  actualPoses();
+  refreshAppleText();
+
+  const i = wordOrder.indexOf(currentWord);
+
+  const dots = applePage.querySelectorAll(
+    ".hs-apple-dots span"
+  );
+
+  dots.forEach((dot, j) => {
+    dot.classList.toggle("is-current", i === j);
+  });
+
+  applePage.querySelector(
+    ".hs-apple-progress-track strong"
+  ).textContent = `${i + 1} / ${dots.length}`;
+
+  wordPrev.disabled = i === 0;
+  wordNext.disabled = i === wordOrder.length - 1;
+
+  wordPrev.title = wordNext.title = "";
+}
+
+function changeWord(step) {
+  const i = wordOrder.indexOf(currentWord) + step;
+
+  if (!wordOrder[i]) return;
+
+  if (
+    currentWord === "apple" ||
+    wordOrder[i] === "apple"
+  ) {
+    window.heartSyncResetPhysicalDrum?.();
+  }
+
+  currentWord = wordOrder[i];
+
+  resetApple();
+}
+
+// ===== 通用敲鼓 =====
 
 function tapApple() {
-  const data = getCurrentWordData();
-  const totalBeats = getCurrentTotalBeats();
-
-  if (applePage.hidden || hits >= totalBeats) return;
+  if (!visible() || hits >= getCurrentTotalBeats()) {
+    return;
+  }
 
   stopAppleDemo();
 
   hits++;
 
-  // 更新 LED 燈環
   updateAppleLedRing();
 
-  // 更新音節進度
-  applePage.querySelectorAll(
-    ".hs-apple-syllables span"
-  ).forEach((span, index) => {
-    span.classList.toggle(
-      "is-active",
-      index < hits
-    );
+  parts().forEach((s, i) => {
+    s.classList.toggle("is-active", i < hits);
   });
 
-  // 鼓面光波
   clearTimeout(lightTimer);
   drum.classList.remove("is-hit");
 
-  void drum.offsetWidth;
+  if (!reduced()) {
+    void drum.offsetWidth;
 
-  drum.classList.add("is-hit");
+    drum.classList.add("is-hit");
 
-  lightTimer = setTimeout(function () {
-    drum.classList.remove("is-hit");
-  }, 400);
-
-  // 學習進度
-  if (hits === totalBeats) {
-    appleDialogueState = "done";
-  } else {
-    appleDialogueState = "first";
+    lightTimer = setTimeout(() => {
+      drum.classList.remove("is-hit");
+    }, 400);
   }
 
-  if (currentWord === "apple") {
-    progress.textContent = appleText(
-      hits === totalBeats
-        ? "appleProgressDone"
-        : "appleProgressFirst"
-    );
+  appleDialogueState =
+    hits >= getCurrentTotalBeats()
+      ? "done"
+      : "first";
 
-    refreshAppleText();
-
-  } else {
-    refreshCurrentWordText();
-  }
+  refreshAppleText();
+  actualPoses(true);
 }
-  // Learning World → Apple
-  fruitsBtn.addEventListener("click", openApple);
 
-  // Apple → Learning World
-  document.getElementById("apple-back")
-    .addEventListener("click", function () {
-      applePage.hidden = true;
-      worldPage.hidden = false;
-      worldPage.scrollIntoView();
+// ===== 通用 Watch Rhythm =====
+
+function finishDemo(mode) {
+  stopAppleDemo();
+
+  demoDone = mode;
+
+  actualPoses();
+  refreshAppleText();
+}
+
+function showDemoBeat(i) {
+  demoBeat = i;
+
+  parts().forEach((s, j) => {
+    s.classList.toggle("is-active", i === j);
+  });
+
+  pose(
+    wordPanda,
+    i % 2
+      ? "03_right_tap_ple.png"
+      : "02_left_tap_AP.png"
+  );
+
+  pose(
+    wordStar,
+    i % 2
+      ? "xingxing03_cheer.png"
+      : "xingxing02_encourage.png"
+  );
+
+  playAppleBeat(
+    i === getCurrentWordData().stressIndex
+  );
+
+  refreshAppleText();
+}
+
+function watchCurrentWord() {
+  if (!visible()) return;
+
+  stopAppleDemo();
+  actualPoses();
+  prepareAppleAudio();
+
+  const mode = applePage.querySelector(
+    'input[name="hs-apple-sound"]:checked'
+  )?.value || "drum";
+
+  demoMode = mode;
+
+  const token = demoToken;
+
+  parts().forEach(s => {
+    s.classList.remove("is-active");
+  });
+
+  refreshAppleText();
+
+  const valid = () =>
+    token === demoToken && visible();
+
+  let started = false;
+
+  function spacedBeats() {
+    if (started || !valid()) return;
+
+    started = true;
+
+    getCurrentWordData().syllables.forEach((s, i) => {
+      demoTimers.push(setTimeout(() => {
+        if (valid()) showDemoBeat(i);
+      }, 100 + 800 * i));
     });
 
-  // 心心：播放英文
-  document.getElementById("hs-apple-listen")
-    .addEventListener("click", function () {
+    demoTimers.push(setTimeout(() => {
+      if (valid()) finishDemo(mode);
+    }, 300 + 800 * getCurrentTotalBeats()));
+  }
 
+  if (
+    mode === "drum" ||
+    window.heartSyncSession?.sound !== true
+  ) {
+    spacedBeats();
 
-appleDialogueState = "listen";
-refreshAppleText();
+  } else if (currentWord === "apple") {
 
-      if ("speechSynthesis" in window) {
-        speechSynthesis.cancel();
-
-        const voice =
-          new SpeechSynthesisUtterance(
-  getCurrentWordData().word
-);
-
-        voice.lang = "en-US";
-        voice.rate = 0.85;
-
-        speechSynthesis.speak(voice);
-      }
-    });
-
-  
-
-
-  
-
-  // ===== Apple Watch Rhythm =====
-  const watchBtn = document.getElementById("hs-apple-watch");
-
-  if (watchBtn) {
-    prepareAppleAudio();
-    watchBtn.addEventListener("click", function () {
-
-      stopAppleDemo();
-      
-      // 讀取孩子選擇的聲音模式
-      const selectedSound = document.querySelector(
-        'input[name="hs-apple-sound"]:checked'
-      )?.value || "drum";
-
-      // ===== Drum Only 模式 =====
-      if (selectedSound === "drum") {
-
-        // 停止其他英文語音
-        if ("speechSynthesis" in window) {
-          speechSynthesis.cancel();
-        }
-
-        // 準備鼓聲
-        prepareAppleAudio();
-
-        ap.classList.remove("is-active");
-        ple.classList.remove("is-active");
-
-        progress.textContent = appleText("appleWatchDrumIntro");
-
-        // 第一拍：AP
-        demoTimers.push(setTimeout(function () {
-          if (applePage.hidden) return;
-
-          ap.classList.add("is-active");
-         
-progress.textContent = appleText("appleWatchBeatAP");
-
-          if (window.heartSyncSession?.sound === true) {
-            playAppleBeat(true);
-          }
-        }, 100));
-
-        // 第二拍：ple
-        demoTimers.push(setTimeout(function () {
-          if (applePage.hidden) return;
-
-          ap.classList.remove("is-active");
-          ple.classList.add("is-active");
-
-
-progress.textContent = appleText("appleWatchBeatPle");
-
-          if (window.heartSyncSession?.sound === true) {
-            playAppleBeat(false);
-          }
-        }, 900));
-
-        // 示範完成
-        demoTimers.push(setTimeout(function () {
-          if (applePage.hidden) return;
-
-          stopAppleDemo();
-
-
-
-progress.textContent =
-  hits === 0
-    ? appleText("appleWatchDrumDone")
-    : hits === 1
-      ? appleText("appleProgressFirst")
-      : appleText("appleProgressDone");
-        }, 1900));
-
+    // 保留原本 Apple MP3 的時間
+    function sync() {
+      if (!valid() || appleRhythmAudio.paused) {
         return;
       }
 
-      // ===== Voice + Drum 保留原本邏輯 =====
+      const t = appleRhythmAudio.currentTime;
 
-
-      if ("speechSynthesis" in window) {
-        speechSynthesis.cancel();
+      if (t >= 0.10 && demoBeat < 0) {
+        showDemoBeat(0);
       }
 
-      ap.classList.remove("is-active");
-      ple.classList.remove("is-active");
+      if (t >= 0.32 && demoBeat < 1) {
+        showDemoBeat(1);
+      }
 
-progress.textContent =
-  appleText("appleWatchVoicePreparing");
+      if (t >= 0.63) {
+        parts().forEach(s => {
+          s.classList.remove("is-active");
+        });
+      }
 
-      // 關閉音效時，仍可觀看視覺節奏
+      requestAnimationFrame(sync);
+    }
 
-if (window.heartSyncSession?.sound === false) {
-  ap.classList.add("is-active");
+    appleRhythmAudio.onended = () => {
+      if (valid()) finishDemo(mode);
+    };
 
-progress.textContent = appleText("appleWatchBeatAP");
-  demoTimers.push(setTimeout(function () {
-    if (applePage.hidden) return;
+    appleRhythmAudio.play()
+      .then(sync)
+      .catch(() => {
+        if (valid()) {
+          stopAppleDemo();
+          actualPoses();
+          refreshAppleText();
 
-    ap.classList.remove("is-active");
-    ple.classList.add("is-active");
-
-progress.textContent = appleText("appleWatchBeatPle");
-  }, 800));
-
-  demoTimers.push(setTimeout(function () {
-    if (applePage.hidden) return;
-
-    stopAppleDemo();
-
-
-progress.textContent =
-  hits === 0
-    ? appleText("appleWatchVoiceDone")
-    : hits === 1
-      ? appleText("appleProgressFirst")
-      : appleText("appleProgressDone");
-  }, 1600));
-
-  return;
-}
-
-      // 依照 MP3 實際播放進度控制燈光
-     
-let firstBeatPlayed = false;
-let secondBeatPlayed = false;
-
-      function syncAppleLights() {
-        if (appleRhythmAudio.paused || applePage.hidden) {
-          return;
+          progress.textContent =
+            appleText("appleAudioError");
         }
+      });
 
-        const time = appleRhythmAudio.currentTime;
+  } else {
 
-// 第一拍：AP 重拍
-if (!firstBeatPlayed && time >= 0.10) {
-  firstBeatPlayed = true;
-  playAppleBeat(true);
-}
+    // 其他水果：先發音，再示範節拍
+    if (
+      !speakWord(
+        getCurrentWordData().word,
+        "en-US",
+        spacedBeats
+      )
+    ) {
+      spacedBeats();
+    }
 
-// 第二拍：ple 輕拍
-if (!secondBeatPlayed && time >= 0.32) {
-  secondBeatPlayed = true;
-  playAppleBeat(false);
-}
-
-        // AP：第一個音節
-        ap.classList.toggle(
-          "is-active",
-          time >= 0.10 && time < 0.32
-        );
-
-        // ple：第二個音節
-        ple.classList.toggle(
-          "is-active",
-          time >= 0.32 && time < 0.63
-        );
-
-
-if (time >= 0.32) {
-  progress.textContent = appleText("appleWatchBeatPle");
-} else if (time >= 0.10) {
-  progress.textContent = appleText("appleWatchBeatAP");
-}
-        requestAnimationFrame(syncAppleLights);
+    demoTimers.push(setTimeout(() => {
+      if (valid() && !started) {
+        speechSynthesis.cancel();
+        spacedBeats();
       }
+    }, 5000));
+  }
+}
 
-      // 音頻結束才結束示範
-  
-appleRhythmAudio.onended = function () {
-  stopAppleDemo();
+// ===== 水果學習導航 =====
 
-  progress.textContent =
-    hits === 0
-      ? appleText("appleWatchVoiceDone")
-      : hits === 1
-        ? appleText("appleProgressFirst")
-        : appleText("appleProgressDone");
-};
+fruitsBtn.addEventListener("click", () => {
+  currentWord = "apple";
 
-      // 從頭開始播放
-      appleRhythmAudio.currentTime = 0;
+  worldPage.hidden = true;
+  applePage.hidden = false;
 
-      appleRhythmAudio.play()
-        .then(function () {
-          requestAnimationFrame(syncAppleLights);
-        })
-.catch(function (error) {
-  console.error("Apple 音頻播放失敗:", error);
-  progress.textContent = appleText("appleAudioError");
+  applePage.classList.toggle(
+    "hs-apple-reduced",
+    !!window.heartSyncSession?.reduceMotion
+  );
+
+  resetApple();
+  applePage.scrollIntoView();
 });
 
-    });
-  }
-  // ===== End Watch Rhythm =====
+wordPrev.addEventListener("click", () => {
+  changeWord(-1);
+});
 
+wordNext.addEventListener("click", () => {
+  changeWord(1);
+});
 
-/* ===== PaiPai Quarter Note Voice ===== */
-
-const noteCard = applePage.querySelector(
-  ".hs-apple-beat-card"
-);
-
-if (noteCard && !document.getElementById("hs-apple-note-audio")) {
-  const noteButton = document.createElement("button");
-  noteButton.type = "button";
-  noteButton.id = "hs-apple-note-audio";
-
-  noteButton.style.cssText =
-    "display:block;margin:5px auto 0;" +
-    "padding:5px 12px;border-radius:12px;" +
-    "border:1px solid #E8C9A6;" +
-    "background:#FFF9F0;color:#76503D;" +
-    "font-size:13px;cursor:pointer;";
-
-  const languageSelect =
-    document.getElementById("language-select");
-
-  function updateNoteButton() {
-    noteButton.textContent =
-      languageSelect?.value === "zh"
-        ? "🔊 聽音符介紹"
-        : "🔊 Hear the Note";
-  }
-
-  updateNoteButton();
-  languageSelect?.addEventListener(
-    "change", updateNoteButton
-  );
-
-  noteButton.addEventListener("click", function () {
+document.getElementById("apple-back")
+  .addEventListener("click", () => {
     stopAppleDemo();
+    clearPoses();
 
-    if (!("speechSynthesis" in window)) {
-      noteButton.textContent = "Voice unavailable";
-      return;
-    }
+    applePage.hidden = true;
+    worldPage.hidden = false;
 
-    const chinese = languageSelect?.value === "zh";
-
-    const speech = new SpeechSynthesisUtterance(
-      chinese
-        ? "這是四分音符！在這個遊戲裡，" +
-          "一個四分音符代表一拍。" +
-          "Apple 有兩個音節，我們練習兩拍！"
-        : "This is a quarter note! " +
-          "In this game, it gets one beat. " +
-          "Apple has two syllables. " +
-          "Let's practice two beats!"
-    );
-
-    speech.lang = chinese ? "zh-TW" : "en-US";
-    speech.rate = 0.85;
-    speech.pitch = 1.05;
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(speech);
+    worldPage.scrollIntoView();
   });
 
-  noteCard.appendChild(noteButton);
-}
+// ===== 心心英文發音 =====
 
-/* ===== End PaiPai Quarter Note Voice ===== */
-  // 網頁模擬敲鼓
-  drum.addEventListener("click", tapApple);
+document.getElementById("hs-apple-listen")
+  .addEventListener("click", () => {
+    stopAppleDemo();
+    actualPoses();
 
+    appleDialogueState = "listen";
 
-// ===== Practice Again: Website + Physical Drum =====
+    refreshAppleText();
+
+    if (speakWord(getCurrentWordData().word)) {
+
+      pose(wordXin, "XinXin_02_listen.png");
+
+      if (!reduced()) {
+        poseTimers.push(setTimeout(() => {
+          pose(wordXin, "XinXin_03_speak.png");
+        }, 600));
+      }
+
+      poseTimers.push(setTimeout(() => {
+        actualPoses();
+      }, 2100));
+    }
+  });
+
+document.getElementById("hs-apple-watch")
+  .addEventListener("click", watchCurrentWord);
+
+drum.addEventListener("click", tapApple);
+
+// ===== Practice Again =====
+
 document.getElementById("hs-apple-reset")
-  .addEventListener("click", function () {
-
-    // 先重置網頁
+  .addEventListener("click", () => {
     resetApple();
 
-    // 再通知實體鼓清空 LED
-    if (typeof window.heartSyncResetPhysicalDrum === "function") {
-      window.heartSyncResetPhysicalDrum();
+    if (currentWord === "apple") {
+      window.heartSyncResetPhysicalDrum?.();
     }
-
   });
 
+// 實體鼓暫時保留 Apple 兩拍模式
+window.addEventListener("heartsync:drum-hit", () => {
+  if (currentWord === "apple") tapApple();
+});
 
-  // 預留給 ESP32 藍牙敲鼓事件
-  window.addEventListener(
-    "heartsync:drum-hit",
-    tapApple
+// ===== 拍拍音符介紹 =====
+
+const noteButton = document.createElement("button");
+
+noteButton.type = "button";
+noteButton.id = "hs-apple-note-audio";
+
+noteButton.style.cssText =
+  "display:block;margin:5px auto 0;" +
+  "padding:5px 12px;border-radius:12px;" +
+  "border:1px solid #E8C9A6;" +
+  "background:#FFF9F0;color:#76503D;" +
+  "font-size:13px;cursor:pointer;";
+
+applePage.querySelector(".hs-apple-beat-card")
+  .appendChild(noteButton);
+
+function updateLanguage() {
+  noteButton.textContent = zh()
+    ? "🔊 聽音符介紹"
+    : "🔊 Hear the Note";
+
+  refreshAppleText();
+}
+
+noteButton.addEventListener("click", () => {
+  stopAppleDemo();
+  actualPoses();
+  refreshAppleText();
+
+  const d = getCurrentWordData();
+  const n = getCurrentTotalBeats();
+
+  speakWord(
+    zh()
+      ? `這是四分音符！一個四分音符代表一拍。${d.word} 有 ${n} 個音節，我們練習 ${n} 拍！`
+      : `This is a quarter note! It gets one beat. ${d.word} has ${n} ${n === 1 ? "syllable" : "syllables"}. Let's practice ${n} ${n === 1 ? "beat" : "beats"}!`,
+    zh() ? "zh-TW" : "en-US"
   );
+});
+
+document.getElementById("language-select")
+  .addEventListener("change", updateLanguage);
+
+new MutationObserver(() => {
+  if (!visible()) {
+    stopAppleDemo();
+    clearPoses();
+  }
+}).observe(applePage, {
+  attributes: true,
+  attributeFilter: ["hidden"]
+});
+
+updateLanguage();
+
 })();
 
-
-
-
-/* ===== HeartSync Paipai Animation V2 ===== */
-(function () {
-  const page = document.getElementById("apple-learning");
-  const panda = document.getElementById("hs-apple-paipai");
-  const progress = document.getElementById("hs-apple-progress");
-
-  if (!page || !panda || !progress) return;
-
-  // 提前載入並解碼四張動作圖片
-  const folder = "assets/mascots/";
-  const files = {
-    ready: "01_ready.png",
-    ap: "02_left_tap_AP.png",
-    ple: "03_right_tap_ple.png",
-    finish: "04_finish.png"
-  };
-
-  const images = {};
-
-  Object.entries(files).forEach(([name, file]) => {
-    const image = new Image();
-    image.src = folder + file;
-    image.decode?.().catch(() => {});
-    images[name] = image;
-  });
-
-  let finishTimer = null;
-  let lastMessage = "";
-
-  function showPose(name) {
-    const image = images[name];
-    if (!image) return;
-
-    if (panda.src !== image.src) {
-      panda.src = image.src;
-    }
-  }
-
-  // 直接跟隨原有敲鼓進度，不再增加敲鼓事件
-  function syncPose() {
-    if (page.hidden) return;
-
-
-const message = progress.textContent.trim();
-if (message === lastMessage) return;
-
-// 切換語言時，不重新播放完成動畫
-const isCompleted = (text) =>
-  text.includes("Apple 練習完成") ||
-  text.includes("Apple practice completed");
-
-if (isCompleted(message) && isCompleted(lastMessage)) {
-  lastMessage = message;
-  return;
-}
-
-lastMessage = message;
-clearTimeout(finishTimer);
-
-  
-if (
-  message.includes("Apple 練習完成") ||
-  message.includes("Apple practice completed")
-) {
-      showPose("ple");
-
-      finishTimer = setTimeout(() => {
-
-if (
-  !page.hidden &&
-  (
-    progress.textContent.includes("Apple 練習完成") ||
-    progress.textContent.includes("Apple practice completed")
-  )
-) {
-  showPose("finish");
-}
-
-      }, 800);
-
-    } else if (
-
-message.includes("第一拍：AP") ||
-message.includes("First beat: AP") ||
-message.includes("① AP")
-    ) {
-      showPose("ap");
-
-    } else if (message.includes("② ple")) {
-      showPose("ple");
-
-   } else if (
-
-message.includes("點擊鼓面") ||
-message.includes("Tap the drum") ||
-message.includes("示範完成") ||
-message.includes("Demo complete!") ||
-message.includes("先看看") ||
-message.includes("一起聽聽")
-
-) {
-  showPose("ready");
-}
-  }
-
-  // 當原有遊戲更新拍數提示時，立即切換圖片
-  const observer = new MutationObserver(syncPose);
-
-  observer.observe(progress, {
-    childList: true,
-    characterData: true,
-    subtree: true
-  });
-
-  syncPose();
-})();
-/* ===== End HeartSync Paipai Animation V2 ===== */
-
-
-
-/* ===== HeartSync XinXin & XingXing PNG Poses ===== */
-(function () {
-  const page = document.getElementById("apple-learning");
-  const xin = document.getElementById("hs-apple-xinxin");
-  const star = document.getElementById("hs-apple-xingxing");
-  const progress = document.getElementById("hs-apple-progress");
-  const listen = document.getElementById("hs-apple-listen");
-
-  if (!page || !xin || !star || !progress || !listen) return;
-
-  const folder = "assets/mascots/";
-
-  const poses = {
-    xin: {
-      ready: "XinXin_01_ready.png",
-      listen: "XinXin_02_listen.png",
-      speak: "XinXin_03_speak.png",
-      finish: "XinXin_04_finish.png"
-    },
-    star: {
-      ready: "xingxing01_ready.png",
-      encourage: "xingxing02_encourage.png",
-      cheer: "xingxing03_cheer.png",
-      finish: "xingxing04_finish.png"
-    }
-  };
-
-  // 預先載入圖片，減少首次切換延遲
-  Object.values(poses).forEach(group => {
-    Object.values(group).forEach(file => {
-      const img = new Image();
-      img.src = folder + file;
-      img.decode?.().catch(() => {});
-    });
-  });
-
-  let listenTimer = null;
-  let speakTimer = null;
-  let cheerTimer = null;
-  let lastMessage = "";
-
-  function setPose(element, file) {
-    const src = folder + file;
-    if (element.getAttribute("src") !== src) {
-      element.src = src;
-    }
-  }
-
-  function resetPoses() {
-    clearTimeout(listenTimer);
-    clearTimeout(speakTimer);
-    clearTimeout(cheerTimer);
-    setPose(xin, poses.xin.ready);
-    setPose(star, poses.star.ready);
-    lastMessage = "";
-  }
-
-  // 心心：傾聽 → 發音 → 回到準備
-  listen.addEventListener("click", function () {
-    if (page.hidden) return;
-
-    clearTimeout(listenTimer);
-    clearTimeout(speakTimer);
-
-    setPose(xin, poses.xin.listen);
-
-    listenTimer = setTimeout(() => {
-      if (!page.hidden) {
-        setPose(xin, poses.xin.speak);
-      }
-    }, 600);
-
-    speakTimer = setTimeout(() => {
-      if (page.hidden) return;
-
-
-const finished =
-  progress.textContent.includes("Apple 練習完成") ||
-  progress.textContent.includes("Apple practice completed");
-
-      setPose(
-        xin,
-        finished ? poses.xin.finish : poses.xin.ready
-      );
-    }, 2100);
-  });
-
-  // 星星：跟隨 Apple 學習進度
-  function syncPoses() {
-    if (page.hidden) return;
-
-
-const message = progress.textContent.trim();
-if (message === lastMessage) return;
-
-// 切換語言時，保留已完成的角色姿勢
-const isCompleted = (text) =>
-  text.includes("Apple 練習完成") ||
-  text.includes("Apple practice completed");
-
-if (isCompleted(message) && isCompleted(lastMessage)) {
-  lastMessage = message;
-  return;
-}
-
-lastMessage = message;
-clearTimeout(cheerTimer);
-
-
-if (
-  message.includes("Apple 練習完成") ||
-  message.includes("Apple practice completed")
-) {
-      clearTimeout(listenTimer);
-      clearTimeout(speakTimer);
-
-      setPose(xin, poses.xin.finish);
-      setPose(star, poses.star.cheer);
-
-      const reduced =
-        page.classList.contains("hs-apple-reduced") ||
-        window.matchMedia?.(
-          "(prefers-reduced-motion: reduce)"
-        )?.matches;
-
-      if (reduced) {
-        setPose(star, poses.star.finish);
-      } else {
-        cheerTimer = setTimeout(() => {
-         
-if (
-  !page.hidden &&
-  (
-    progress.textContent.includes("Apple 練習完成") ||
-    progress.textContent.includes("Apple practice completed")
-  )
-) {
-  setPose(star, poses.star.finish);
-}
-        }, 1800);
-      }
-
-
-} else if (
-  message.includes("第一拍：AP") ||
-  message.includes("First beat: AP") ||
-  message.includes("① AP")
-) {
-  setPose(star, poses.star.encourage);
-
-    } else if (message.includes("② ple")) {
-      setPose(star, poses.star.cheer);
-
-  } else if (
-  message.includes("點擊鼓面") ||
-  message.includes("Tap the drum") ||
-  message.includes("示範完成") ||
-  message.includes("Demo complete!") ||
-  message.includes("先看看") ||
-  message.includes("一起聽聽")
-) {
-  setPose(star, poses.star.ready);
-}
-  }
-
-  new MutationObserver(syncPoses).observe(progress, {
-    childList: true,
-    characterData: true,
-    subtree: true
-  });
-
-  document.getElementById("world-fruits-btn")
-    ?.addEventListener("click", resetPoses);
-
-  document.getElementById("hs-apple-reset")
-    ?.addEventListener("click", resetPoses);
-
-  document.getElementById("apple-back")
-    ?.addEventListener("click", resetPoses);
-})();
-/* ===== End XinXin & XingXing PNG Poses ===== */
+// ===== End HeartSync 通用學習流程 =====
