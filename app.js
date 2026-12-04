@@ -1890,6 +1890,13 @@ function actualPoses(animate = false) {
 
 function stopAppleDemo() {
   demoToken++;
+    wordRhythmAudio.onended = null;
+  wordRhythmAudio.onerror = null;
+  wordRhythmAudio.pause();
+
+  if (wordRhythmAudio.readyState > 0) {
+    wordRhythmAudio.currentTime = 0;
+  }
 
   demoMode = demoDone = "";
   demoBeat = -1;
@@ -2584,9 +2591,73 @@ function watchCurrentWord() {
         }
       });
 
+  } else if (!musicMode && WORD_VOICE_CUES[currentWord]) {
+
+    // 其他水果：發音與鼓聲同步
+    const d = getCurrentWordData();
+    const cues = WORD_VOICE_CUES[currentWord];
+    const audio = wordRhythmAudio;
+
+    let nextBeat = 0;
+    let finished = false;
+
+    function fail() {
+      if (!valid() || finished) return;
+
+      finished = true;
+
+      stopAppleDemo();
+      actualPoses();
+      refreshAppleText();
+
+      progress.textContent =
+        appleText("appleAudioError");
+    }
+
+    function syncVoiceAndDrum() {
+      if (!valid() || finished || audio.paused) return;
+
+      while (
+        nextBeat < cues.length &&
+        audio.currentTime >= cues[nextBeat]
+      ) {
+        showDemoBeat(nextBeat);
+        nextBeat++;
+      }
+
+      requestAnimationFrame(syncVoiceAndDrum);
+    }
+
+    audio.src =
+      "assets/audio/HeartSync_Synced_Fruit_Audio/" +
+      currentWord + "-pronunciation.wav";
+
+    audio.onerror = fail;
+
+    audio.onended = () => {
+      if (!valid() || finished) return;
+
+      finished = true;
+
+      if (d.restBeats) {
+        showRestBeat();
+
+        demoTimers.push(setTimeout(() => {
+          if (valid()) finishDemo(mode);
+        }, d.restBeats * 800));
+
+      } else {
+        finishDemo(mode);
+      }
+    };
+
+    audio.play()
+      .then(syncVoiceAndDrum)
+      .catch(fail);
+
   } else {
 
-    // 其他水果：先發音，再示範節拍
+    // 獨立音樂挑戰：保留原有節奏示範
     if (
       !speakWord(
         getCurrentWordData().word,
