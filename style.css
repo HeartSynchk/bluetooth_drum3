@@ -4306,3 +4306,30 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
 #apple-learning .hs-apple-beat-pill {
   display: none !important;
 }
+
+/* ===== HeartSync 休止符節奏提示 ===== */
+
+#apple-learning .hs-apple-syllables:has(.hs-word-rest) {
+  flex-wrap: wrap;
+}
+
+#apple-learning .hs-word-rest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  min-height: 46px;
+  box-sizing: border-box;
+  background: #E5EFDF;
+  color: #62805B;
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+#apple-learning .hs-word-rest.is-active {
+  outline: 3px solid #91B286;
+  outline-offset: 3px;
+  background: #D5E9CC;
+}
