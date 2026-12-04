@@ -1996,7 +1996,129 @@ style="
     </article>
 
   </div>
+<!-- ===== HeartSync Create Learning Word ===== -->
 
+<section id="hs-parent-create-panel"
+         hidden
+         aria-labelledby="hs-parent-create-title">
+
+  <button type="button"
+          id="hs-parent-create-back"
+          class="hs-parent-back"
+          data-i18n="back">
+    Back
+  </button>
+
+  <div class="hs-parent-form-heading">
+
+    <div class="hs-parent-icon" aria-hidden="true">
+      📖
+    </div>
+
+    <h2 id="hs-parent-create-title"
+        data-i18n="parentsCreateTitle">
+      Create a Learning Word
+    </h2>
+
+    <p data-i18n="parentWordIntro">
+      Every word is the beginning of a new adventure.
+    </p>
+
+  </div>
+
+  <!-- Word Input -->
+
+  <form id="hs-parent-word-form">
+
+    <div class="hs-parent-field">
+
+      <label for="hs-parent-word-input"
+             data-i18n="parentEnglishWord">
+        English Word
+      </label>
+
+      <input type="text"
+             id="hs-parent-word-input"
+             placeholder="e.g. Dinosaur"
+             maxlength="60"
+             autocomplete="off"
+             required>
+
+    </div>
+
+    <!-- Syllables -->
+
+    <div class="hs-parent-field">
+
+      <label for="hs-parent-syllables-input"
+             data-i18n="parentSyllables">
+        Syllables
+      </label>
+
+      <input type="text"
+             id="hs-parent-syllables-input"
+             placeholder="DI · no · saur"
+             maxlength="160"
+             autocomplete="off">
+
+      <small data-i18n="parentSyllablesHint">
+        Separate syllables with dots.
+        Use capital letters for the stressed syllable.
+      </small>
+
+    </div>
+
+    <button type="submit"
+            id="hs-parent-preview-btn"
+            class="hs-parent-primary-btn"
+            data-i18n="parentGeneratePreview">
+      Generate Preview
+    </button>
+
+    <p id="hs-parent-word-message"
+       role="status"
+       aria-live="polite"></p>
+
+  </form>
+
+
+  <!-- Learning Preview -->
+
+  <div id="hs-parent-word-preview" hidden>
+
+    <div class="hs-parent-preview-label"
+         data-i18n="parentLearningPreview">
+      LEARNING PREVIEW
+    </div>
+
+    <h2 id="hs-parent-preview-word"></h2>
+
+    <div id="hs-parent-preview-syllables"></div>
+
+    <p id="hs-parent-preview-beats"></p>
+
+    <div id="hs-parent-preview-notes"></div>
+
+    <button type="button"
+            id="hs-parent-preview-listen"
+            data-i18n="appleListenAgain"
+            disabled>
+      🔊 Listen Again
+    </button>
+
+    <button type="button"
+            id="hs-parent-save-word"
+            class="hs-parent-save-btn"
+            data-i18n="parentSaveWord"
+            disabled>
+      Save to My Word Library
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ===== End HeartSync Create Learning Word ===== -->
   <div class="hs-parents-footer"
        data-i18n="visionMotto">
     Music Lights Brighter Tomorrows.
