@@ -197,6 +197,21 @@ gameLoop();
       parentsIntro: "Your child's learning journey, all in one place.",
       parentsComing: 'Coming Soon',
       parentsMessage: 'Learning progress and activity records will be available in the future.',
+      // ===== Parent-Created Learning =====
+
+parentsMotto: 'Every Word Can Become a Rhythm.',
+parentsWelcome: 'Create meaningful learning experiences for your child, one word at a time.',
+
+parentsCreateTitle: 'Create a Learning Word',
+parentsCreateDesc: 'Turn English words into personalised pronunciation and rhythm activities.',
+parentsCreateButton: '+ Create a Word',
+
+parentsLibraryTitle: 'My Word Library',
+parentsLibraryDesc: 'Manage, edit and explore your personalised learning words.',
+parentsLibraryButton: 'View My Words',
+
+parentsJourneyTitle: 'Learning Journey',
+parentsJourneyDesc: "Discover your child's learning experiences and celebrate their growth.",
       contactTitle: 'Contact Us',
       contactIntro: "Have a question about HeartSync? We'd love to hear from you!",
       storyTitle: 'Our Story',
@@ -348,6 +363,21 @@ appleWatchVoiceDone: 'Demo complete! Now try tapping twice at your own pace.',
       parentsMessage: '未來將提供學習進度與活動紀錄，方便家長了解孩子的成長。',
       contactTitle: '聯絡我們',
       contactIntro: '對 HeartSync 有任何疑問嗎？歡迎透過以下方式聯絡我們！',
+      // ===== Parent-Created Learning =====
+
+parentsMotto: '讓每一個單詞都能成為節奏。',
+parentsWelcome: '從每一個單詞開始，為孩子建立有意義的專屬學習體驗。',
+
+parentsCreateTitle: '建立學習單詞',
+parentsCreateDesc: '將英文單詞轉化為個人化的發音、音節及節奏活動。',
+parentsCreateButton: '＋ 建立單詞',
+
+parentsLibraryTitle: '我的單詞庫',
+parentsLibraryDesc: '管理、編輯及探索自己建立的學習單詞。',
+parentsLibraryButton: '查看我的單詞',
+
+parentsJourneyTitle: '學習旅程',
+parentsJourneyDesc: '了解孩子的學習體驗，陪伴每一步成長。',
       storyTitle: '我們的故事',
       storyPlaceholder: '即將推出',
       vmvTitle: '我們的願景、使命與核心價值',
