@@ -4226,3 +4226,58 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
   }
 
 }
+
+
+/* ===== HeartSync Apple Character Position V1 ===== */
+
+@media (min-width: 1200px) and (max-height: 1050px) {
+
+  /* 心心：對話框向左移動 */
+  #apple-learning
+  .hs-apple-panel:first-child
+  .hs-apple-character > div {
+    left: -12px;
+  }
+
+  /* 心心：放大 12% */
+  #apple-learning #hs-apple-xinxin {
+    transform: scale(1.12);
+    transform-origin: center center;
+  }
+
+  /* 拍拍和對話框一起向左移動 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-character {
+    left: 40px;
+  }
+
+  /* 拍拍：對話框再向左微調 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2)
+  > .hs-apple-character > div {
+    transform: translateX(8px);
+  }
+
+  /* 拍拍：放大 10% */
+  #apple-learning #hs-apple-paipai {
+    transform: scale(1.10);
+    transform-origin: center center;
+  }
+
+  /* 發音與節奏標題向下移動 */
+  #apple-learning
+  .hs-apple-panel:nth-child(2) > h3 {
+    position: relative;
+    top: 10px;
+  }
+
+  /* AP 和 ple 同時向下移動 */
+  #apple-learning .hs-apple-syllables {
+    position: relative;
+    top: 10px;
+  }
+
+}
+
+/* ===== End Apple Character Position V1 ===== */
