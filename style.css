@@ -4035,11 +4035,11 @@ auto auto minmax(220px, 1fr)
     line-height: 1.35 !important;
   }
 
-  #apple-learning .hs-apple-panel:nth-child(2)
-  > .hs-apple-character img {
-    width: 130px !important;
-    height: 130px !important;
-  }
+#apple-learning .hs-apple-panel:nth-child(2)
+> .hs-apple-character img {
+  width: 170px !important;
+  height: 170px !important;
+}
 
   #apple-learning #hs-apple-drum {
     width: 168px !important;
