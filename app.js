@@ -311,6 +311,7 @@ appleStepWatch: '♪ ② Watch Rhythm',
 appleStepTap: '🥁 ③ Tap',
 appleNext: 'Next →',
 appleWatchDrumDone: 'Demo complete! Now try tapping twice.',
+      appleWatchDrumIntro: "Let's listen to two drum beats!",
 appleWatchVoicePreparing: 'Preparing the Apple rhythm demo...',
 
 appleWatchBeatAP: '① AP: Strong beat',
@@ -452,6 +453,7 @@ applePaipaiIntro: '♩ 是四分音符，一個代表一拍！先看我敲兩拍
 appleXinIntro: '我們一起聽聽 Apple 怎麼讀吧！',
 
 appleWatchDrumDone: '示範完成！現在可以跟著敲兩下。',
+      appleWatchDrumIntro: '一起聽聽兩下鼓聲！',
 appleWatchVoicePreparing: '準備播放 Apple 節奏示範...',
 
 
@@ -1935,7 +1937,7 @@ refreshAppleText();
         ap.classList.remove("is-active");
         ple.classList.remove("is-active");
 
-        progress.textContent = "一起聽聽兩下鼓聲！";
+        progress.textContent = appleText("appleWatchDrumIntro");
 
         // 第一拍：AP
         demoTimers.push(setTimeout(function () {
