@@ -4039,10 +4039,11 @@ auto auto minmax(220px, 1fr)
     line-height: 1.35 !important;
   }
 
+
 #apple-learning .hs-apple-panel:nth-child(2)
 > .hs-apple-character img {
-  width: 170px !important;
-  height: 170px !important;
+  width: 195px !important;
+  height: 195px !important;
 }
 
 
