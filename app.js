@@ -1479,6 +1479,36 @@ strawberry: {
   stressIndex: 0,
   musicLevel: 2,
   restBeats: 1
+},
+
+pear: {
+  word: "Pear",
+  meaning: "梨",
+  beats: 1,
+  syllables: ["PEAR"],
+  stressIndex: 0,
+  musicLevel: 3,
+  rhythmPattern: [1, 0.5, 0.5]
+},
+
+pineapple: {
+  word: "Pineapple",
+  meaning: "菠蘿",
+  beats: 3,
+  syllables: ["PINE", "ap", "ple"],
+  stressIndex: 0,
+  musicLevel: 3,
+  rhythmPattern: [0.5, 0.5, 1]
+},
+
+watermelon: {
+  word: "Watermelon",
+  meaning: "西瓜",
+  beats: 4,
+  syllables: ["WA", "ter", "mel", "on"],
+  stressIndex: 0,
+  musicLevel: 3,
+  rhythmPattern: [0.5, 0.5, 0.5, 0.5]
 }
 };
 
@@ -1490,8 +1520,26 @@ function getCurrentWordData() {
   return WORD_RHYTHMS[currentWord];
 }
 
+let musicMode = false;
+
+function getCurrentPracticeData() {
+  const d = getCurrentWordData();
+
+  if (!musicMode || d.musicLevel !== 3) {
+    return d;
+  }
+
+  return {
+    ...d,
+    syllables: d.rhythmPattern.map(
+      beat => beat === 1 ? "♩" : "♪"
+    ),
+    stressIndex: -1
+  };
+}
+
 function getCurrentTotalBeats() {
-  return getCurrentWordData().syllables.length;
+  return getCurrentPracticeData().syllables.length;
 }
 
   const svgNS = "http://www.w3.org/2000/svg";
@@ -1560,7 +1608,7 @@ function updateAppleLedRing(totalBeats = getCurrentTotalBeats()) {
   // ===== HeartSync 通用單字顯示 =====
 
 function renderCurrentWord() {
-  const data = getCurrentWordData();
+  const data = getCurrentPracticeData();
 
   const container = applePage.querySelector(
     ".hs-apple-syllables"
@@ -1709,7 +1757,10 @@ const wordOrder = [
   "grape",
   "banana",
   "peach",
-  "strawberry"
+  "strawberry",
+  "pear",
+  "pineapple",
+  "watermelon"
 ];
 
 const wordImage = document.getElementById("hs-apple-image");
@@ -1906,7 +1957,25 @@ function quarterRestSVG(size = 32) {
     '[data-i18n="appleOneBeat"]'
   );
 
-  if (d.musicLevel === 2) {
+if (d.musicLevel === 3) {
+
+  level.textContent = zh()
+    ? "第 3 關 · 創造節奏"
+    : "Level 3 · Create a Rhythm";
+
+  icon.textContent = musicMode ? "♪" : "♩";
+
+  title.textContent = musicMode
+    ? zh()
+      ? "四分及八分音符"
+      : "Quarter & Eighth Notes"
+    : appleText("appleQuarterNote");
+
+  duration.textContent = musicMode
+    ? "♩ = 1 · ♪ = ½"
+    : appleText("appleOneBeat");
+
+} else if (d.musicLevel === 2) {
 
     level.textContent = zh()
       ? "第 2 關 · 感受停頓"
@@ -1933,7 +2002,8 @@ function quarterRestSVG(size = 32) {
 }
 function refreshAppleText() {
   refreshMusicLevel();
-  const d = getCurrentWordData();
+
+  const d = getCurrentPracticeData();
   const n = getCurrentTotalBeats();
 
   const done = hits >= n;
@@ -2099,6 +2169,57 @@ if (d.restBeats) {
       : "Well done! Silence is part of music too!";
   }
 }
+  // ===== Level 3 音樂挑戰 =====
+
+const musicSwitch = document.getElementById(
+  "hs-music-mode"
+);
+
+if (musicSwitch) {
+  musicSwitch.style.display =
+    d.musicLevel === 3 ? "block" : "none";
+
+  musicSwitch.textContent = musicMode
+    ? zh() ? "返回單字練習" : "Back to Word"
+    : zh() ? "♪ 音樂挑戰" : "♪ Music Challenge";
+}
+
+if (d.musicLevel === 3 && musicMode) {
+  const original = getCurrentWordData();
+
+  english.textContent = zh()
+    ? `${original.word} 的音節：${original.syllables.join(" · ")}。`
+    : `${original.word}: ${original.syllables.join(" · ")}.`;
+
+  rhythm.textContent = done && !demoMode
+    ? zh()
+      ? "你完成音樂挑戰了！"
+      : "You completed the music challenge!"
+    : zh()
+      ? "四分音符一拍，八分音符半拍！"
+      : "A quarter note gets one beat. An eighth note gets half a beat!";
+
+  if (demoMode && demoBeat >= 0) {
+    progress.textContent = zh()
+      ? `第 ${demoBeat + 1} 個音符：${d.syllables[demoBeat]}`
+      : `Note ${demoBeat + 1}: ${d.syllables[demoBeat]}`;
+
+  } else if (done && !demoMode) {
+    progress.textContent = zh()
+      ? "音樂挑戰完成！"
+      : "Music challenge completed!";
+
+  } else if (hits && !demoMode) {
+    progress.textContent =
+      `${hits} / ${n}`;
+  }
+
+  if (restButton) {
+    restButton.textContent = zh()
+      ? "🔊 聽音符介紹"
+      : "🔊 Hear the Notes";
+  }
+}
   const label = applePage.querySelector(
     '[data-i18n="appleVoiceDrum"]'
   );
@@ -2220,6 +2341,7 @@ function changeWord(step) {
   }
 
   currentWord = wordOrder[i];
+  musicMode = false;
 
   resetApple();
 }
@@ -2333,7 +2455,7 @@ function showDemoBeat(i) {
   );
 
   playAppleBeat(
-    i === getCurrentWordData().stressIndex
+  i === getCurrentPracticeData().stressIndex
   );
 
   refreshAppleText();
@@ -2378,35 +2500,39 @@ function watchCurrentWord() {
 
   let started = false;
 
-  function spacedBeats() {
-    if (started || !valid()) return;
+ function spacedBeats() {
+  if (started || !valid()) return;
 
-    started = true;
+  started = true;
 
-    getCurrentWordData().syllables.forEach((s, i) => {
-      demoTimers.push(setTimeout(() => {
-        if (valid()) showDemoBeat(i);
-      }, 100 + 800 * i));
-    });
+  const d = getCurrentPracticeData();
 
-const n = getCurrentTotalBeats();
+  const pattern = musicMode
+    ? d.rhythmPattern
+    : d.syllables.map(() => 1);
 
-const rest =
-  getCurrentWordData().restBeats || 0;
+  let delay = 100;
 
-if (rest) {
-  demoTimers.push(setTimeout(() => {
-    if (valid()) showRestBeat();
-  }, 100 + 800 * n));
-}
+  pattern.forEach((duration, i) => {
+    demoTimers.push(setTimeout(() => {
+      if (valid()) showDemoBeat(i);
+    }, delay));
 
-demoTimers.push(setTimeout(() => {
-  if (valid()) finishDemo(mode);
-}, rest
-  ? 100 + 800 * (n + rest)
-  : 300 + 800 * n
-));
+    delay += duration * 800;
+  });
+
+  if (d.restBeats) {
+    demoTimers.push(setTimeout(() => {
+      if (valid()) showRestBeat();
+    }, delay));
+
+    delay += d.restBeats * 800;
   }
+
+  demoTimers.push(setTimeout(() => {
+    if (valid()) finishDemo(mode);
+  }, delay + (musicMode || d.restBeats ? 0 : 200)));
+}
 
   if (
     mode === "drum" ||
@@ -2581,6 +2707,21 @@ noteButton.style.cssText =
 applePage.querySelector(".hs-apple-beat-card")
   .appendChild(noteButton);
 
+  const musicButton = document.createElement("button");
+
+musicButton.type = "button";
+musicButton.id = "hs-music-mode";
+musicButton.style.cssText =
+  noteButton.style.cssText +
+  "background:#E5EFDF;color:#52754C;" +
+  "margin-top:10px;display:none;";
+
+noteButton.after(musicButton);
+
+musicButton.addEventListener("click", () => {
+  musicMode = !musicMode;
+  resetApple();
+});
 function updateLanguage() {
   noteButton.textContent = zh()
     ? "🔊 聽音符介紹"
@@ -2596,6 +2737,16 @@ noteButton.addEventListener("click", () => {
 
   const d = getCurrentWordData();
   const n = getCurrentTotalBeats();
+  if (d.musicLevel === 3 && musicMode) {
+  speakWord(
+    zh()
+      ? "四分音符代表一拍，八分音符代表半拍。兩個八分音符合起來就是一拍！"
+      : "A quarter note gets one beat. An eighth note gets half a beat. Two eighth notes together make one beat!",
+    zh() ? "zh-TW" : "en-US"
+  );
+
+  return;
+}
   if (d.restBeats) {
   speakWord(
     zh()
