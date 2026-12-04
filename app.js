@@ -2032,13 +2032,84 @@ function actualPoses(animate = false) {
 // ===== HeartSync 單字發音同步時間 =====
 
 const WORD_VOICE_CUES = {
-  grape:      [0.15],
-  banana:     [0.12, 0.25, 0.45],
-  peach:      [0.16],
+  // Fruits
+  grape: [0.15],
+  banana: [0.12, 0.25, 0.45],
+  peach: [0.16],
   strawberry: [0.29, 0.51, 0.64],
-  pear:       [0.16],
-  pineapple:  [0.15, 0.38, 0.60],
-  watermelon: [0.18, 0.32, 0.47, 0.64]
+  pear: [0.16],
+  pineapple: [0.15, 0.38, 0.60],
+  watermelon: [0.18, 0.32, 0.47, 0.64],
+
+  // Transport
+  "transport-car": [0.20],
+  "transport-taxi": [0.17, 0.46],
+  "transport-bicycle": [0.12, 0.42, 0.57],
+  "transport-bus": [0.13],
+  "transport-airplane": [0.11, 0.44],
+  "transport-train": [0.20],
+  "transport-boat": [0.13],
+  "transport-helicopter": [0.15, 0.32, 0.50, 0.83],
+
+  // Animals
+  "animals-cat": [0.19],
+  "animals-rabbit": [0.15, 0.38],
+  "animals-elephant": [0.11, 0.31, 0.50],
+  "animals-dog": [0.12],
+  "animals-monkey": [0.16, 0.43],
+  "animals-duck": [0.12],
+  "animals-tiger": [0.16, 0.40],
+  "animals-butterfly": [0.12, 0.26, 0.49],
+
+  // Colors
+  "colors-red": [0.15],
+  "colors-yellow": [0.15, 0.33],
+  "colors-purple": [0.15, 0.37],
+  "colors-blue": [0.16],
+  "colors-orange": [0.11, 0.31],
+  "colors-green": [0.16],
+  "colors-pink": [0.16],
+  "colors-brown": [0.19],
+
+  // Numbers
+  "numbers-one": [0.17],
+  "numbers-two": [0.19],
+  "numbers-three": [0.19],
+  "numbers-four": [0.22],
+  "numbers-five": [0.22],
+  "numbers-six": [0.24],
+  "numbers-seven": [0.22, 0.38],
+  "numbers-eight": [0.11],
+
+  // Food
+  "food-rice": [0.15],
+  "food-sandwich": [0.23, 0.56],
+  "food-noodles": [0.15, 0.32],
+  "food-bread": [0.17],
+  "food-pizza": [0.16, 0.45],
+  "food-milk": [0.16],
+  "food-egg": [0.10],
+  "food-soup": [0.23],
+
+  // Shapes
+  "shapes-square": [0.33],
+  "shapes-circle": [0.23, 0.46],
+  "shapes-triangle": [0.17, 0.36, 0.61],
+  "shapes-star": [0.31],
+  "shapes-heart": [0.15],
+  "shapes-oval": [0.11, 0.31],
+  "shapes-diamond": [0.12, 0.36],
+  "shapes-rectangle": [0.14, 0.39, 0.63],
+
+  // Family
+  "family-mother": [0.16, 0.32],
+  "family-father": [0.21, 0.43],
+  "family-baby": [0.13, 0.35],
+  "family-sister": [0.23, 0.49],
+  "family-brother": [0.15, 0.33],
+  "family-grandma": [0.13, 0.43],
+  "family-grandpa": [0.15, 0.47],
+  "family-family": [0.22, 0.43, 0.58]
 };
 
 const wordRhythmAudio = new Audio();
