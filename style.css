@@ -4017,10 +4017,12 @@ auto auto minmax(220px, 1fr)
   }
 
   /* PaiPai and drum */
-  #apple-learning .hs-apple-panel:nth-child(2)
-  > .hs-apple-character {
-    min-height: 0 !important;
-  }
+#apple-learning .hs-apple-panel:nth-child(2)
+> .hs-apple-character {
+  min-height: 0 !important;
+  position: relative;
+  left: 60px;
+}
 
 
 #apple-learning .hs-apple-panel:nth-child(2)
