@@ -4441,3 +4441,232 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
   background: #DDF0FF;
   color: #3279A8;
 }
+/* ===== HeartSync Parents Area V1 ===== */
+
+#parents {
+  max-width: 1000px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 40px 30px 25px;
+  background: #FFF9F0;
+  border: 1px solid #EADFD5;
+  border-radius: 28px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #633F4E;
+}
+
+#parents[hidden] {
+  display: none !important;
+}
+
+
+/* ===== Parents Welcome ===== */
+
+#parents .hs-parents-hero {
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+
+#parents .hs-parents-brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #A37173;
+  margin-bottom: 16px;
+}
+
+#parents .hs-parents-hero h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #633F4E;
+  margin: 0 0 14px;
+}
+
+#parents .hs-parents-hero h3 {
+  font-size: clamp(19px, 2.5vw, 26px);
+  line-height: 1.4;
+  color: #8B6258;
+  margin: 12px 0;
+}
+
+#parents .hs-parents-hero p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #80636B;
+  margin: 12px 0;
+}
+
+
+/* ===== Parents Cards ===== */
+
+#parents .hs-parents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  text-align: left;
+}
+
+#parents .hs-parent-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 28px;
+  border-radius: 24px;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-create {
+  background: #F8E5EA;
+  border: 1px solid #ECD3DB;
+  color: #75475B;
+}
+
+#parents .hs-parent-library {
+  background: #E7F0E4;
+  border: 1px solid #D4E3D0;
+  color: #4E7258;
+}
+
+#parents .hs-parent-journey {
+  grid-column: 1 / -1;
+  background: #F8EED9;
+  border: 1px solid #EADCBF;
+  color: #846831;
+}
+
+
+/* ===== Card Content ===== */
+
+#parents .hs-parent-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 18px;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+#parents .hs-parent-card h3 {
+  font-size: clamp(21px, 2.4vw, 25px);
+  line-height: 1.35;
+  margin: 12px 0 8px;
+  color: inherit;
+}
+
+#parents .hs-parent-card p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 4px 0 24px;
+  color: inherit;
+}
+
+
+/* ===== Parents Buttons ===== */
+
+#parents .hs-parent-card button {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: auto;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+#hs-parent-create-btn {
+  background: #A4677C;
+  color: #FFFFFF;
+}
+
+#hs-parent-library-btn {
+  background: #587C63;
+  color: #FFFFFF;
+}
+
+#parents .hs-parent-card button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+#parents .hs-parent-card button:focus-visible {
+  outline: 3px solid #633F4E;
+  outline-offset: 4px;
+}
+
+
+/* ===== Learning Journey ===== */
+
+#parents .hs-parent-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+#parents .hs-parent-badge {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #846831;
+}
+
+#parents .hs-parent-journey p {
+  margin-bottom: 0;
+}
+
+
+/* ===== Parents Footer ===== */
+
+#parents .hs-parents-footer {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid #EADFD5;
+  font-size: 13px;
+  color: #896E61;
+  letter-spacing: 0.5px;
+}
+
+
+/* ===== Mobile Responsive ===== */
+
+@media (max-width: 650px) {
+
+  #parents {
+    margin: 18px auto;
+    padding: 26px 16px 20px;
+    border-radius: 22px;
+  }
+
+  #parents .hs-parents-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #parents .hs-parent-card {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  #parents .hs-parent-hero {
+    margin-bottom: 24px;
+  }
+
+  #parents .hs-parent-card p {
+    font-size: 15px;
+  }
+
+}
+
+/* ===== End HeartSync Parents Area V1 ===== */
