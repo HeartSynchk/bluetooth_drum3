@@ -4670,3 +4670,297 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
 }
 
 /* ===== End HeartSync Parents Area V1 ===== */
+/* ===== HeartSync Create Learning Word V1 ===== */
+
+#parents #hs-parent-create-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+#parents [hidden] {
+  display: none !important;
+}
+
+
+/* ===== Back Button ===== */
+
+#parents .hs-parent-back {
+  background: #EFE7DF;
+  color: #896E61;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+
+/* ===== Form Heading ===== */
+
+#parents .hs-parent-form-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+#parents .hs-parent-form-heading .hs-parent-icon {
+  margin: 0 auto 16px;
+  background: #F8E5EA;
+}
+
+#parents .hs-parent-form-heading h2 {
+  color: #633F4E;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.4;
+  margin: 10px 0;
+}
+
+#parents .hs-parent-form-heading p {
+  color: #896E61;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* ===== Word Input Form ===== */
+
+#parents #hs-parent-word-form {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid #EADFD5;
+  border-radius: 24px;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#parents .hs-parent-field label {
+  font-size: 17px;
+  font-weight: 700;
+  color: #633F4E;
+}
+
+#parents .hs-parent-field input {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px;
+  background: #FFFCF9;
+  border: 1px solid #E6D4D5;
+  border-radius: 14px;
+  color: #633F4E;
+  font-family: inherit;
+  font-size: 18px;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-field input::placeholder {
+  color: #A99798;
+}
+
+#parents .hs-parent-field input:focus {
+  outline: 2px solid #A4677C;
+  outline-offset: 2px;
+}
+
+#parents .hs-parent-field small {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #896E61;
+}
+
+
+/* ===== Form Buttons ===== */
+
+#parents .hs-parent-primary-btn,
+#parents .hs-parent-save-btn,
+#parents #hs-parent-preview-listen {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-primary-btn {
+  background: #A4677C;
+  color: #FFFFFF;
+}
+
+#parents .hs-parent-save-btn {
+  background: #587C63;
+  color: #FFFFFF;
+}
+
+#parents #hs-parent-preview-listen {
+  background: #E3EFF6;
+  color: #426C87;
+}
+
+#parents #hs-parent-create-panel button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+#parents #hs-parent-create-panel button:focus-visible {
+  outline: 3px solid #633F4E;
+  outline-offset: 3px;
+}
+
+
+/* ===== Form Message ===== */
+
+#parents #hs-parent-word-message {
+  color: #A45F63;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#parents #hs-parent-word-message:empty {
+  display: none;
+}
+
+
+/* ===== Learning Preview ===== */
+
+#parents #hs-parent-word-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background: #FFFFFF;
+  border: 1px solid #EADFD5;
+  border-radius: 24px;
+  padding: 30px;
+  margin-top: 24px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-preview-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #A37173;
+}
+
+#parents #hs-parent-preview-word {
+  font-size: clamp(28px, 5vw, 42px);
+  color: #633F4E;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+
+/* ===== Preview Syllables ===== */
+
+#parents #hs-parent-preview-syllables {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#parents .hs-parent-syllable {
+  background: #F5E7D8;
+  color: #896E61;
+  border: 2px solid #FFFFFF;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-size: 24px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-syllable.is-stressed {
+  background: #F8DCE4;
+  color: #A54C66;
+}
+
+#parents #hs-parent-preview-beats {
+  font-size: 18px;
+  font-weight: 600;
+  color: #896E61;
+  margin: 0;
+}
+
+
+/* ===== Preview Rhythm Notes ===== */
+
+#parents #hs-parent-preview-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+#parents .hs-parent-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 14px;
+  background: #FFF5E5;
+  border: 1px solid #F0DFC7;
+  border-radius: 16px;
+  color: #896E61;
+  box-sizing: border-box;
+}
+
+#parents .hs-parent-note-symbol {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+#parents .hs-parent-note-label {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+
+/* ===== Mobile Responsive ===== */
+
+@media (max-width: 650px) {
+
+  #parents #hs-parent-word-form,
+  #parents #hs-parent-word-preview {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  #parents .hs-parent-syllable {
+    font-size: 20px;
+    padding: 10px 16px;
+  }
+
+  #parents .hs-parent-note {
+    min-width: 54px;
+    padding: 10px;
+  }
+
+  #parents .hs-parent-note-symbol {
+    font-size: 30px;
+  }
+
+}
+
+/* ===== End HeartSync Create Learning Word V1 ===== */
