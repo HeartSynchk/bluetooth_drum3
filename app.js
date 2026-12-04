@@ -2323,7 +2323,7 @@ if (getCurrentWordData().restBeats) {
   ).textContent = `${i + 1} / ${dots.length}`;
 
   wordPrev.disabled = i === 0;
-  wordNext.disabled = i === wordOrder.length - 1;
+wordNext.disabled = false;
 
   wordPrev.title = wordNext.title = "";
 }
@@ -2628,7 +2628,11 @@ wordPrev.addEventListener("click", () => {
 });
 
 wordNext.addEventListener("click", () => {
-  changeWord(1);
+  if (currentWord === "watermelon") {
+    openMemoryAdventure();
+  } else {
+    changeWord(1);
+  }
 });
 
 document.getElementById("apple-back")
@@ -2779,6 +2783,315 @@ new MutationObserver(() => {
   attributeFilter: ["hidden"]
 });
 
+  // ===== Fruits Memory Adventure =====
+
+const memoryPanel = document.createElement("section");
+
+memoryPanel.className = "hs-memory-panel";
+memoryPanel.hidden = true;
+
+memoryPanel.innerHTML = `
+  <h2 id="memory-title"></h2>
+  <p id="memory-position"></p>
+
+  <img id="memory-host" class="memory-mascot" alt="">
+
+  <h3 id="memory-question"></h3>
+
+  <button id="memory-listen"></button>
+  <button id="memory-hint"></button>
+
+  <div id="memory-options"></div>
+
+  <div class="memory-guide">
+    <img src="assets/mascots/xingxing01_ready.png"
+         alt="Xingxing">
+    <p id="memory-feedback" role="status"></p>
+  </div>
+
+  <button id="memory-back"></button>
+  <button id="memory-next"></button>
+`;
+
+applePage.appendChild(memoryPanel);
+
+const mem = id =>
+  memoryPanel.querySelector("#" + id);
+
+let memoryQuestions = [];
+let memoryIndex = 0;
+let memoryAnswered = false;
+let memoryTried = false;
+let memoryHint = false;
+
+function shuffleMemory(items) {
+  const list = [...items];
+
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+
+  return list;
+}
+
+function openMemoryAdventure() {
+  stopAppleDemo();
+  clearPoses();
+
+  memoryQuestions = shuffleMemory(wordOrder)
+    .map(word => ({
+      type: "fruit",
+      answer: word,
+      options: shuffleMemory([
+        word,
+        ...shuffleMemory(
+          wordOrder.filter(w => w !== word)
+        ).slice(0, 2)
+      ])
+    }));
+
+  memoryQuestions.push(
+    {
+      en: "Which note lasts one beat?",
+      zh: "哪個音符代表一拍？",
+      answer: "♩",
+      options: ["♩", "♪", "rest"]
+    },
+    {
+      en: "Which note lasts half a beat?",
+      zh: "哪個音符代表半拍？",
+      answer: "♪",
+      options: ["♩", "♪", "rest"]
+    },
+    {
+      en: "Which symbol means one beat of silence?",
+      zh: "哪個符號代表安靜一拍？",
+      answer: "rest",
+      options: ["♩", "♪", "rest"]
+    },
+    {
+      en: "Which rhythm lasts two beats?",
+      zh: "哪個節奏合起來是兩拍？",
+      answer: "♩ ♪ ♪",
+      options: ["♩", "♩ ♪ ♪", "♪ ♪"]
+    }
+  );
+
+  memoryIndex = 0;
+  memoryAnswered = false;
+  memoryTried = false;
+  memoryHint = false;
+
+  applePage.classList.add("hs-memory-open");
+  memoryPanel.hidden = false;
+
+  renderMemory();
+  memoryPanel.scrollIntoView();
+}
+
+function renderMemory() {
+  const q = memoryQuestions[memoryIndex];
+  const fruit = q?.type === "fruit";
+
+  mem("memory-title").textContent = zh()
+    ? "水果記憶大冒險"
+    : "Fruits Memory Adventure";
+
+  mem("memory-position").textContent = q
+    ? `${memoryIndex + 1} / ${memoryQuestions.length}`
+    : "⭐";
+
+  mem("memory-host").src = mascotFolder +
+    (!q
+      ? "xingxing04_finish.png"
+      : fruit
+        ? "XinXin_01_ready.png"
+        : "01_ready.png");
+
+  mem("memory-question").textContent = !q
+    ? zh()
+      ? "完成水果記憶大冒險！"
+      : "Adventure complete!"
+    : fruit
+      ? zh()
+        ? "聽一聽，找出正確的水果！"
+        : "Listen and find the fruit!"
+      : zh() ? q.zh : q.en;
+
+  mem("memory-listen").hidden = !fruit;
+  mem("memory-hint").hidden = !fruit;
+
+  mem("memory-listen").textContent = zh()
+    ? "🔊 聽一聽"
+    : "🔊 Listen";
+
+  mem("memory-hint").textContent =
+    fruit && memoryHint
+      ? WORD_RHYTHMS[q.answer].word
+      : zh() ? "看看單字" : "Show the Word";
+
+  mem("memory-back").textContent = zh()
+    ? "返回水果課程"
+    : "Back to Fruits";
+
+  mem("memory-next").textContent = !q
+    ? zh() ? "再玩一次" : "Play Again"
+    : memoryAnswered
+      ? zh() ? "下一題" : "Next"
+      : zh() ? "跳到下一題" : "Skip / Next";
+
+  const options = mem("memory-options");
+  options.replaceChildren();
+
+  if (q) {
+    q.options.forEach(value => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "memory-option";
+
+      if (fruit) {
+        const d = WORD_RHYTHMS[value];
+
+        const picture = document.createElement("div");
+        picture.className = "memory-picture";
+
+        const img = document.createElement("img");
+        img.src = d.word + ".jpg";
+        img.alt = d.word;
+
+        picture.appendChild(img);
+        button.appendChild(picture);
+
+      } else if (value === "rest") {
+        button.innerHTML = quarterRestSVG(48);
+
+        button.setAttribute(
+          "aria-label",
+          zh() ? "四分休止符" : "Quarter Rest"
+        );
+
+      } else {
+        button.textContent = value;
+      }
+
+      if (memoryAnswered && value === q.answer) {
+        button.classList.add("is-match");
+      }
+
+      button.addEventListener("click", () => {
+        if (memoryAnswered) return;
+
+        memoryAnswered = value === q.answer;
+        memoryTried = true;
+
+        renderMemory();
+      });
+
+      options.appendChild(button);
+    });
+  }
+
+  mem("memory-feedback").textContent = !q
+    ? zh()
+      ? "謝謝你和我們一起探索水果世界！"
+      : "Thank you for exploring the fruit world with us!"
+    : memoryAnswered
+      ? zh() ? "做得好！" : "Well done!"
+      : memoryTried
+        ? zh()
+          ? "我們可以再試一次！"
+          : "Let's try another one!"
+        : zh()
+          ? "慢慢來，按照自己的速度學習。"
+          : "Take your time. Learn at your own pace.";
+}
+
+mem("memory-listen").addEventListener("click", () => {
+  const q = memoryQuestions[memoryIndex];
+
+  if (q?.type !== "fruit") return;
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+
+    const voice = new SpeechSynthesisUtterance(
+      WORD_RHYTHMS[q.answer].word
+    );
+
+    voice.lang = "en-US";
+    voice.rate = 0.85;
+
+    voice.onerror = () => {
+      if (!memoryPanel.hidden &&
+          memoryQuestions[memoryIndex] === q) {
+        memoryHint = true;
+        renderMemory();
+      }
+    };
+
+    speechSynthesis.speak(voice);
+
+  } else {
+    memoryHint = true;
+    renderMemory();
+  }
+});
+
+mem("memory-hint").addEventListener("click", () => {
+  memoryHint = true;
+  renderMemory();
+});
+
+mem("memory-next").addEventListener("click", () => {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  if (memoryIndex >= memoryQuestions.length) {
+    openMemoryAdventure();
+    return;
+  }
+
+  memoryIndex++;
+  memoryAnswered = false;
+  memoryTried = false;
+  memoryHint = false;
+
+  renderMemory();
+});
+
+function closeMemoryAdventure() {
+  memoryPanel.hidden = true;
+  applePage.classList.remove("hs-memory-open");
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+}
+
+mem("memory-back").addEventListener("click", () => {
+  closeMemoryAdventure();
+  refreshAppleText();
+  actualPoses();
+});
+
+document.getElementById("language-select")
+  .addEventListener("change", () => {
+    if (!memoryPanel.hidden) renderMemory();
+  });
+
+new MutationObserver(() => {
+  if (applePage.hidden && !memoryPanel.hidden) {
+    closeMemoryAdventure();
+  }
+}).observe(applePage, {
+  attributes: true,
+  attributeFilter: ["hidden"]
+});
+
+// ===== End Fruits Memory Adventure =====
 updateLanguage();
 
 })();
