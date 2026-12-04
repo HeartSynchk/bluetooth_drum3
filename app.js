@@ -1270,6 +1270,7 @@ hitDisplay.textContent =
 
 
   function onDrumDisconnected() {
+    window.heartSyncSendDrumCommand = null;
     setStatus('connectionDisconnected');
     connectButton.textContent =
       window.heartSyncTranslate('connectionConnect');
@@ -1341,29 +1342,42 @@ hitDisplay.textContent =
 
       await hitCharacteristic.startNotifications();
       
-      // ===== Send RESET to Physical Drum =====
-      window.heartSyncResetPhysicalDrum = async function () {
+     // ===== HeartSync 通用 BLE 指令 =====
 
-        if (!drumDevice?.gatt?.connected) {
-          console.warn("HeartSync Drum not connected");
-          return;
-        }
+let writeQueue = Promise.resolve();
 
-        try {
-          const resetCommand =
-            new TextEncoder().encode("RESET");
+const encoder = new TextEncoder();
 
-          await hitCharacteristic.writeValueWithResponse(
-            resetCommand
-          );
+const sendDrumCommand = (command) => {
 
-          console.log("HeartSync RESET sent!");
+  writeQueue = writeQueue.then(async () => {
 
-        } catch (error) {
-          console.error("HeartSync RESET failed:", error);
-        }
-      };
+    if (
+      window.heartSyncSendDrumCommand !== sendDrumCommand ||
+      !drumDevice?.gatt?.connected
+    ) return;
 
+    await hitCharacteristic.writeValueWithResponse(
+      encoder.encode(command)
+    );
+
+  }).catch(error => {
+
+    console.error(
+      "HeartSync BLE command failed:",
+      command,
+      error
+    );
+
+  });
+
+  return writeQueue;
+};
+
+window.heartSyncSendDrumCommand = sendDrumCommand;
+
+window.heartSyncResetPhysicalDrum = () =>
+  sendDrumCommand("RESET");
 
       setStatus('connectionConnected');
       connectButton.textContent =
@@ -1572,28 +1586,57 @@ function getCurrentTotalBeats() {
   // ===== HeartSync 通用單字 LED 燈環 =====
   function updateWordLedRing(completedBeats, totalBeats) {
 
-    // 確保總拍數有效
-    const total = Math.max(1, totalBeats);
+  const total = Math.max(1, totalBeats);
 
-    // 已完成拍數不能小於 0 或超出總拍數
-    const completed = Math.min(
-      Math.max(completedBeats, 0),
-      total
+  const completed = Math.min(
+    Math.max(completedBeats, 0),
+    total
+  );
+
+  const numberToLight = Math.round(
+    APPLE_LED_COUNT * completed / total
+  );
+
+  // 更新網頁 LED
+
+  ledDots.forEach(function (dot, index) {
+
+    dot.classList.toggle(
+      "is-on",
+      index < numberToLight
     );
 
-    // 根據拍數計算應亮起多少顆 LED
-    const numberToLight = Math.round(
-      APPLE_LED_COUNT * completed / total
+  });
+
+  // ===== 同步實體鼓燈光 =====
+
+  if (visible()) {
+
+    const brightness = Math.round(
+      Math.min(
+        70,
+        Math.max(
+          0,
+          Number(
+            document.getElementById(
+              "drum-brightness"
+            )?.value ?? 30
+          )
+        )
+      )
     );
 
-    ledDots.forEach(function (dot, index) {
-      dot.classList.toggle(
-        "is-on",
-        index < numberToLight
-      );
-    });
+    const lightMode =
+      window.heartSyncSession?.visual === "colourful"
+        ? "C"
+        : "G";
+
+    window.heartSyncSendDrumCommand?.(
+      `SYNC:${completed}:${total}:${brightness}:${lightMode}`
+    );
+
   }
-
+}
   // Apple 保留原本的呼叫方式
 function updateAppleLedRing(totalBeats = getCurrentTotalBeats()) {
     updateWordLedRing(hits, totalBeats);
@@ -2664,18 +2707,13 @@ wordNext.disabled = false;
 }
 
 function changeWord(step) {
+
   const i = wordOrder.indexOf(currentWord) + step;
 
   if (!wordOrder[i]) return;
 
-  if (
-    currentWord === "apple" ||
-    wordOrder[i] === "apple"
-  ) {
-    window.heartSyncResetPhysicalDrum?.();
-  }
-
   currentWord = wordOrder[i];
+
   musicMode = false;
 
   resetApple();
@@ -3118,17 +3156,16 @@ drum.addEventListener("click", tapApple);
 
 document.getElementById("hs-apple-reset")
   .addEventListener("click", () => {
+
     resetApple();
 
-    if (currentWord === "apple") {
-      window.heartSyncResetPhysicalDrum?.();
-    }
   });
 
-// 實體鼓暫時保留 Apple 兩拍模式
-window.addEventListener("heartsync:drum-hit", () => {
-  if (currentWord === "apple") tapApple();
-});
+// ===== 全部課程共用實體鼓 =====
+window.addEventListener(
+  "heartsync:drum-hit",
+  tapApple
+);
 
 // ===== 拍拍音符介紹 =====
 
@@ -3210,13 +3247,25 @@ document.getElementById("language-select")
   .addEventListener("change", updateLanguage);
 
 new MutationObserver(() => {
+
   if (!visible()) {
+
     stopAppleDemo();
     clearPoses();
+
+    window.heartSyncSendDrumCommand?.("FREE");
+
+  } else {
+
+    updateAppleLedRing();
+
   }
+
 }).observe(applePage, {
+
   attributes: true,
-  attributeFilter: ["hidden"]
+  attributeFilter: ["hidden", "class"]
+
 });
 
   // ===== Fruits Memory Adventure =====
