@@ -1435,18 +1435,30 @@ const APPLE_LED_COUNT = 46;
 
 const WORD_RHYTHMS = {
   apple: {
+    word: "Apple",
+    meaning: "蘋果",
     beats: 2,
-    syllables: ["AP", "ple"]
+    syllables: ["AP", "ple"],
+    stressIndex: 0,
+    musicLevel: 1
   },
 
   grape: {
+    word: "Grape",
+    meaning: "葡萄",
     beats: 1,
-    syllables: ["GRAPE"]
+    syllables: ["GRAPE"],
+    stressIndex: 0,
+    musicLevel: 1
   },
 
   banana: {
+    word: "Banana",
+    meaning: "香蕉",
     beats: 3,
-    syllables: ["ba", "NA", "na"]
+    syllables: ["ba", "NA", "na"],
+    stressIndex: 1,
+    musicLevel: 1
   }
 };
 
@@ -1454,8 +1466,12 @@ const WORD_RHYTHMS = {
 
 let currentWord = "apple";
 
+function getCurrentWordData() {
+  return WORD_RHYTHMS[currentWord];
+}
+
 function getCurrentTotalBeats() {
-  return WORD_RHYTHMS[currentWord].beats;
+  return getCurrentWordData().syllables.length;
 }
 
   const svgNS = "http://www.w3.org/2000/svg";
