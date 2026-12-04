@@ -2032,6 +2032,73 @@ function refreshAppleText() {
         : `Demo complete! Try ${n} ${n === 1 ? "tap" : "taps"} at your own pace.`;
   }
 
+  // ===== 休止符教學提示 =====
+
+const restCard = applePage.querySelector(
+  ".hs-word-rest"
+);
+
+const restButton = document.getElementById(
+  "hs-apple-note-audio"
+);
+
+if (restButton) {
+  restButton.textContent = d.restBeats
+    ? zh()
+      ? "🔊 聽休止符介紹"
+      : "🔊 Hear the Rest"
+    : zh()
+      ? "🔊 聽音符介紹"
+      : "🔊 Hear the Note";
+}
+
+if (d.restBeats) {
+  const resting =
+    !!demoMode && demoBeat === n;
+
+  if (restCard) {
+    restCard.querySelector(
+      ".hs-word-rest-label"
+    ).textContent = zh() ? "休止" : "Rest";
+
+    restCard.classList.toggle(
+      "is-active", resting
+    );
+  }
+
+  if (resting) {
+
+    progress.textContent = zh()
+      ? "安靜一拍，不用敲鼓。"
+      : "Rest for one beat. No tapping.";
+
+    rhythm.textContent = zh()
+      ? "休止符代表音樂中的停頓。"
+      : "A rest is a moment of silence.";
+
+    star.textContent = zh()
+      ? "享受這安靜的一拍吧！"
+      : "Enjoy this quiet moment!";
+
+  } else if (demoMode === "practice-rest") {
+
+    rhythm.textContent = zh()
+      ? "接下來安靜一拍吧！"
+      : "Now enjoy one quiet beat!";
+
+  } else if (demoMode || hits === 0) {
+
+    rhythm.textContent = zh()
+      ? `先敲 ${n} 下，再安靜一拍！`
+      : `Tap ${n} ${n === 1 ? "time" : "times"}, then rest for one beat!`;
+
+  } else if (done) {
+
+    rhythm.textContent = zh()
+      ? "做得好！停頓也是音樂的一部分。"
+      : "Well done! Silence is part of music too!";
+  }
+}
   const label = applePage.querySelector(
     '[data-i18n="appleVoiceDrum"]'
   );
@@ -2192,8 +2259,45 @@ function tapApple() {
       ? "done"
       : "first";
 
+if (
+  getCurrentWordData().restBeats &&
+  hits === getCurrentTotalBeats()
+) {
+  clearPoses();
+
+  demoMode = "practice-rest";
+  demoBeat = hits - 1;
+
+  const token = demoToken;
+
+  pose(
+    wordPanda,
+    hits % 2
+      ? "02_left_tap_AP.png"
+      : "03_right_tap_ple.png"
+  );
+
   refreshAppleText();
-  actualPoses(true);
+
+  demoTimers.push(setTimeout(() => {
+    if (token === demoToken && visible()) {
+      showRestBeat();
+    }
+  }, 800));
+
+  demoTimers.push(setTimeout(() => {
+    if (token === demoToken && visible()) {
+      stopAppleDemo();
+      refreshAppleText();
+      actualPoses(true);
+    }
+  }, 1600));
+
+  return;
+}
+
+refreshAppleText();
+actualPoses(true);
 }
 
 // ===== 通用 Watch Rhythm =====
@@ -2234,7 +2338,20 @@ function showDemoBeat(i) {
 
   refreshAppleText();
 }
+function showRestBeat() {
+  demoBeat = getCurrentTotalBeats();
 
+  if (demoMode !== "practice-rest") {
+    parts().forEach(s => {
+      s.classList.remove("is-active");
+    });
+  }
+
+  pose(wordPanda, "01_ready.png");
+  pose(wordStar, "xingxing02_encourage.png");
+
+  refreshAppleText();
+}
 function watchCurrentWord() {
   if (!visible()) return;
 
@@ -2272,9 +2389,23 @@ function watchCurrentWord() {
       }, 100 + 800 * i));
     });
 
-    demoTimers.push(setTimeout(() => {
-      if (valid()) finishDemo(mode);
-    }, 300 + 800 * getCurrentTotalBeats()));
+const n = getCurrentTotalBeats();
+
+const rest =
+  getCurrentWordData().restBeats || 0;
+
+if (rest) {
+  demoTimers.push(setTimeout(() => {
+    if (valid()) showRestBeat();
+  }, 100 + 800 * n));
+}
+
+demoTimers.push(setTimeout(() => {
+  if (valid()) finishDemo(mode);
+}, rest
+  ? 100 + 800 * (n + rest)
+  : 300 + 800 * n
+));
   }
 
   if (
@@ -2465,6 +2596,16 @@ noteButton.addEventListener("click", () => {
 
   const d = getCurrentWordData();
   const n = getCurrentTotalBeats();
+  if (d.restBeats) {
+  speakWord(
+    zh()
+      ? "這是四分休止符！代表安靜一拍，不需要敲鼓。停頓也是音樂的一部分。"
+      : "This is a quarter rest! It means one beat of silence. We do not tap the drum. Silence is part of music too!",
+    zh() ? "zh-TW" : "en-US"
+  );
+
+  return;
+}
 
   speakWord(
     zh()
