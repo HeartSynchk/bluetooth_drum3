@@ -1959,59 +1959,19 @@ function renderWordPicture() {
     window.heartSyncSession?.visual || "gentle";
 
   if (currentWord === "apple") {
+
     wordImage.src = visual === "colourful"
       ? wordImage.dataset.colourfulSrc
       : wordImage.dataset.gentleSrc;
 
   } else {
-    // 暫時使用內置水果圖卡
-    const art = currentWord === "grape"
-      ? `<path d="M160 70 Q160 34 190 30" stroke="#63855A" stroke-width="8" fill="none"/>
-         <g fill="#AC83C4" stroke="#825B96" stroke-width="3">
-         <circle cx="112" cy="89" r="26"/>
-         <circle cx="160" cy="86" r="26"/>
-         <circle cx="208" cy="92" r="26"/>
-         <circle cx="137" cy="135" r="26"/>
-         <circle cx="184" cy="135" r="26"/>
-         <circle cx="160" cy="180" r="26"/>
-         </g>`
-      : `<path d="M60 70 Q111 185 220 129 Q251 115 263 73 Q260 193 176 215 Q93 227 60 88Z" fill="#F6CC65" stroke="#BC9341" stroke-width="4"/>
-         <path d="M77 94 Q133 185 237 135" fill="none" stroke="#FFE99E" stroke-width="10" stroke-linecap="round"/>`;
 
-    const card = `
-      <svg xmlns="http://www.w3.org/2000/svg"
-           width="320" height="340"
-           viewBox="0 0 320 340">
-        ${art}
+    wordImage.src = d.word + ".jpg";
 
-        <text x="160" y="270"
-              text-anchor="middle"
-              font-family="sans-serif"
-              font-size="42"
-              font-weight="bold"
-              fill="#795449">
-          ${d.word}
-        </text>
-
-        <text x="160" y="308"
-              text-anchor="middle"
-              font-family="sans-serif"
-              font-size="24"
-              fill="#795449">
-          ${d.meaning}
-        </text>
-      </svg>`;
-
-    wordImage.src =
-      "data:image/svg+xml;charset=utf-8," +
-      encodeURIComponent(card);
   }
 
   wordImage.alt = d.word + " " + d.meaning;
 }
-
-// ===== 重置及切換單字 =====
-
 function resetApple() {
   stopAppleDemo();
 
