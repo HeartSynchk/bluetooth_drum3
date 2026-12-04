@@ -2885,9 +2885,10 @@ function watchCurrentWord() {
       requestAnimationFrame(syncVoiceAndDrum);
     }
 
-    audio.src =
-      "assets/audio/HeartSync_Synced_Fruit_Audio/" +
-      currentWord + "-pronunciation.wav";
+audio.src = (currentWorld === "fruits"
+  ? "assets/audio/HeartSync_Synced_Fruit_Audio/"
+  : "assets/audio/HeartSync_56_Synced_WAV/") +
+  d.word.toLowerCase() + "-pronunciation.wav";
 
     audio.onerror = fail;
 
