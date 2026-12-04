@@ -3945,12 +3945,14 @@ max-height: min(43dvh, 380px) !important;
   margin: 6px auto 0 !important;
 }
   /* XinXin and English panel */
-  #apple-learning .hs-apple-panel:first-child
-  .hs-apple-character {
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin-bottom: 6px !important;
-  }
+#apple-learning .hs-apple-panel:first-child
+.hs-apple-character {
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 6px !important;
+  position: relative;
+  top: 24px;
+}
 
 #apple-learning .hs-apple-panel:first-child
 .hs-apple-character img {
