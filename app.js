@@ -212,6 +212,28 @@ parentsLibraryButton: 'View My Words',
 
 parentsJourneyTitle: 'Learning Journey',
 parentsJourneyDesc: "Discover your child's learning experiences and celebrate their growth.",
+      // ===== Create Learning Word =====
+
+parentWordIntro: 'Every word is the beginning of a new adventure.',
+
+parentEnglishWord: 'English Word',
+parentSyllables: 'Syllables',
+
+parentSyllablesHint: 'Separate syllables with dots. Use capital letters for the stressed syllable.',
+
+parentGeneratePreview: 'Generate Preview',
+parentLearningPreview: 'LEARNING PREVIEW',
+parentSaveWord: 'Save to My Word Library',
+
+parentBeatCountOne: '{n} Beat',
+parentBeatCount: '{n} Beats',
+parentBeatLabel: 'Beat {n}',
+
+parentWordInvalid: 'Please enter one English word using letters only.',
+
+parentSyllablesInvalid: 'Please enter syllables separated by dots.',
+
+parentSyllablesMismatch: 'The syllables must match the spelling of the English word.',
       contactTitle: 'Contact Us',
       contactIntro: "Have a question about HeartSync? We'd love to hear from you!",
       storyTitle: 'Our Story',
@@ -378,6 +400,28 @@ parentsLibraryButton: '查看我的單詞',
 
 parentsJourneyTitle: '學習旅程',
 parentsJourneyDesc: '了解孩子的學習體驗，陪伴每一步成長。',
+      // ===== Create Learning Word =====
+
+parentWordIntro: '每一個單詞，都是一段新冒險的開始。',
+
+parentEnglishWord: '英文單詞',
+parentSyllables: '音節',
+
+parentSyllablesHint: '請使用圓點分隔音節，並以大寫字母表示重音。',
+
+parentGeneratePreview: '生成學習預覽',
+parentLearningPreview: '學習預覽',
+parentSaveWord: '儲存至我的單詞庫',
+
+parentBeatCountOne: '{n} 拍',
+parentBeatCount: '{n} 拍',
+parentBeatLabel: '第 {n} 拍',
+
+parentWordInvalid: '請輸入一個只包含英文字母的單詞。',
+
+parentSyllablesInvalid: '請輸入音節，並使用圓點分隔。',
+
+parentSyllablesMismatch: '音節組合必須與英文單詞的拼寫一致。',
       storyTitle: '我們的故事',
       storyPlaceholder: '即將推出',
       vmvTitle: '我們的願景、使命與核心價值',
@@ -3612,3 +3656,340 @@ updateLanguage();
 })();
 
 // ===== End HeartSync 通用學習流程 =====
+
+// ===== HeartSync Parent-Created Learning V1 =====
+
+(function () {
+
+  const parents = document.getElementById("parents");
+
+  if (!parents) return;
+
+  const hero = parents.querySelector(".hs-parents-hero");
+
+  const grid = parents.querySelector(".hs-parents-grid");
+
+  const createBtn =
+    document.getElementById("hs-parent-create-btn");
+
+  const createPanel =
+    document.getElementById("hs-parent-create-panel");
+
+  const backBtn =
+    document.getElementById("hs-parent-create-back");
+
+  const form =
+    document.getElementById("hs-parent-word-form");
+
+  const wordInput =
+    document.getElementById("hs-parent-word-input");
+
+  const syllablesInput =
+    document.getElementById("hs-parent-syllables-input");
+
+  const message =
+    document.getElementById("hs-parent-word-message");
+
+  const preview =
+    document.getElementById("hs-parent-word-preview");
+
+  const previewWord =
+    document.getElementById("hs-parent-preview-word");
+
+  const previewSyllables =
+    document.getElementById("hs-parent-preview-syllables");
+
+  const previewBeats =
+    document.getElementById("hs-parent-preview-beats");
+
+  const previewNotes =
+    document.getElementById("hs-parent-preview-notes");
+
+  const languageSelect =
+    document.getElementById("language-select");
+
+
+  // ===== 確認頁面元素 =====
+
+  if (
+    !hero ||
+    !grid ||
+    !createBtn ||
+    !createPanel ||
+    !backBtn ||
+    !form ||
+    !wordInput ||
+    !syllablesInput ||
+    !message ||
+    !preview ||
+    !previewWord ||
+    !previewSyllables ||
+    !previewBeats ||
+    !previewNotes
+  ) return;
+
+
+  let previewData = null;
+
+  let messageKey = "";
+
+
+  // ===== 中英文翻譯 =====
+
+  function t(key) {
+
+    return window.heartSyncTranslate?.(key) ?? key;
+
+  }
+
+
+  function showMessage(key) {
+
+    messageKey = key;
+
+    message.textContent = key ? t(key) : "";
+
+  }
+
+
+  // ===== 開啟自訂單詞頁面 =====
+
+  createBtn.addEventListener("click", () => {
+
+    hero.hidden = true;
+
+    grid.hidden = true;
+
+    createPanel.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    wordInput.focus();
+
+  });
+
+
+  // ===== 返回家長專區 =====
+
+  backBtn.addEventListener("click", () => {
+
+    createPanel.hidden = true;
+
+    hero.hidden = false;
+
+    grid.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    createBtn.focus();
+
+  });
+
+
+  // ===== 顯示學習預覽 =====
+
+  function renderPreview() {
+
+    if (!previewData) {
+
+      preview.hidden = true;
+
+      return;
+
+    }
+
+    const { word, syllables } = previewData;
+
+    previewWord.textContent = word;
+
+    previewSyllables.replaceChildren();
+
+    previewNotes.replaceChildren();
+
+
+    // ===== 音節及重音 =====
+
+    syllables.forEach((part) => {
+
+      const chip = document.createElement("span");
+
+      chip.className = "hs-parent-syllable";
+
+      chip.textContent = part;
+
+      if (part === part.toUpperCase()) {
+
+        chip.classList.add("is-stressed");
+
+      }
+
+      previewSyllables.appendChild(chip);
+
+    });
+
+
+    // ===== 計算總拍數 =====
+
+    const beats = syllables.length;
+
+    previewBeats.textContent = t(
+      beats === 1
+        ? "parentBeatCountOne"
+        : "parentBeatCount"
+    ).replace("{n}", beats);
+
+
+    // ===== 生成四分音符 =====
+
+    syllables.forEach((part, index) => {
+
+      const note = document.createElement("div");
+
+      note.className = "hs-parent-note";
+
+      const symbol = document.createElement("span");
+
+      symbol.className = "hs-parent-note-symbol";
+
+      symbol.textContent = "♩";
+
+      const label = document.createElement("span");
+
+      label.className = "hs-parent-note-label";
+
+      label.textContent = t(
+        "parentBeatLabel"
+      ).replace("{n}", index + 1);
+
+      note.appendChild(symbol);
+
+      note.appendChild(label);
+
+      previewNotes.appendChild(note);
+
+    });
+
+    preview.hidden = false;
+
+  }
+
+
+  // ===== 生成自訂單詞 =====
+
+  form.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    showMessage("");
+
+    previewData = null;
+
+    preview.hidden = true;
+
+    const word = wordInput.value.trim();
+
+    const syllables = syllablesInput.value
+      .trim()
+      .split(/[·.]/)
+      .map(part => part.trim());
+
+
+    // ===== 檢查英文單詞 =====
+
+    if (!/^[A-Za-z]+$/.test(word)) {
+
+      showMessage("parentWordInvalid");
+
+      return;
+
+    }
+
+
+    // ===== 檢查音節格式 =====
+
+    if (
+      !syllables.length ||
+      syllables.some(
+        part => !/^[A-Za-z]+$/.test(part)
+      )
+    ) {
+
+      showMessage("parentSyllablesInvalid");
+
+      return;
+
+    }
+
+
+    // ===== 確認拼寫一致 =====
+
+    if (
+      syllables.join("").toLowerCase() !==
+      word.toLowerCase()
+    ) {
+
+      showMessage("parentSyllablesMismatch");
+
+      return;
+
+    }
+
+
+    // ===== 建立學習資料 =====
+
+    previewData = {
+
+      word: word,
+
+      syllables: syllables,
+
+      totalBeats: syllables.length
+
+    };
+
+    renderPreview();
+
+  });
+
+
+  // ===== 修改內容後清除舊預覽 =====
+
+  function invalidatePreview() {
+
+    previewData = null;
+
+    preview.hidden = true;
+
+    showMessage("");
+
+  }
+
+  wordInput.addEventListener(
+    "input",
+    invalidatePreview
+  );
+
+  syllablesInput.addEventListener(
+    "input",
+    invalidatePreview
+  );
+
+
+  // ===== 語言切換時更新預覽 =====
+
+  languageSelect?.addEventListener("change", () => {
+
+    showMessage(messageKey);
+
+    renderPreview();
+
+  });
+
+
+  // ===== 正式啟用建立單詞按鈕 =====
+
+  createBtn.disabled = false;
+
+})();
+
+// ===== End HeartSync Parent-Created Learning V1 =====
