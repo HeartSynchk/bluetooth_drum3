@@ -319,6 +319,7 @@ appleWatchBeatPle: '② ple: Soft beat',
 
 
 appleWatchVoiceDone: 'Demo complete! Now try tapping twice at your own pace.',
+      appleAudioError: 'Audio could not be played. Please try again.',
     },
 
     zh: {
@@ -461,6 +462,7 @@ appleWatchBeatAP: '① AP：重拍',
 appleWatchBeatPle: '② ple：輕拍',
 
 appleWatchVoiceDone: '示範完成！現在可以按照自己的速度敲兩下。',
+      appleAudioError: '音頻無法播放，請再試一次。',
     }
   };
 
@@ -2096,10 +2098,10 @@ appleRhythmAudio.onended = function () {
         .then(function () {
           requestAnimationFrame(syncAppleLights);
         })
-        .catch(function (error) {
-          console.error("Apple 音頻播放失敗:", error);
-          progress.textContent = "音頻無法播放，請再試一次。";
-        });
+.catch(function (error) {
+  console.error("Apple 音頻播放失敗:", error);
+  progress.textContent = appleText("appleAudioError");
+});
 
     });
   }
