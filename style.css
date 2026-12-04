@@ -3954,8 +3954,8 @@ max-height: min(43dvh, 380px) !important;
 
 #apple-learning .hs-apple-panel:first-child
 .hs-apple-character img {
-  width: 104px !important;
-  height: 104px !important;
+  width: 140px !important;
+  height: 140px !important;
   object-fit: contain !important;
 }
 
