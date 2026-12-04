@@ -2029,7 +2029,21 @@ function actualPoses(animate = false) {
 }
 
 // ===== 停止節奏示範 =====
+// ===== HeartSync 單字發音同步時間 =====
 
+const WORD_VOICE_CUES = {
+  grape:      [0.15],
+  banana:     [0.12, 0.25, 0.45],
+  peach:      [0.16],
+  strawberry: [0.29, 0.51, 0.64],
+  pear:       [0.16],
+  pineapple:  [0.15, 0.38, 0.60],
+  watermelon: [0.18, 0.32, 0.47, 0.64]
+};
+
+const wordRhythmAudio = new Audio();
+
+wordRhythmAudio.preload = "auto";
 function stopAppleDemo() {
   demoToken++;
     wordRhythmAudio.onended = null;
