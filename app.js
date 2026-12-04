@@ -2080,8 +2080,13 @@ if (time >= 0.32) {
   
 appleRhythmAudio.onended = function () {
   stopAppleDemo();
+
   progress.textContent =
-    appleText("appleWatchVoiceDone");
+    hits === 0
+      ? appleText("appleWatchVoiceDone")
+      : hits === 1
+        ? appleText("appleProgressFirst")
+        : appleText("appleProgressDone");
 };
 
       // 從頭開始播放
