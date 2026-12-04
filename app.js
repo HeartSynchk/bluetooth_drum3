@@ -1699,17 +1699,6 @@ function stopAppleDemo() {
   });
 }
   
-// 停止音頻並回到開頭
-appleRhythmAudio.pause();
-appleRhythmAudio.currentTime = 0;
-
-  demoTimers.forEach(clearTimeout);
-  demoTimers = [];
-
-  // 恢復孩子實際完成的拍數
-  ap.classList.toggle("is-active", hits >= 1);
-  ple.classList.toggle("is-active", hits >= 2);
-}
 
 
 let appleDialogueState = "welcome";
