@@ -4200,3 +4200,25 @@ html:lang(zh) #apple-learning #hs-apple-progress::before {
 html[lang="en"] #apple-learning #hs-apple-star::before {
   content: "Xingxing";
 }
+
+/* HeartSync - Xingxing desktop size */
+
+@media (min-width: 1200px) and (max-height: 1050px) {
+
+  /* Give Xingxing enough room */
+  #apple-learning .hs-apple-panel:nth-child(2)
+  > .hs-apple-guide {
+    grid-template-columns:
+      118px minmax(0, 1fr) auto !important;
+  }
+
+  /* Make Xingxing larger */
+  #apple-learning .hs-apple-guide
+  #hs-apple-xingxing {
+    width: 112px !important;
+    height: 112px !important;
+    flex: 0 0 112px !important;
+    object-fit: contain !important;
+  }
+
+}
