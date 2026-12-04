@@ -1537,6 +1537,69 @@ function updateAppleLedRing(totalBeats = getCurrentTotalBeats()) {
   
   const ap = document.getElementById("hs-apple-ap");
   const ple = document.getElementById("hs-apple-ple");
+  // ===== HeartSync 通用單字顯示 =====
+
+function renderCurrentWord() {
+  const data = getCurrentWordData();
+
+  const container = applePage.querySelector(
+    ".hs-apple-syllables"
+  );
+
+  container.replaceChildren();
+
+  data.syllables.forEach((syllable, index) => {
+    let span;
+
+    if (currentWord === "apple") {
+      span = index === 0 ? ap : ple;
+    } else {
+      span = document.createElement("span");
+
+      span.style.background =
+        index === data.stressIndex
+          ? "#FFE0E5"
+          : "#F8EBDD";
+
+      span.style.color =
+        index === data.stressIndex
+          ? "#A94358"
+          : "#70534B";
+    }
+
+    span.textContent = syllable;
+    span.classList.remove("is-active");
+
+    container.appendChild(span);
+  });
+
+  // 自動更新節奏知識卡
+  const beatCard = applePage.querySelector(
+    ".hs-apple-beat-pill"
+  );
+
+  const label = beatCard.querySelector(
+    "[data-i18n]"
+  );
+
+  beatCard.replaceChildren(label);
+
+  data.syllables.forEach((syllable, index) => {
+    beatCard.append(
+      index === 0 ? " " : " - "
+    );
+
+    if (index === data.stressIndex) {
+      const strong = document.createElement("strong");
+      strong.textContent = syllable;
+      beatCard.appendChild(strong);
+    } else {
+      beatCard.append(syllable);
+    }
+  });
+}
+
+// ===== End 通用單字顯示 =====
   const progress = document.getElementById("hs-apple-progress");
   const star = document.getElementById("hs-apple-star");
   const english = document.getElementById(
@@ -1764,8 +1827,7 @@ firstBeatTime = null;
     clearTimeout(lightTimer);
     stopAppleDemo();
 
-    ap.classList.remove("is-active");
-    ple.classList.remove("is-active");
+    renderCurrentWord();
     drum.classList.remove("is-hit");
 
 
@@ -1913,7 +1975,9 @@ refreshAppleText();
         speechSynthesis.cancel();
 
         const voice =
-          new SpeechSynthesisUtterance("Apple");
+          new SpeechSynthesisUtterance(
+  getCurrentWordData().word
+);
 
         voice.lang = "en-US";
         voice.rate = 0.85;
