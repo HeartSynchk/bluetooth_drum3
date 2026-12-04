@@ -4190,3 +4190,9 @@ html:lang(zh) #apple-learning #hs-apple-progress::before {
 }
 
 /* ===== End Xingxing Name Label ===== */
+
+/* HeartSync - Xingxing bilingual name */
+
+html[lang="en"] #apple-learning #hs-apple-star::before {
+  content: "Xingxing";
+}
