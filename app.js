@@ -2907,6 +2907,123 @@ if (d.custom) {
 
 function coursePicture(d, review = false) {
   if (d.picture) return d.picture;
+  // ===== HeartSync 自訂單詞文字學習卡 =====
+
+if (d.custom) {
+
+  const colourful =
+    window.heartSyncSession?.visual === "colourful";
+
+  const background = colourful
+    ? "#FFE4D6"
+    : "#FFF8EF";
+
+  const accent = colourful
+    ? "#B85B78"
+    : "#A4677C";
+
+  const word = String(d.word ?? "");
+
+  const lines = word.match(/.{1,16}/g) || [""];
+
+  const longest = Math.max(
+    1,
+    ...lines.map(line => line.length)
+  );
+
+  const fontSize = Math.min(
+    48,
+    Math.floor(280 / longest)
+  );
+
+  const lineHeight = fontSize * 1.3;
+
+  const wordLabels = lines.map((line, index) => {
+
+    const y = 185 +
+      (index - (lines.length - 1) / 2) *
+      lineHeight;
+
+    return `
+      <text x="180" y="${y}"
+        text-anchor="middle"
+        font-size="${fontSize}"
+        font-weight="bold"
+        fill="#633F4E">
+        ${line}
+      </text>`;
+
+  }).join("");
+
+
+  const svg = `
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 360 300"
+         font-family="Arial, sans-serif">
+
+      <rect width="360"
+            height="300"
+            rx="28"
+            fill="${background}"/>
+
+      <rect x="12"
+            y="12"
+            width="336"
+            height="276"
+            rx="22"
+            fill="none"
+            stroke="${accent}"
+            stroke-opacity="0.2"
+            stroke-width="2"/>
+
+      <g transform="translate(130 38)">
+
+        <path
+          d="M50 18
+             Q30 3 8 13
+             L8 48
+             Q30 39 50 54
+             Q70 39 92 48
+             L92 13
+             Q70 3 50 18Z"
+          fill="#FFFFFF"
+          stroke="${accent}"
+          stroke-width="2.5"
+          stroke-linejoin="round"/>
+
+        <path
+          d="M50 18 V54
+             M17 23 Q31 18 41 26
+             M17 31 Q31 26 41 34
+             M59 26 Q69 18 83 23
+             M59 34 Q69 26 83 31"
+          fill="none"
+          stroke="${accent}"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+      </g>
+
+      ${wordLabels}
+
+      <text x="180"
+            y="266"
+            text-anchor="middle"
+            font-size="13"
+            letter-spacing="3"
+            fill="${accent}">
+        HEARTSYNC
+      </text>
+
+    </svg>`;
+
+  return "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(svg);
+
+}
+
+// ===== End 自訂單詞文字學習卡 =====
 
   // ===== HeartSync 自訂單詞文字學習卡 =====
 
