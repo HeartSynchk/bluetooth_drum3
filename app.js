@@ -2416,8 +2416,21 @@ label.textContent = canSync
 
 // ===== 通用水果圖片 =====
 
-  function coursePicture(d, review = false) {
+function coursePicture(d, review = false) {
   if (d.picture) return d.picture;
+
+  // ===== 正式雙模式學習圖片 =====
+
+  if (d.symbol && !review) {
+    const visual =
+      window.heartSyncSession?.visual === "colourful"
+        ? "colourful"
+        : "gentle";
+
+    return "assets/" +
+      d.word.toLowerCase() +
+      "-" + visual + ".jpg";
+  }
 
   if (!d.symbol) return d.word + ".jpg";
 
