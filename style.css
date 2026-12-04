@@ -4047,10 +4047,13 @@ auto auto minmax(220px, 1fr)
 }
 
 
+
 #apple-learning #hs-apple-drum {
   width: 220px !important;
   height: 220px !important;
   margin: 0 auto !important;
+  position: relative;
+  top: 28px;
 }
   #apple-learning .hs-apple-panel:nth-child(2)
   > .hs-apple-beat-card {
