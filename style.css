@@ -4045,12 +4045,12 @@ auto auto minmax(220px, 1fr)
   height: 170px !important;
 }
 
-  #apple-learning #hs-apple-drum {
-    width: 168px !important;
-    height: 168px !important;
-    margin: 0 auto !important;
-  }
 
+#apple-learning #hs-apple-drum {
+  width: 220px !important;
+  height: 220px !important;
+  margin: 0 auto !important;
+}
   #apple-learning .hs-apple-panel:nth-child(2)
   > .hs-apple-beat-card {
     min-height: 118px !important;
