@@ -2079,18 +2079,18 @@ function resetApple() {
   drum.classList.remove("is-hit");
 
   renderCurrentWord();
-  if (getCurrentWordData().restBeats) {
+if (getCurrentWordData().restBeats) {
+  const rest = document.createElement("div");
 
-  const beatCard = applePage.querySelector(
-    ".hs-apple-beat-pill"
-  );
+  rest.className = "hs-word-rest";
 
-  const rest = document.createElement("strong");
+  rest.innerHTML =
+    quarterRestSVG(26) +
+    '<b class="hs-word-rest-label"></b>';
 
-rest.innerHTML = " · " + quarterRestSVG(20);
-  rest.style.color = "#62805B";
-
-  beatCard.appendChild(rest);
+  applePage.querySelector(
+    ".hs-apple-syllables"
+  ).appendChild(rest);
 }
 
   const row = applePage.querySelector(
