@@ -1681,16 +1681,19 @@ function refreshAppleText() {
     star.textContent =
       appleStarText("appleStarListen")
 
-  } else if (appleDialogueState === "first") {
+} else if (appleDialogueState === "first") {
 
+    // 心心：英文发音与音节
     english.textContent =
-      appleStarText("appleStarFirst")
+      appleText("appleEnglishBreakdown");
 
+    // 拍拍：第一拍完成，提示下一拍
     rhythm.textContent =
-      appleStarText("appleStarDone")
+      appleText("appleRhythmFirst");
 
+    // 星星：温柔鼓励
     star.textContent =
-      appleStarText("appleStarWelcome")
+      appleStarText("appleStarFirst");
 
   } else if (appleDialogueState === "done") {
 
@@ -1700,8 +1703,8 @@ function refreshAppleText() {
     rhythm.textContent =
       appleText("appleRhythmDone");
 
-    star.textContent =
-      appleText("appleStarDone");
+star.textContent =
+  appleStarText("appleStarDone");
 
   } else {
 
@@ -1711,8 +1714,8 @@ function refreshAppleText() {
     rhythm.textContent =
       appleText("appleRhythmIntro");
 
-    star.textContent =
-      appleText("appleStarWelcome");
+star.textContent =
+  appleStarText("appleStarWelcome");
   }
 }
 
