@@ -2287,16 +2287,18 @@ message.includes("① AP")
     } else if (message.includes("② ple")) {
       showPose("ple");
 
-    } else if (
+   } else if (
 
 message.includes("點擊鼓面") ||
 message.includes("Tap the drum") ||
 message.includes("示範完成") ||
-      message.includes("先看看") ||
-      message.includes("一起聽聽")
-    ) {
-      showPose("ready");
-    }
+message.includes("Demo complete!") ||
+message.includes("先看看") ||
+message.includes("一起聽聽")
+
+) {
+  showPose("ready");
+}
   }
 
   // 當原有遊戲更新拍數提示時，立即切換圖片
@@ -2467,14 +2469,16 @@ if (
     } else if (message.includes("② ple")) {
       setPose(star, poses.star.cheer);
 
-    } else if (
-      message.includes("點擊鼓面") ||
-      message.includes("示範完成") ||
-      message.includes("先看看") ||
-      message.includes("一起聽聽")
-    ) {
-      setPose(star, poses.star.ready);
-    }
+  } else if (
+  message.includes("點擊鼓面") ||
+  message.includes("Tap the drum") ||
+  message.includes("示範完成") ||
+  message.includes("Demo complete!") ||
+  message.includes("先看看") ||
+  message.includes("一起聽聽")
+) {
+  setPose(star, poses.star.ready);
+}
   }
 
   new MutationObserver(syncPoses).observe(progress, {
