@@ -1860,7 +1860,33 @@ function stopAppleDemo() {
 }
 
 // ===== 通用中英文角色對白 =====
-
+function quarterRestSVG(size = 32) {
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="${size * 0.42}"
+         height="${size}"
+         viewBox="0 0 15 36"
+         style="vertical-align:middle;"
+         aria-hidden="true">
+      <path fill="currentColor"
+        d="M6.07 2 12.85 10.26
+        Q10.73 12.77 9.59 14.59
+        Q8.44 16.41 8.44 18.28
+        Q8.44 19.84 9.46 21.56
+        Q10.48 23.28 12.68 25.9
+        L12 26.84
+        Q10.14 25.65 8.53 25.65
+        Q6.15 25.65 6.15 28.32
+        Q6.15 31 8.27 33.19
+        L7.72 34
+        Q2 30 2 26.37
+        Q2 22.85 5.9 22.85
+        Q7.17 22.85 9.21 23.83
+        L2.68 15.05
+        Q6.96 11.28 6.96 8.02
+        Q6.96 5.43 4.25 2Z"/>
+    </svg>`;
+}
   function refreshMusicLevel() {
   const d = getCurrentWordData();
 
@@ -1886,7 +1912,7 @@ function stopAppleDemo() {
       ? "第 2 關 · 感受停頓"
       : "Level 2 · Feel the Pause";
 
-    icon.textContent = "𝄽";
+  icon.innerHTML = quarterRestSVG(34);
 
     title.textContent = zh()
       ? "四分休止符"
@@ -2061,7 +2087,7 @@ function resetApple() {
 
   const rest = document.createElement("strong");
 
-  rest.textContent = " · 𝄽";
+rest.innerHTML = " · " + quarterRestSVG(20);
   rest.style.color = "#62805B";
 
   beatCard.appendChild(rest);
