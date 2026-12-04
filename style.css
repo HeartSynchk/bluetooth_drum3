@@ -4333,3 +4333,7 @@ html[lang="en"] #apple-learning #hs-apple-star::before {
   outline-offset: 3px;
   background: #D5E9CC;
 }
+
+#apple-learning .hs-apple-syllables {
+  flex-wrap: wrap;
+}
