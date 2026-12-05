@@ -380,6 +380,7 @@ worldMyWordsDesc: 'My personalised learning world',
 worldMyWordsLoading: 'My Word Library',
 
 worldMyWordsEmpty: 'Ask your parent to create a learning word.',
+      worldMyWordsStorageError: 'Word library unavailable',
 worldComingSoon: 'Coming Soon',
 
 appleProgressStart: 'Tap the drum to begin the first beat',
@@ -628,6 +629,7 @@ worldMyWordsDesc: '我的專屬學習世界',
 worldMyWordsLoading: '我的單詞庫',
 
 worldMyWordsEmpty: '請家長建立第一個學習單詞。',
+      worldMyWordsStorageError: '暫時未能讀取單詞庫',
 worldComingSoon: '即將推出',
 
 appleProgressStart: '點擊鼓面，開始第一拍',
@@ -2181,12 +2183,9 @@ let currentWorld = "fruits";
 let wordOrder = WORLD_COURSES.fruits.words;
 // ===== HeartSync 自訂單詞課程資料 =====
 
-window.heartSyncRegisterCustomWord = function (data) {
+function createCustomRhythm(data) {
 
   const word = String(data?.word ?? "").trim();
-
-
-  // ===== 檢查單詞資料 =====
 
   if (
     !/^[A-Za-z]{1,60}$/.test(word) ||
@@ -2211,7 +2210,7 @@ window.heartSyncRegisterCustomWord = function (data) {
   ) return null;
 
 
-  // ===== 識別主要重音 =====
+  // ===== 確認主要重音 =====
 
   const stressed = syllables.map((part, index) =>
     part === part.toUpperCase() ? index : -1
@@ -2231,11 +2230,9 @@ window.heartSyncRegisterCustomWord = function (data) {
   }
 
 
-  // ===== 建立自訂單詞課程 =====
+  // ===== 生成共用課程資料 =====
 
-  const key = "custom-preview";
-
-  WORD_RHYTHMS[key] = {
+  return {
 
     word,
 
@@ -2255,8 +2252,22 @@ window.heartSyncRegisterCustomWord = function (data) {
 
   };
 
+}
 
-  // ===== 建立 My Words 學習世界 =====
+
+// ===== 保留家長單一單詞試玩功能 =====
+
+window.heartSyncRegisterCustomWord = function (data) {
+
+  const rhythm = createCustomRhythm(data);
+
+  if (!rhythm) return null;
+
+
+  const key = "custom-preview";
+
+  WORD_RHYTHMS[key] = rhythm;
+
 
   WORLD_COURSES.custom = {
 
@@ -3382,41 +3393,114 @@ if (getCurrentWordData().restBeats) {
 
 const i = wordOrder.indexOf(currentWord);
 
+const totalWords = wordOrder.length;
+
 const dotContainer = applePage.querySelector(
   ".hs-apple-dots"
 );
 
-if (dotContainer.children.length !== wordOrder.length) {
+const positionLabel = applePage.querySelector(
+  ".hs-apple-progress-track strong"
+);
+
+
+// ===== 大量單詞使用精簡進度條 =====
+
+const compactProgress =
+
+  currentWorld === "mywords" &&
+
+  totalWords > 8;
+
+
+dotContainer.classList.toggle(
+
+  "hs-word-position-bar",
+
+  compactProgress
+
+);
+
+
+if (compactProgress) {
 
   dotContainer.replaceChildren();
 
-  wordOrder.forEach(() => {
 
-    const dot = document.createElement("span");
+  const percentage =
 
-    dotContainer.appendChild(dot);
+    ((i + 1) / totalWords) * 100;
+
+
+  dotContainer.style.setProperty(
+
+    "--hs-word-position",
+
+    `${percentage}%`
+
+  );
+
+
+} else {
+
+
+  // ===== 保留原有圓點進度 =====
+
+  dotContainer.style.removeProperty(
+    "--hs-word-position"
+  );
+
+
+  if (
+    dotContainer.children.length !== totalWords
+  ) {
+
+    dotContainer.replaceChildren();
+
+    wordOrder.forEach(() => {
+
+      const dot = document.createElement("span");
+
+      dotContainer.appendChild(dot);
+
+    });
+
+  }
+
+
+  const dots =
+    dotContainer.querySelectorAll("span");
+
+
+  dots.forEach((dot, j) => {
+
+    dot.classList.toggle("is-current", i === j);
 
   });
 
 }
 
-const dots = dotContainer.querySelectorAll("span");
 
-dots.forEach((dot, j) => {
+// ===== 更新目前學習位置 =====
 
-  dot.classList.toggle("is-current", i === j);
+positionLabel.textContent =
+  `${i + 1} / ${totalWords}`;
 
-});
 
-applePage.querySelector(
-  ".hs-apple-progress-track strong"
-).textContent = `${i + 1} / ${wordOrder.length}`;
+// ===== 上一個及下一個 =====
 
 wordPrev.disabled = i === 0;
 
+
 wordNext.disabled =
-  currentWorld === "custom" &&
-  i === wordOrder.length - 1;
+
+  (
+    currentWorld === "custom" ||
+    currentWorld === "mywords"
+  ) &&
+
+  i === totalWords - 1;
+
 
 wordPrev.title = wordNext.title = "";
 }
@@ -3862,7 +3946,17 @@ window.heartSyncOpenCustomCourse = function (data) {
 // ===== 離開自訂課程 =====
 
 window.heartSyncLeaveCustomCourse = function () {
+// ===== 離開 My Words 學習世界 =====
 
+if (currentWorld === "mywords") {
+
+  applePage.hidden = true;
+
+  worldPage.hidden = false;
+
+  return;
+
+}
   if (currentWorld !== "custom") return;
 
   applePage.hidden = true;
@@ -3885,6 +3979,99 @@ window.heartSyncLeaveCustomCourse = function () {
 };
 
 // ===== End 自訂課程啟動接口 =====
+  // ===== HeartSync My Words 多單詞學習世界 =====
+
+window.heartSyncOpenMyWordsWorld = function () {
+
+  if (
+    worldPage.hidden ||
+    document.getElementById("play").hidden
+  ) return false;
+
+
+  // ===== 讀取家長的單詞庫 =====
+
+  const savedWords =
+    window.heartSyncReadWordLibrary();
+
+
+  if (
+    !Array.isArray(savedWords) ||
+    !savedWords.length
+  ) return false;
+
+
+  // ===== 生成所有單詞的課程資料 =====
+
+  const entries = savedWords.map((item, index) => ({
+
+    key: `mywords-${index}`,
+
+    rhythm: createCustomRhythm(item)
+
+  }));
+
+
+  // ===== 確認所有單詞資料有效 =====
+
+  if (entries.some(entry => !entry.rhythm)) {
+
+    return false;
+
+  }
+
+
+  // ===== 清除上一次生成的課程 =====
+
+  (WORLD_COURSES.mywords?.words ?? [])
+    .forEach(key => {
+
+      delete WORD_RHYTHMS[key];
+
+    });
+
+
+  // ===== 建立最新課程 =====
+
+  entries.forEach(entry => {
+
+    WORD_RHYTHMS[entry.key] = entry.rhythm;
+
+  });
+
+
+  WORLD_COURSES.mywords = {
+
+    key: "worldMyWords",
+
+    icon: "📚",
+
+    words: entries.map(entry => entry.key)
+
+  };
+
+
+  // ===== 進入共用互動學習系統 =====
+
+  try {
+
+    openCourse("mywords");
+
+    return true;
+
+  } catch (error) {
+
+    applePage.hidden = true;
+
+    worldPage.hidden = false;
+
+    throw error;
+
+  }
+
+};
+
+// ===== End My Words 多單詞學習世界 =====
 for (const id of Object.keys(WORLD_COURSES)) {
 
   const btn = document.getElementById(
@@ -3915,9 +4102,12 @@ wordPrev.addEventListener("click", () => {
 
 wordNext.addEventListener("click", () => {
 
-  // 自訂單詞暫時不進入記憶大冒險
+// 自訂單詞暫時不進入記憶大冒險
 
-  if (currentWorld === "custom") {
+if (
+  currentWorld === "custom" ||
+  currentWorld === "mywords"
+) {
 
     changeWord(1);
 
@@ -6058,3 +6248,252 @@ createBtn.disabled = false;
 })();
 
 // ===== End HeartSync Parent-Created Learning V1 =====
+
+// ===== HeartSync My Words World V1 =====
+
+(function () {
+
+  const worldPage = document.getElementById(
+    "learning-world-selection"
+  );
+
+  const playPage =
+    document.getElementById("play");
+
+  const button =
+    document.getElementById("world-mywords-btn");
+
+  const count = document.getElementById(
+    "world-mywords-count"
+  );
+
+  const subtitle = button?.querySelector(
+    ".hs-mywords-subtitle"
+  );
+
+  const languageSelect =
+    document.getElementById("language-select");
+
+
+  if (
+    !worldPage ||
+    !playPage ||
+    !button ||
+    !count ||
+    !subtitle
+  ) return;
+
+
+  function t(key) {
+
+    return window.heartSyncTranslate?.(key)
+      ?? key;
+
+  }
+
+
+  // ===== 更新學習世界提示 =====
+
+  function setSubtitle(key) {
+
+    subtitle.dataset.i18n = key;
+
+    subtitle.textContent = t(key);
+
+  }
+
+
+  // ===== 讀取及更新單詞數量 =====
+
+  function refreshMyWordsWorld() {
+
+    count.removeAttribute("data-i18n");
+
+
+    try {
+
+      const words =
+        window.heartSyncReadWordLibrary();
+
+      const n = words.length;
+
+
+      // ===== 顯示實際單詞數量 =====
+
+      count.textContent = t(
+
+        n === 1
+
+          ? "parentLibraryCountOne"
+
+          : "parentLibraryCount"
+
+      ).replace("{n}", n);
+
+
+      // ===== 空白單詞庫提示 =====
+
+      setSubtitle(
+
+        n === 0
+
+          ? "worldMyWordsEmpty"
+
+          : "worldMyWordsDesc"
+
+      );
+
+
+      // ===== 確認課程系統已準備完成 =====
+
+      button.disabled =
+
+        n === 0 ||
+
+        typeof window.heartSyncOpenMyWordsWorld
+          !== "function";
+
+
+    } catch (error) {
+
+      console.error(
+        "HeartSync My Words:",
+        error
+      );
+
+      button.disabled = true;
+
+      count.textContent =
+        t("worldMyWordsStorageError");
+
+      setSubtitle("worldMyWordsDesc");
+
+    }
+
+  }
+
+
+  // ===== 提供共用更新接口 =====
+
+  window.heartSyncRefreshMyWords =
+    refreshMyWordsWorld;
+
+
+  // ===== 進入學習地圖時更新 =====
+
+  const worldObserver = new MutationObserver(() => {
+
+    if (!worldPage.hidden && !playPage.hidden) {
+
+      refreshMyWordsWorld();
+
+    }
+
+  });
+
+
+  worldObserver.observe(worldPage, {
+
+    attributes: true,
+
+    attributeFilter: ["hidden"]
+
+  });
+
+
+  worldObserver.observe(playPage, {
+
+    attributes: true,
+
+    attributeFilter: ["hidden"]
+
+  });
+
+
+  // ===== 中英文切換 =====
+
+  languageSelect?.addEventListener(
+
+    "change",
+
+    refreshMyWordsWorld
+
+  );
+
+
+  // ===== 同步其他瀏覽器分頁 =====
+
+  window.addEventListener("storage", event => {
+
+    if (
+
+      event.key === "heartsync-word-library-v1" ||
+
+      event.key === null
+
+    ) {
+
+      refreshMyWordsWorld();
+
+    }
+
+  });
+
+
+  // ===== 瀏覽器返回頁面時更新 =====
+
+  window.addEventListener(
+
+    "pageshow",
+
+    refreshMyWordsWorld
+
+  );
+
+  // ===== 開啟 My Words 學習世界 =====
+
+button.addEventListener("click", () => {
+
+  if (button.disabled) return;
+
+
+  try {
+
+    const opened =
+      window.heartSyncOpenMyWordsWorld?.();
+
+
+    if (opened) return;
+
+
+  } catch (error) {
+
+    console.error(
+      "HeartSync My Words activity:",
+      error
+    );
+
+  }
+
+
+  // ===== 開啟失敗時重新確認單詞庫 =====
+
+  refreshMyWordsWorld();
+
+
+  if (!button.disabled) {
+
+    count.textContent =
+      t("parentCustomStartFailed");
+
+  }
+
+});
+
+  // ===== 初始讀取 =====
+
+  refreshMyWordsWorld();
+
+})();
+
+// ===== End HeartSync My Words World V1 =====
