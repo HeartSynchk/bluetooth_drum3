@@ -5419,3 +5419,168 @@ button:disabled {
 }
 
 /* ===== End HeartSync Adaptive Word Progress ===== */
+
+/* ===== HeartSync My Words Finish V1 ===== */
+
+#play #hs-mywords-finish[hidden] {
+  display: none !important;
+}
+
+#play #hs-mywords-finish {
+  max-width: 850px;
+  margin: 24px auto;
+  padding: 40px 28px;
+  background: #FFF9F0;
+  border: 2px solid #EADFD5;
+  border-radius: 30px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+
+/* ===== Heading ===== */
+
+.hs-mywords-finish-label {
+  color: #A58B58;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+
+/* ===== Mascots ===== */
+
+.hs-mywords-finish-mascots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 24px;
+}
+
+.hs-mywords-finish-mascots img {
+  width: 28%;
+  max-width: 180px;
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ===== Encouragement ===== */
+
+#hs-mywords-finish-title {
+  color: #587C63;
+  font-size: clamp(26px, 5vw, 42px);
+  line-height: 1.4;
+  margin: 18px 0;
+}
+
+.hs-mywords-finish-desc {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  color: #896E61;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hs-mywords-finish-encourage {
+  background: #F8EED9;
+  color: #846831;
+  border: 1px solid #E9D8B7;
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px auto;
+  max-width: 480px;
+}
+
+
+/* ===== Action Buttons ===== */
+
+.hs-mywords-finish-actions {
+  display: grid;
+  gap: 14px;
+  max-width: 440px;
+  margin: 28px auto;
+}
+
+.hs-mywords-finish-actions button {
+  width: 100%;
+  min-height: 54px;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#hs-mywords-finish-again {
+  background: #587C63;
+  color: #FFFFFF;
+}
+
+#hs-mywords-finish-back {
+  background: #EADFD5;
+  color: #896E61;
+}
+
+.hs-mywords-finish-actions button:focus-visible {
+  outline: 3px solid #633F4E;
+  outline-offset: 4px;
+}
+
+
+/* ===== Footer ===== */
+
+.hs-mywords-finish-footer {
+  border-top: 1px solid #EADFD5;
+  padding-top: 24px;
+  color: #A37173;
+  font-style: italic;
+  font-size: 14px;
+}
+
+
+/* ===== Colourful Mode ===== */
+
+#play.hs-colourful #hs-mywords-finish {
+  background: #FFF1EA;
+  border-color: #EAC5AD;
+}
+
+#play.hs-colourful
+.hs-mywords-finish-encourage {
+  background: #FFF0C5;
+}
+
+#play.hs-colourful
+#hs-mywords-finish-again {
+  background: #4D8056;
+}
+
+
+/* ===== Mobile Responsive ===== */
+
+@media (max-width: 600px) {
+
+  #play #hs-mywords-finish {
+    padding: 28px 16px;
+    border-radius: 22px;
+  }
+
+  .hs-mywords-finish-mascots {
+    gap: 6px;
+  }
+
+  .hs-mywords-finish-desc {
+    font-size: 15px;
+  }
+
+}
+
+/* ===== End HeartSync My Words Finish V1 ===== */
