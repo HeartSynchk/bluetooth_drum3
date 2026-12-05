@@ -233,7 +233,7 @@
     say("Generating a real AI report…","正在生成真正的 AI 學習報告……");
     try {
       const response = await fetch("/api/learning-report", {
-        method:"POST", cache:"no-store", credentials:"omit",
+method:"POST", cache:"no-store", credentials:"same-origin",
         headers:{"Content-Type":"application/json","X-HeartSync-Demo-Code":demoCode},
         body:JSON.stringify(body), signal:AbortSignal.timeout(40000)
       });
