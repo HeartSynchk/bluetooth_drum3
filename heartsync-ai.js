@@ -79,8 +79,20 @@
         <p><span class="hs15-en">Adults only: start a fresh test, open Play, complete a built-in activity, return to Parents, then stop. Counts exist only in this page until it reloads. Stop before children use the device. No previous history is read.</span><span class="hs15-zh">只限成人測試：開始新測試後進入 Play，完成內建學習活動，返回 Parents 並停止。次數只存在本頁記憶體，重新載入即清除。兒童使用裝置前必須停止測試。不讀取過往記錄。</span></p>
         <label class="hsa-check"><input id="hsa-adult" type="checkbox"><span><span class="hs15-en">I confirm that only adults will perform this test; no children's data.</span><span class="hs15-zh">我確認本次只由成人操作測試，不使用任何兒童資料。</span></span></label>
         <div class="hsa-buttons" style="margin-top:10px">
-          <button id="hsa-start" type="button" class="hsa-secondary"><span class="hs15-en">Start fresh test</span><span class="hs15-zh">開始新測試</span></button>
-          <button id="hsa-stop" type="button" class="hsa-secondary"><span class="hs15-en">Stop test</span><span class="hs15-zh">停止測試</span></button>
+         
+<button id="hsa-start"
+        type="button"
+        class="hsa-secondary">
+
+  <span class="hs15-en">
+    Start test &amp; go to Play
+  </span>
+
+  <span class="hs15-zh">
+    開始測試並前往遊戲
+  </span>
+
+</button>          <button id="hsa-stop" type="button" class="hsa-secondary"><span class="hs15-en">Stop test</span><span class="hs15-zh">停止測試</span></button>
           <button id="hsa-reset" type="button" class="hsa-secondary"><span class="hs15-en">Clear test</span><span class="hs15-zh">清除測試</span></button>
         </div>
         <p id="hsa-test-status" aria-live="polite"></p>
@@ -577,6 +589,10 @@ for (const [key, n] of entries) {
     if (busy || !adult.checked || mode.value !== "live" || typeof original !== "function") return;
     resetTest(); active = true; consent.checked = false; clearResult();
     say("Adult test started. Complete activities in Play.", "成人測試已開始，請到 Play 完成活動。");
+  
+document.querySelector(
+  '#hs-main-nav a[href="#play"]'
+)?.click();
   });
   $("hsa-stop").addEventListener("click", () => {
     active = false; consent.checked = false;
@@ -873,9 +889,81 @@ method:"POST", cache:"no-store", credentials:"same-origin",
       });
       let data;
       try { data = await response.json(); } catch { throw new Error("deployment"); }
-      if (!response.ok) throw new Error(data.error || "generation_failed");
-      if (!data.report || !["observation","nextActivity","together"].every(k => typeof data.report[k] === "string"))
-        throw new Error("generation_failed");
+
+if (
+  response.status === 401 &&
+  data?.protection?.vercel_auth_enabled
+) {
+  throw new Error("preview_protected");
+}
+
+if (!response.ok) {
+  throw new Error(
+    typeof data?.error === "string"
+      ? data.error
+      : "generation_failed"
+  );
+}
+
+const expected = body.mode === "example"
+  ? samples[body.scenario]
+  : body.counts;
+
+const summary = data?.summary;
+
+const returnedThemes =
+  summary?.themeCounts;
+
+const correctThemes =
+  returnedThemes &&
+  typeof returnedThemes === "object" &&
+  !Array.isArray(returnedThemes) &&
+
+  Object.keys(returnedThemes).length ===
+  Object.keys(expected.themeCounts).length &&
+
+  Object.entries(expected.themeCounts)
+    .every(([key, n]) =>
+      Object.hasOwn(returnedThemes, key) &&
+      returnedThemes[key] === n
+    );
+
+if (
+  data?.mode !== body.mode ||
+  data?.lang !== lang ||
+  !summary ||
+
+  summary.wordPractices !==
+    expected.wordPractices ||
+
+  summary.musicPractices !==
+    expected.musicPractices ||
+
+  summary.learningThemesExplored !==
+    expected.worlds ||
+
+  summary.completedPractices !==
+    expected.wordPractices +
+    expected.musicPractices ||
+
+  !correctThemes
+) {
+  throw new Error("summary_mismatch");
+}
+
+if (
+  !data.report ||
+  ![
+    "observation",
+    "nextActivity",
+    "together"
+  ].every(k =>
+    typeof data.report[k] === "string" &&
+    data.report[k].trim().length > 0
+  )
+) {
+  throw new Error("generation_failed");
+}
       result = data;
       $("hsa-observation").textContent = data.report.observation;
       $("hsa-next").textContent = data.report.nextActivity;
@@ -892,9 +980,28 @@ method:"POST", cache:"no-store", credentials:"same-origin",
         api_auth:["OpenRouter API key or permissions need checking.","請檢查 OpenRouter API 金鑰或權限。"],
         model_unavailable:["No compatible free model may be available under the current settings.","目前設定下可能沒有相容的免費模型，請檢查 OpenRouter。"],
         deployment:["The Vercel API is not available. Check deployment.","Vercel API 尚未可用，請檢查部署。"],
-        invalid_request:["The demo summary is invalid.","展示摘要格式不正確。"]
+    
+invalid_request:[
+  "The demo summary is invalid.",
+  "展示摘要格式不正確。"
+],
+
+preview_protected:[
+  "Sign in to Vercel to access this protected preview.",
+  "此預覽網站需要 Vercel 驗證，請先登入 Vercel。"
+],
+
+summary_mismatch:[
+  "Report data does not match the selected activities. Check the backend version.",
+  "報告摘要與目前練習數據不一致，請檢查後端版本。"
+],
+
+TimeoutError:[
+  "The AI request timed out. Please try again later.",
+  "AI 請求已逾時，請稍後再試。"
+]
       };
-      const msg = errors[err.message] || ["Could not generate a report. No report was produced.","未能生成報告，沒有產生任何報告。"];
+   errors[err.message] || errors[err.name] || ["Could not generate a report. No report was produced.","未能生成報告，沒有產生任何報告。"];
       say(msg[0], msg[1], true);
     } finally {
       busy = false; code.value = ""; consent.checked = false; render();
