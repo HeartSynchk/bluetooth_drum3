@@ -3280,9 +3280,23 @@ if (d.custom) {
         ? "colourful"
         : "gentle";
 
-    return "assets/" +
-      d.word.toLowerCase() +
-      "-" + visual + ".jpg";
+   
+    const word = d.word.toLowerCase();
+
+    const transportWords = [
+      "car",
+      "taxi",
+      "bus",
+      "boat",
+      "train",
+      "helicopter"
+    ];
+
+    const folder = transportWords.includes(word)
+      ? "assets/HeartSync_Missing_12_Transport/"
+      : "assets/";
+
+    return folder + word + "-" + visual + ".jpg";
   }
 
   if (!d.symbol) return d.word + ".jpg";
