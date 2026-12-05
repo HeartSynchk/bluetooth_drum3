@@ -11242,3 +11242,139 @@ html[lang="zh-Hant"]
 }
 
 /* ===== End HeartSync 3.0 Final Design Polish ===== */
+
+/* ===== HeartSync 3.0 Mobile Header Polish ===== */
+
+@media (max-width: 600px) {
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+
+    grid-template-areas:
+      "logo tools"
+      "nav nav";
+
+    gap: 2px 8px !important;
+    padding: 6px 12px !important;
+    align-items: center !important;
+
+  }
+
+
+  /* ===== Compact Logo ===== */
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready > img.hs-brand-nav-logo {
+
+    grid-area: logo;
+    width: 110px !important;
+    height: 34px !important;
+    max-width: 100%;
+
+  }
+
+
+  /* ===== Language and Login ===== */
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready > div:last-child {
+
+    grid-area: tools;
+
+    display: flex !important;
+    flex-wrap: nowrap !important;
+
+    gap: 6px !important;
+    margin: 0 !important;
+
+    justify-content: flex-end;
+
+  }
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready > div:last-child > div {
+
+    gap: 3px !important;
+    padding: 5px 7px !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+
+  }
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready > div:last-child > div > svg:first-child {
+
+    display: none;
+
+  }
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready #language-select {
+
+    width: 64px !important;
+    font-size: 13px !important;
+    min-height: 34px;
+
+  }
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready #open-login-btn {
+
+    padding: 8px 11px !important;
+    font-size: 12px !important;
+    min-height: 36px;
+    border-radius: 22px !important;
+
+  }
+
+
+  /* ===== Navigation Row ===== */
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready #hs-main-nav {
+
+    grid-area: nav;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 2px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+  }
+
+  body:has(> :is(#home, #about):not([hidden]))
+  > header.hs-brand-ready #hs-main-nav > a {
+
+    padding: 5px 2px !important;
+    min-height: 44px;
+    font-size: 12px !important;
+
+    box-sizing: border-box;
+
+  }
+
+
+  /* ===== Keyboard Accessibility ===== */
+
+  #language-select:focus-visible {
+
+    outline: 2px solid #6250B4 !important;
+    outline-offset: 3px;
+
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Mobile Header Polish ===== */
