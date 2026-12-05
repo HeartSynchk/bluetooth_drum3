@@ -8578,6 +8578,56 @@ if (
     }
   );
 
+  
+  // ===== HeartSync Extended Music Library =====
+
+  patterns.push(
+    {
+      en: 'Canon in D - opening theme',
+      cn: 'D 大調卡農（開首主題）',
+      bpm: 68,
+      max: 80,
+      music: true,
+
+      bars: melodyBars([
+        [[66,2],[64,2]],
+        [[62,2],[61,2]],
+        [[59,2],[57,2]],
+        [[59,2],[61,2]],
+
+        [[62,2],[61,2]],
+        [[59,2],[57,2]],
+        [[55,2],[54,2]],
+        [[55,2],[52,2]]
+      ])
+    },
+    {
+      en: "Brahms' Lullaby",
+      cn: '布拉姆斯搖籃曲',
+      bpm: 66,
+      max: 76,
+      music: true,
+      pickup: true,
+
+      bars: melodyBars([
+        [[64,.5],[64,.5]],
+
+        [[67,1.5],[64,.5],[64,1]],
+        [[67,1],[0,1],[64,.5],[67,.5]],
+
+        [[72,1],[71,1.5],[69,.5]],
+        [[69,1],[67,1],[62,.5],[64,.5]],
+
+        [[65,1],[62,1],[62,.5],[64,.5]],
+        [[65,1],[0,1],[62,.5],[65,.5]],
+
+        [[71,.5],[69,.5],[67,1],[71,1]],
+        [[72,1],[0,2]]
+      ])
+    }
+  );
+
+  // ===== End Extended Music Library =====
   const barsFor = p => p.bars ||
     Array.from({length:4}, () => p.slots);
 
@@ -9410,5 +9460,285 @@ if (
   language();
   updatePattern(true);
 
+  // ===== HeartSync Activity Cards =====
+
+  const library = document.createElement('div');
+  library.id = 'hs-activity-library';
+  select.after(library);
+
+  const libraryStyle =
+    document.createElement('style');
+
+  libraryStyle.textContent = `
+
+    #hs-rhythm-pattern[hidden],
+    #hs-rhythm-label[hidden] {
+      display:none!important;
+    }
+
+    #hs-activity-library {
+      text-align:left;
+      max-width:850px;
+      margin:24px auto;
+    }
+
+    #hs-activity-library h3 {
+      color:#55418d;
+      font-size:17px;
+      margin:20px 0 10px;
+    }
+
+    #hs-activity-library .hs-library-grid {
+      display:grid;
+      grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,175px),1fr));
+      gap:12px;
+    }
+
+    #hs-rhythm-game .hs-library-card {
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      text-align:left;
+      gap:8px;
+      width:100%;
+      min-height:126px;
+      margin:0;
+      padding:14px;
+      background:#fff;
+      color:#292648;
+      border:2px solid #e5ddeb;
+      border-radius:18px;
+      white-space:normal;
+      overflow-wrap:anywhere;
+    }
+
+    #hs-rhythm-game
+    .hs-library-card[aria-pressed="true"] {
+      background:#f0e9fa;
+      border-color:#8971cd;
+    }
+
+    #hs-rhythm-game
+    .hs-library-card:focus-visible {
+      outline:3px solid #6250b4;
+      outline-offset:3px;
+    }
+
+    #hs-rhythm-game
+    .hs-library-card:disabled {
+      cursor:default;
+      opacity:.65;
+    }
+
+    #hs-activity-library .hs-library-icon {
+      display:grid;
+      place-items:center;
+      min-width:44px;
+      height:40px;
+      padding:0 8px;
+      border-radius:12px;
+      background:#eee7f7;
+      color:#6250b4;
+      font-size:22px;
+    }
+
+    #play.hs-colourful
+    #hs-activity-library .hs-library-icon {
+      background:var(--hs-card-tint,#eee7f7);
+    }
+
+    #hs-activity-library .hs-library-detail {
+      color:#615e78;
+      font-size:13px;
+    }
+
+    #hs-activity-library .hs-library-card strong {
+      font-size:15px;
+      line-height:1.4;
+    }
+
+    @media (max-width:480px) {
+
+      #hs-activity-library .hs-library-grid {
+        grid-template-columns:
+          repeat(2,minmax(0,1fr));
+        gap:8px;
+      }
+
+      #hs-rhythm-game .hs-library-card {
+        padding:10px;
+      }
+
+    }
+
+  `;
+
+  panel.append(libraryStyle);
+
+  const art = [
+    ['●','#f7e8be'],
+    ['3/4','#e2e9f7'],
+    ['♪♫','#e8def7'],
+    ['●○','#f4dce3'],
+    ['✦','#f8eac9'],
+    ['♫','#e7ddf5'],
+    ['♬','#deebf6'],
+    ['☾','#f1dfe8']
+  ];
+
+  // Synchronise selected and disabled states
+
+  function syncCards() {
+
+    library.querySelectorAll(
+      'button[data-pattern]'
+    ).forEach(button => {
+
+      button.disabled = select.disabled;
+
+      button.setAttribute(
+        'aria-pressed',
+        String(
+          button.dataset.pattern === select.value
+        )
+      );
+
+    });
+
+  }
+
+  // Render rhythm and music collections
+
+  function renderLibrary() {
+
+    library.replaceChildren();
+
+    for (const music of [false,true]) {
+
+      const heading =
+        document.createElement('h3');
+
+      heading.textContent = music
+        ? tr('Music Library','音樂庫')
+        : tr('Rhythm Library','節奏庫');
+
+      const grid =
+        document.createElement('div');
+
+      grid.className = 'hs-library-grid';
+
+      patterns.forEach((p,i) => {
+
+        if(Boolean(p.music) !== music) return;
+
+        const button =
+          document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'hs-library-card';
+        button.dataset.pattern = String(i);
+
+        const [symbol,tint] =
+          art[i] || ['♪','#eee7f7'];
+
+        button.style.setProperty(
+          '--hs-card-tint',tint
+        );
+
+        const icon =
+          document.createElement('span');
+
+        icon.className = 'hs-library-icon';
+
+        icon.setAttribute(
+          'aria-hidden','true'
+        );
+
+        icon.textContent = symbol;
+
+        const name =
+          document.createElement('strong');
+
+        name.textContent = tr(p.en,p.cn);
+
+        const detail =
+          document.createElement('span');
+
+        detail.className = 'hs-library-detail';
+
+        detail.textContent = p.bpm + ' BPM · ' +
+          (
+            p.pickup
+              ? tr(
+                  'Pickup + 8 bars',
+                  '弱起＋8 小節'
+                )
+              : barsFor(p).length +
+                tr(' bars',' 小節')
+          );
+
+        button.append(icon,name,detail);
+
+        button.onclick = () => {
+
+          if(select.disabled) return;
+
+          select.value = String(i);
+
+          select.dispatchEvent(
+            new Event('change')
+          );
+
+        };
+
+        grid.append(button);
+
+      });
+
+      library.append(heading,grid);
+
+    }
+
+    syncCards();
+
+  }
+
+  renderLibrary();
+
+  // Keep the existing select as the game engine state
+
+  select.hidden = true;
+  $('hs-rhythm-label').hidden = true;
+
+  select.addEventListener(
+    'change',
+    syncCards
+  );
+
+  // Refresh cards after language or activity changes
+
+  new MutationObserver(records => {
+
+    if(records.some(r => r.type === 'childList')) {
+
+      renderLibrary();
+
+    } else {
+
+      syncCards();
+
+    }
+
+  }).observe(select,{
+
+    subtree:true,
+    childList:true,
+    attributes:true,
+    attributeFilter:['disabled']
+
+  });
+
+  // ===== End HeartSync Activity Cards =====
 })();
 /* ===== End HeartSync Mode 2 ===== */
