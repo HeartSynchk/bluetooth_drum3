@@ -11378,3 +11378,130 @@ html[lang="zh-Hant"]
 }
 
 /* ===== End HeartSync 3.0 Mobile Header Polish ===== */
+
+/* ===== HeartSync 3.0 Parents Studio Overview ===== */
+
+#parents .hs15-zh {
+  display: none;
+}
+
+html[lang="zh-Hant"] #parents .hs15-en {
+  display: none;
+}
+
+html[lang="zh-Hant"] #parents .hs15-zh {
+  display: inline;
+}
+
+#parents #hs15-overview {
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 0;
+
+  border-top: 1px solid #E5E0ED;
+  border-bottom: 1px solid #E5E0ED;
+
+}
+
+#parents #hs15-overview h4 {
+
+  margin: 0 0 16px;
+  color: #292648;
+  font-size: 16px;
+  font-weight: 650;
+
+}
+
+
+/* ===== Activity Distribution ===== */
+
+#parents #hs15-overview .hs15-bar {
+
+  display: flex;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #EDE8F3;
+  margin-bottom: 18px;
+
+}
+
+#parents #hs15-word-bar {
+  width: 0;
+  background: #A995D5;
+}
+
+#parents #hs15-music-bar {
+  width: 0;
+  background: #9BC3DE;
+}
+
+#parents #hs15-overview .hs15-row {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin: 12px 0;
+
+  color: #615E78;
+  font-size: 14px;
+
+}
+
+#parents #hs15-overview .hs15-row strong {
+
+  color: #292648;
+  font-variant-numeric: tabular-nums;
+
+}
+
+#parents #hs15-overview .hs15-dot {
+
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+
+}
+
+#parents #hs15-overview .hs15-word-dot {
+  background: #A995D5;
+}
+
+#parents #hs15-overview .hs15-music-dot {
+  background: #9BC3DE;
+}
+
+
+/* ===== Latest Practice ===== */
+
+#parents #hs15-overview .hs15-latest {
+
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: #615E78;
+
+}
+
+
+/* ===== Privacy Notice ===== */
+
+#parents #hs15-overview .hs15-privacy {
+
+  margin: 14px 0 0;
+  padding: 12px 14px;
+
+  background: #F5F2FA;
+  border-radius: 10px;
+
+  font-size: 12px;
+  line-height: 1.7;
+  color: #615E78;
+
+}
+
+/* ===== End HeartSync 3.0 Parents Studio Overview ===== */
