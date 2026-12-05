@@ -183,42 +183,185 @@
       Choose how you would like to continue.
     </p>
 
-    <!-- Parent Login -->
-    <div style="
-      background:white;
-      padding:25px;
-      margin:20px 0;
-      border-radius:20px;
-    ">
+  
+<!-- Parent Login -->
 
-      <h3 data-i18n="parentLoginTitle"
-          style="color:#633F4E;">
-        Parent Log In
-      </h3>
+<div id="hs17b-auth">
 
-      <p data-i18n="parentLoginIntro"
-         style="color:#896E61;">
-        Manage your child's learning journey.
-      </p>
+  <p class="hs17b-kicker">
 
-      <button type="button"
-              id="parent-email-login-btn"
-              data-i18n="parentEmailComing"
-              disabled
-              style="
-                background:#EADFD5;
-                color:#80636B;
-                border:none;
-                border-radius:14px;
-                padding:14px 20px;
-                font-size:16px;
-                cursor:not-allowed;
-                max-width:100%;
-              ">
-        Email Sign In - Coming Soon
-      </button>
+    <span class="hs17b-en">
+      PARENT ACCOUNT · PILOT
+    </span>
 
-    </div>
+    <span class="hs17b-zh">
+      家長帳戶 · 測試階段
+    </span>
+
+  </p>
+
+  <h3>
+
+    <span class="hs17b-en">Sign in with email</span>
+    <span class="hs17b-zh">電郵登入</span>
+
+  </h3>
+
+  <p class="hs17b-note">
+
+    <span class="hs17b-en">
+      For approved test accounts only.
+      Learning records are still shared within
+      this browser. This sign-in does not upload
+      or isolate learning records.
+    </span>
+
+    <span class="hs17b-zh">
+      目前僅供獲批准的測試帳戶使用。
+      學習記錄仍由此瀏覽器的使用者共用。
+      此登入功能不會上傳或隔離學習記錄。
+    </span>
+
+  </p>
+
+
+  <!-- Step 1: Email address -->
+
+  <form id="hs17b-email-form">
+
+    <label for="hs17b-email">
+
+      <span class="hs17b-en">Email address</span>
+      <span class="hs17b-zh">電郵地址</span>
+
+    </label>
+
+    <input id="hs17b-email"
+           type="email"
+           required
+           autocomplete="email"
+           autocapitalize="none"
+           spellcheck="false">
+
+    <button id="hs17b-send"
+            type="submit"
+            disabled>
+
+      <span class="hs17b-en">
+        Send verification code
+      </span>
+
+      <span class="hs17b-zh">
+        發送驗證碼
+      </span>
+
+    </button>
+
+  </form>
+
+
+  <!-- Step 2: Verification code -->
+
+  <form id="hs17b-code-form" hidden>
+
+    <label for="hs17b-code">
+
+      <span class="hs17b-en">
+        6-digit verification code
+      </span>
+
+      <span class="hs17b-zh">
+        六位數驗證碼
+      </span>
+
+    </label>
+
+    <input id="hs17b-code"
+           type="text"
+           inputmode="numeric"
+           autocomplete="one-time-code"
+           pattern="[0-9]{6}"
+           maxlength="6"
+           required>
+
+    <button id="hs17b-verify"
+            type="submit">
+
+      <span class="hs17b-en">
+        Verify &amp; sign in
+      </span>
+
+      <span class="hs17b-zh">
+        驗證及登入
+      </span>
+
+    </button>
+
+    <button id="hs17b-back"
+            class="hs17b-secondary"
+            type="button">
+
+      <span class="hs17b-en">
+        Change email / resend
+      </span>
+
+      <span class="hs17b-zh">
+        更改電郵／重新發送
+      </span>
+
+    </button>
+
+  </form>
+
+
+  <!-- Step 3: Signed-in session -->
+
+  <div id="hs17b-signed" hidden>
+
+    <h3>
+
+      <span class="hs17b-en">
+        Email verified.
+      </span>
+
+      <span class="hs17b-zh">
+        電郵驗證成功。
+      </span>
+
+    </h3>
+
+    <p class="hs17b-note">
+
+      <span class="hs17b-en">
+        This test session lasts up to 15 minutes.
+        Account-specific learning storage
+        is not yet available.
+      </span>
+
+      <span class="hs17b-zh">
+        本次測試登入最多維持 15 分鐘。
+        個別帳戶的獨立學習資料儲存功能
+        尚未推出。
+      </span>
+
+    </p>
+
+    <button id="hs17b-logout"
+            type="button">
+
+      <span class="hs17b-en">Sign out</span>
+      <span class="hs17b-zh">登出</span>
+
+    </button>
+
+  </div>
+
+
+  <p id="hs17b-status"
+     role="status"
+     aria-live="polite"></p>
+
+</div>
 
     <!-- Guest Play -->
     <div style="
@@ -5066,7 +5209,8 @@ style="
 
 <!-- ===== End HeartSync Global Footer ===== -->
 <script src="app.js"></script>
-
+<script src="parent-auth.js"></script>
+  
 <script src="assets/HeartSync_Brand_Experience_2/brand-experience.js"></script>
 <script src="assets/HeartSync_Art_of_Beginning/beginning.js"></script>
 </body>
