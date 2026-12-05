@@ -6871,3 +6871,484 @@ body > header > h1 {
 }
 
 /* ===== End Unified Brand Navigation ===== */
+
+
+/* ===== HeartSync About Us A+D ===== */
+
+#about.hs-about-ad {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #FCFAFB;
+  color: #292648;
+  text-align: left;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    "PingFang TC",
+    sans-serif;
+  line-height: 1.6;
+}
+
+#about.hs-about-ad[hidden] {
+  display: none !important;
+}
+
+#about.hs-about-ad *,
+#about.hs-about-ad *::before,
+#about.hs-about-ad *::after {
+  box-sizing: border-box;
+}
+
+#about.hs-about-ad img[hidden] {
+  display: none !important;
+}
+
+#about.hs-about-ad .hsa-zh {
+  display: none;
+}
+
+html[lang="zh-Hant"]
+#about.hs-about-ad .hsa-en {
+  display: none;
+}
+
+html[lang="zh-Hant"]
+#about.hs-about-ad .hsa-zh {
+  display: inline;
+}
+
+
+/* ===== About Us Navigation ===== */
+
+body:has(> #about.hs-about-ad:not([hidden])) {
+  background: #FCFAFB;
+}
+
+body:has(> #about.hs-about-ad:not([hidden]))
+#hs-main-nav > a[href="#about"] {
+  color: #6250B4 !important;
+  font-weight: 700;
+}
+
+
+/* ===== Shared Typography ===== */
+
+#about.hs-about-ad h2,
+#about.hs-about-ad h3,
+#about.hs-about-ad p {
+  margin: 0;
+  color: inherit;
+}
+
+#about.hs-about-ad h2 {
+  max-width: 900px;
+  font-size: clamp(34px, 4.5vw, 64px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+#about.hs-about-ad h3 {
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+
+#about.hs-about-ad p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #615E78;
+}
+
+#about.hs-about-ad .hsa-kicker {
+  margin-bottom: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: #6250B4;
+}
+
+#about .hsa-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 95px 42px;
+}
+
+
+/* ===== 01. Spectrum Story Hero ===== */
+
+#about .hsa-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 24px 24px;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at 22% 36%,
+      #F6D6D5,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 76% 36%,
+      #C4DAF7,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 88%,
+      #FAE6AD,
+      transparent 46%
+    ),
+    #F2EDF9;
+}
+
+#about.hs-about-ad .hsa-hero h2 {
+  max-width: 980px;
+  margin: auto;
+  font-size: clamp(46px, 7vw, 94px);
+  line-height: 1.06;
+  color: #292648;
+}
+
+#about.hs-about-ad .hsa-intro {
+  max-width: 650px;
+  margin: 28px auto 0;
+  font-size: clamp(17px, 2vw, 23px);
+}
+
+#about .hsa-orbit {
+  max-width: 660px;
+  margin: 18px auto 0;
+}
+
+#about .hsa-orbit svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ===== 02. Our Story ===== */
+
+#about .hsa-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 55px;
+  margin-top: 35px;
+}
+
+
+/* ===== 03. Vision and Mission ===== */
+
+#about .hsa-vision-wrap {
+  background: #302955;
+  color: #FFF9FC;
+}
+
+#about.hs-about-ad .hsa-vision-wrap .hsa-kicker,
+#about.hs-about-ad .hsa-vision-wrap p {
+  color: #E3DCF6;
+}
+
+#about .hsa-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 45px;
+  margin-top: 50px;
+}
+
+#about .hsa-vision-grid article {
+  padding-top: 26px;
+  border-top: 1px solid #70658F;
+}
+
+#about.hs-about-ad .hsa-vision-grid p {
+  margin-top: 16px;
+}
+
+
+/* ===== 04. Core Values ===== */
+
+#about .hsa-values {
+  margin-top: 44px;
+}
+
+#about .hsa-values article {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 25px;
+  padding: 28px 0;
+  border-top: 1px solid #E5E0ED;
+}
+
+#about .hsa-number {
+  font-size: 29px;
+  font-weight: 600;
+  color: #8070BF;
+}
+
+#about.hs-about-ad .hsa-values p {
+  margin-top: 10px;
+  max-width: 780px;
+}
+
+
+/* ===== 05. Our Characters ===== */
+
+#about .hsa-friends-wrap {
+  background: #F0EDF8;
+}
+
+#about .hsa-friends {
+  text-align: center;
+}
+
+#about .hsa-friends h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#about .hsa-character-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  margin-top: 45px;
+}
+
+#about .hsa-character-grid article {
+  min-width: 0;
+  padding: 20px 15px;
+}
+
+#about .hsa-character-grid img {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: 230px;
+  margin: 0 auto 22px;
+  object-fit: contain;
+}
+
+#about.hs-about-ad .hsa-character-grid p {
+  margin: 14px auto 0;
+  font-size: 16px;
+  max-width: 280px;
+}
+
+
+/* ===== 06. Our Little Star ===== */
+
+#about .hsa-star-story {
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      #FFFDF6,
+      transparent 60%
+    ),
+    #FFF3D8;
+  color: #795827;
+}
+
+#about.hs-about-ad .hsa-star-story h2 {
+  margin: 0 auto;
+}
+
+#about.hs-about-ad .hsa-star-story .hsa-kicker {
+  color: #88642B;
+}
+
+#about.hs-about-ad .hsa-star-story p:not(.hsa-kicker) {
+  max-width: 690px;
+  margin: 24px auto 0;
+  color: #795827;
+}
+
+#about.hs-about-ad .hsa-star-story .hsa-belief {
+  font-size: clamp(23px, 3vw, 35px);
+  font-weight: 650;
+  margin-top: 38px;
+}
+
+
+/* ===== 07. Contact ===== */
+
+#about .hsa-contact {
+  text-align: center;
+  padding-bottom: 30px;
+}
+
+#about .hsa-contact h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#about.hs-about-ad .hsa-contact > p:not(.hsa-kicker) {
+  max-width: 650px;
+  margin: 22px auto 0;
+}
+
+#about .hsa-contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px 35px;
+  margin-top: 30px;
+}
+
+#about .hsa-contact-links a {
+  color: #6250B4;
+  font-size: 16px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#about .hsa-contact-links a:hover {
+  text-decoration: underline;
+}
+
+#about .hsa-actions {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 32px 0 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#about .hsa-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  min-height: 48px;
+  border: none;
+  border-radius: 40px;
+  background: #6250B4;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+#about .hsa-actions a:hover {
+  background: #514097;
+}
+
+#about a:focus-visible {
+  outline: 3px solid #8971CD;
+  outline-offset: 4px;
+}
+
+#about .hsa-footer {
+  margin-top: 65px;
+  padding-top: 25px;
+  border-top: 1px solid #E5E0ED;
+  font-size: 12px;
+  color: #615E78;
+}
+
+
+/* ===== Chinese Typography ===== */
+
+html[lang="zh-Hant"]
+#about.hs-about-ad h2,
+html[lang="zh-Hant"]
+#about.hs-about-ad h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+
+/* ===== Tablet and Mobile ===== */
+
+@media (max-width: 800px) {
+
+  #about .hsa-section {
+    padding: 65px 24px;
+  }
+
+  #about .hsa-hero {
+    padding: 60px 22px 20px;
+  }
+
+  #about .hsa-story-grid,
+  #about .hsa-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  #about .hsa-character-grid {
+    gap: 10px;
+  }
+
+  #about .hsa-character-grid img {
+    height: 160px;
+  }
+
+}
+
+@media (max-width: 520px) {
+
+  #about .hsa-section {
+    padding: 55px 20px;
+  }
+
+  #about.hs-about-ad h2 {
+    font-size: 34px;
+  }
+
+  #about.hs-about-ad .hsa-hero h2 {
+    font-size: clamp(38px, 10vw, 50px);
+  }
+
+  #about.hs-about-ad p {
+    font-size: 16px;
+  }
+
+  #about .hsa-values article {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  #about .hsa-number {
+    font-size: 23px;
+  }
+
+  #about .hsa-character-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #about .hsa-character-grid img {
+    height: 200px;
+  }
+
+  #about .hsa-contact-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #about.hs-about-ad * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+/* ===== End HeartSync About Us A+D ===== */
