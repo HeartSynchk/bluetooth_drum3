@@ -1669,156 +1669,202 @@
 
 
 
+
 <!-- HeartSync Play Mode Selection -->
-<div id="play-mode-selection" style="
-  background: #FFF9F0;
-  padding: 35px 20px;
-  border-radius: 24px;
-  margin-bottom: 30px;
-  text-align: center;
-  box-sizing: border-box;
-">
 
-<h2 data-i18n="chooseAdventure"
-    style="color: #5B433B; font-size: 32px;">
-  Choose Your Adventure!
-</h2>
+<div id="play-mode-selection" class="hsp-menu">
 
-  <p style="color: #896E61; font-size: 17px;"> 
-    <p data-i18n="chooseModeIntro"
-   style="color: #896E61; font-size: 17px;">
-  Choose a mode to begin your musical journey.
-</p>
+  <!-- Learning Entrance -->
+
+  <div class="hsp-intro">
+
+    <p class="hsp-kicker">
+      HEARTSYNC LEARNING
+    </p>
+
+    <h2 data-i18n="chooseAdventure">
+      Choose Your Adventure!
+    </h2>
+
+    <p data-i18n="chooseModeIntro">
+      Choose a mode to begin your musical journey.
+    </p>
+
+  </div>
+
+
+  <!-- Featured Learning Journey -->
+
+  <div id="learning-journey-card"
+       class="hsp-card hsp-feature">
+
+    <div class="hsp-copy">
+
+      <p class="hsp-kicker">
+        <span class="hsp-en">MODE 2</span>
+        <span class="hsp-zh">模式二</span>
+      </p>
+
+      <h3>
+        <span class="hsp-en">Learning Journey</span>
+        <span class="hsp-zh">學習旅程</span>
+      </h3>
+
+      <p>
+        <span class="hsp-en">
+          Explore English words, musical rhythms
+          and songs at your own pace.
+        </span>
+        <span class="hsp-zh">
+          按照自己的步調，
+          探索英文單詞、音樂節奏與歌曲。
+        </span>
+      </p>
+
+      <div class="hsp-topics" aria-hidden="true">
+
+        <span class="hsp-en">
+          English · Rhythm · Songs
+        </span>
+
+        <span class="hsp-zh">
+          英文 · 節奏 · 歌曲
+        </span>
+
+      </div>
+
+      <span class="hsp-cta">
+        <span class="hsp-en">Start Learning</span>
+        <span class="hsp-zh">開始學習</span>
+        →
+      </span>
+
+    </div>
+
+    <div class="hsp-art">
+
+      <img src="WechatIMG1208.jpg"
+           alt=""
+           onerror="this.hidden=true">
+
+    </div>
+
+  </div>
+
+
+  <!-- Other Play Modes -->
+
+  <div class="hsp-grid">
+
+    <!-- Mode 1 -->
+
+    <div id="mode1-card"
+         class="hsp-card hsp-free">
+
+      <div class="hsp-art">
+
+        <img src="WechatIMG1206.jpg"
+             alt=""
+             onerror="this.hidden=true">
+
+      </div>
+
+      <div class="hsp-copy">
+
+        <p class="hsp-kicker">
+          <span class="hsp-en">MODE 1</span>
+          <span class="hsp-zh">模式一</span>
+        </p>
+
+        <h3>
+          <span class="hsp-en">Free Exploration</span>
+          <span class="hsp-zh">自由探索</span>
+        </h3>
+
+        <p>
+          <span class="hsp-en">
+            Explore sound, colour and touch.
+          </span>
+          <span class="hsp-zh">
+            自由探索聲音、色彩與敲擊互動。
+          </span>
+        </p>
+
+        <span class="hsp-cta">
+          <span class="hsp-en">Start Playing</span>
+          <span class="hsp-zh">開始遊戲</span>
+          →
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- Mode 2 -->
+
+    <div id="mode2-card"
+         class="hsp-card hsp-light">
+
+      <div class="hsp-art">
+
+        <img src="WechatIMG1207.jpg"
+             alt=""
+             onerror="this.hidden=true">
+
+      </div>
+
+      <div class="hsp-copy">
+
+        <p class="hsp-kicker">
+          <span class="hsp-en">MODE 2</span>
+          <span class="hsp-zh">模式二</span>
+        </p>
+
+        <h3>
+          <span class="hsp-en">Follow the Light</span>
+          <span class="hsp-zh">燈光引導</span>
+        </h3>
+
+        <p>
+          <span class="hsp-en">
+            Explore light and drum interaction.
+          </span>
+          <span class="hsp-zh">
+            探索燈光與敲鼓的互動體驗。
+          </span>
+        </p>
+
+        <span class="hsp-cta">
+          <span class="hsp-en">Start Playing</span>
+          <span class="hsp-zh">開始遊戲</span>
+          →
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Sensory Settings Reminder -->
+
+  <p class="hsp-note">
+
+    <span class="hsp-en">
+      Choose your sensory settings
+      after selecting a mode.
+    </span>
+
+    <span class="hsp-zh">
+      選擇遊戲後，你可以設定適合自己的感官模式。
+    </span>
 
   </p>
 
-  <!-- Two main modes --> 
-<div style="
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 24px;
-    margin-top: 30px;
-  ">
-
-    <!-- Mode 1 -->
-    <div id="mode1-card" style="
-      background: #D8F4EE;
-      border-radius: 24px;
-      padding: 20px;
-      box-sizing: border-box;
-    ">
-      <div style="
-        height: 270px;
-        overflow: hidden;
-        border-radius: 18px;
-      ">
-        <img
-          src="WechatIMG1206.jpg"
-          alt="Child playing the HeartSync drum"
-          style="
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center top;
-            display: block;
-          "
-        >
-      </div>
-
-      <h3 style="color: #265C57;">Mode 1</h3>
-      <p style="color: #265C57;">Free Exploration</p>
-      <p style="color: #265C57;">自由探索</p>
-    </div>
-
-    <!-- Mode 2 -->
-    <div id="mode2-card" style="
-      background: #FFE2DB;
-      border-radius: 24px;
-      padding: 20px;
-      box-sizing: border-box;
-    ">
-      <div style="
-        height: 270px;
-        overflow: hidden;
-        border-radius: 18px;
-      ">
-        <img
-          src="WechatIMG1207.jpg"
-          alt="English letters, musical notes and book"
-          style="
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center top;
-            display: block;
-          "
-        >
-      </div>
-
-      <h3 style="color: #754035;">Mode 2</h3>
-      <p style="color: #754035;">Follow the Light</p>
-      <p style="color: #754035;">燈光引導</p>
-    </div>
-
-  </div>
-  <!-- End Two Main Modes Grid -->
-
-  <!-- Mode 2 Learning Journey -->
-  <div id="learning-journey-card" style="
-    background: #FFE5A6;
-    border-radius: 24px;
-    padding: 24px;
-    margin-top: 24px;
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    box-sizing: border-box;
-  ">
-
-    <div style="
-      width: 220px;
-      height: 220px;
-      overflow: hidden;
-      border-radius: 18px;
-      flex-shrink: 0;
-    ">
-      <img
-        src="WechatIMG1208.jpg"
-        alt="Music learning journey with trophy"
-        style="
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          object-position: center top;
-          display: block;
-        "
-      >
-    </div>
-
-    <div style="
-      flex: 1;
-      min-width: 200px;
-      text-align: center;
-    ">
-      <h3 style="color: #704A1C; font-size: 26px;">
-        Mode 2 Learning Journey
-      </h3>
-
-      <p style="color: #795726; font-size: 18px;">
-        Learn Words → Read Rhythms → Play a Song
-      </p>
-
-      <p style="color: #795726;">
-        英文單字 · 節奏學習 · 我的第一首歌
-      </p>
-    </div>
-
-  </div>
-  <!-- End Learning Journey -->
-
 </div>
+
 <!-- End Play Mode Selection -->
 
     
