@@ -7006,3 +7006,432 @@ createBtn.disabled = false;
 })();
 
 // ===== End HeartSync Learning Journey V1 =====
+
+
+// ===== HeartSync 3.0 Scroll Experience =====
+
+(() => {
+
+  "use strict";
+
+  function initHeartSyncScroll() {
+
+    const home =
+      document.getElementById("home");
+
+    const hero =
+      home?.querySelector(".hs3-hero");
+
+    const intro =
+      hero?.querySelector(".hs3-hero-copy");
+
+    const header =
+      document.querySelector("body > header");
+
+    if (!hero || !intro) return;
+
+    if (hero.closest(".hs3-scroll-track")) return;
+
+
+    // Create the scroll scene.
+
+    const track =
+      document.createElement("div");
+
+    track.className = "hs3-scroll-track";
+
+    hero.before(track);
+    track.appendChild(hero);
+
+
+    // Preserve the original headline.
+
+    const stack =
+      document.createElement("div");
+
+    stack.className = "hs3-copy-stack";
+
+    intro.before(stack);
+
+    intro.classList.add("hs3-intro-copy");
+
+    stack.appendChild(intro);
+
+
+    // Second chapter.
+
+    const next =
+      document.createElement("div");
+
+    next.className =
+      "hs3-hero-copy hs3-next-copy";
+
+    next.innerHTML = `
+
+      <p class="hs3-eyebrow">
+
+        <span class="hsad-en">
+          DESIGNED TO CONNECT
+        </span>
+
+        <span class="hsad-zh">
+          為連結而設計
+        </span>
+
+      </p>
+
+      <h2 class="hs3-headline">
+
+        <span class="hsad-en">
+          Every beat brings
+          <em>light to life.</em>
+        </span>
+
+        <span class="hsad-zh">
+          每一次敲擊，
+          <em>點亮新的可能。</em>
+        </span>
+
+      </h2>
+
+      <p class="hs3-lead">
+
+        <span class="hsad-en">
+          Bringing English, rhythm, light
+          and physical play together.
+        </span>
+
+        <span class="hsad-zh">
+          將英語、節奏、燈光與實體互動連繫起來。
+        </span>
+
+      </p>
+
+    `;
+
+    stack.appendChild(next);
+
+
+    // Respect motion preferences.
+
+    const systemReduce =
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+    const desktop =
+      window.matchMedia(
+        "(min-width: 1000px) and (min-height: 760px)"
+      );
+
+    let manualReduce = false;
+    let frame = 0;
+
+
+    // Accessible motion toggle.
+
+    const motionButton =
+      document.createElement("button");
+
+    motionButton.type = "button";
+
+    motionButton.className =
+      "hs3-motion-toggle";
+
+    motionButton.innerHTML = `
+      <span class="hsad-en"></span>
+      <span class="hsad-zh"></span>
+    `;
+
+    hero.appendChild(motionButton);
+
+
+    function updateMotionButton() {
+
+      const reduced =
+        systemReduce.matches || manualReduce;
+
+      motionButton.setAttribute(
+        "aria-pressed",
+        String(reduced)
+      );
+
+      motionButton.disabled =
+        systemReduce.matches;
+
+      motionButton.querySelector(
+        ".hsad-en"
+      ).textContent = systemReduce.matches
+        ? "Reduced motion (system setting)"
+        : manualReduce
+          ? "Enable motion"
+          : "Reduce motion";
+
+      motionButton.querySelector(
+        ".hsad-zh"
+      ).textContent = systemReduce.matches
+        ? "減少動態效果（系統設定）"
+        : manualReduce
+          ? "啟用動態效果"
+          : "減少動態效果";
+
+    }
+
+
+    const clamp = value =>
+      Math.min(1, Math.max(0, value));
+
+
+    const ease = value => {
+
+      const t = clamp(value);
+
+      return t * t * (3 - 2 * t);
+
+    };
+
+
+    function renderScroll() {
+
+      frame = 0;
+
+      if (home.hidden) {
+
+        track.classList.remove(
+          "hs3-is-moving"
+        );
+
+        return;
+
+      }
+
+
+      const headerHeight =
+        Math.ceil(
+          header?.getBoundingClientRect().height
+          || 76
+        );
+
+      track.style.setProperty(
+        "--hs3-header-height",
+        `${headerHeight}px`
+      );
+
+
+      const enabled =
+        desktop.matches &&
+        !systemReduce.matches &&
+        !manualReduce &&
+        window.innerHeight - headerHeight >= 630;
+
+
+      track.classList.toggle(
+        "hs3-is-moving",
+        enabled
+      );
+
+
+      const rect =
+        track.getBoundingClientRect();
+
+      const distance = Math.max(
+        1,
+        rect.height -
+        hero.getBoundingClientRect().height
+      );
+
+
+      const progress = enabled
+
+        ? clamp(
+            (headerHeight - rect.top) /
+            distance
+          )
+
+        : 0;
+
+
+      const smooth = ease(progress);
+
+
+      // First headline gradually fades out.
+
+      const first =
+        1 - ease((progress - .14) / .31);
+
+
+      // Second headline gradually fades in.
+
+      const second =
+        ease((progress - .45) / .29);
+
+
+      track.style.setProperty(
+        "--hs3-progress",
+        progress.toFixed(4)
+      );
+
+      track.style.setProperty(
+        "--hs3-first",
+        first.toFixed(4)
+      );
+
+      track.style.setProperty(
+        "--hs3-second",
+        second.toFixed(4)
+      );
+
+      track.style.setProperty(
+        "--hs3-zoom",
+        (1 + .16 * smooth).toFixed(4)
+      );
+
+      track.style.setProperty(
+        "--hs3-rotation",
+        `${26 * smooth}deg`
+      );
+
+    }
+
+
+    function scheduleScroll() {
+
+      if (!frame) {
+
+        frame =
+          requestAnimationFrame(renderScroll);
+
+      }
+
+    }
+
+
+    // Manual reduced-motion option.
+
+    motionButton.addEventListener(
+      "click",
+      () => {
+
+        if (systemReduce.matches) return;
+
+        manualReduce = !manualReduce;
+
+        updateMotionButton();
+        renderScroll();
+
+        track.scrollIntoView({
+          block: "start",
+          behavior: "instant"
+        });
+
+      }
+    );
+
+
+    // Efficient scroll updates.
+
+    window.addEventListener(
+      "scroll",
+      scheduleScroll,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "resize",
+      scheduleScroll,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "hashchange",
+      scheduleScroll
+    );
+
+
+    // Respond to system preferences.
+
+    for (const query of [
+      systemReduce,
+      desktop
+    ]) {
+
+      const change = () => {
+
+        updateMotionButton();
+        scheduleScroll();
+
+      };
+
+      if (query.addEventListener) {
+
+        query.addEventListener(
+          "change",
+          change
+        );
+
+      } else {
+
+        query.addListener(change);
+
+      }
+
+    }
+
+
+    // Recalculate when navigating home.
+
+    if ("MutationObserver" in window) {
+
+      new MutationObserver(
+        scheduleScroll
+      ).observe(home, {
+
+        attributes: true,
+
+        attributeFilter: [
+          "hidden",
+          "style"
+        ]
+
+      });
+
+    }
+
+
+    // Recalculate if header height changes.
+
+    if (
+      header &&
+      "ResizeObserver" in window
+    ) {
+
+      new ResizeObserver(
+        scheduleScroll
+      ).observe(header);
+
+    }
+
+
+    updateMotionButton();
+    scheduleScroll();
+
+  }
+
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initHeartSyncScroll,
+      { once: true }
+    );
+
+  } else {
+
+    initHeartSyncScroll();
+
+  }
+
+})();
+
+// ===== End HeartSync 3.0 Scroll Experience =====
