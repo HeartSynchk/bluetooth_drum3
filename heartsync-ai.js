@@ -144,12 +144,63 @@
 
 </div>
 
+
+<!-- ===== HeartSync Learning Themes ===== -->
+
+<div class="hsa-pane">
+
+  <h4>
+    <span class="hs15-en">Learning themes</span>
+    <span class="hs15-zh">學習主題分布</span>
+  </h4>
+
+  <div id="hsa-themes"></div>
+
+</div>
+
 <p id="hsa-source"></p>
-      <label for="hsa-code"><span class="hs15-en">Team demo access code (not an account)</span><span class="hs15-zh">團隊展示通行碼（並非帳戶登入）</span>
-        <input type="password" id="hsa-code" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </label>
-      <label class="hsa-check"><input id="hsa-consent" type="checkbox"><span><span class="hs15-en">I agree to send only the three displayed counts (plus language and demo source) to the HeartSync server, OpenRouter and its selected model provider for this report.</span><span class="hs15-zh">我同意只將上方三項次數（以及語言、示例來源）傳送至 HeartSync 伺服器、OpenRouter 及其選用的模型服務商生成本次報告。</span></span></label>
-      <div class="hsa-buttons">
+
+<label for="hsa-code">
+
+  <span class="hs15-en">
+    Team demo access code (not an account)
+  </span>
+
+  <span class="hs15-zh">
+    團隊展示通行碼（並非帳戶登入）
+  </span>
+
+  <input type="password"
+         id="hsa-code"
+         maxlength="256"
+         autocomplete="off"
+         autocapitalize="off"
+         spellcheck="false">
+
+</label>
+
+<label class="hsa-check">
+
+  <input id="hsa-consent" type="checkbox">
+
+  <span>
+
+    <span class="hs15-en">
+      I agree to send the displayed activity totals
+      and theme counts, language and demo source
+      to the HeartSync server, OpenRouter and its
+      selected model provider for this report.
+    </span>
+
+    <span class="hs15-zh">
+      我同意將上方活動統計及各主題完成次數、
+      語言和示例來源傳送至 HeartSync 伺服器、
+      OpenRouter 及其選用的模型服務商生成本次報告。
+    </span>
+
+  </span>
+
+</label>      <div class="hsa-buttons">
         <button id="hsa-generate" type="button"><span class="hs15-en">✧ Generate AI report</span><span class="hs15-zh">✧ 生成 AI 學習報告</span></button>
         <button id="hsa-clear" type="button" class="hsa-secondary"><span class="hs15-en">Clear report</span><span class="hs15-zh">清除報告</span></button>
       </div>
@@ -190,37 +241,117 @@
   const adult = $("hsa-adult"), language = $("language-select");
   const zh = () => language?.value === "zh";
   const t = (en, cn) => zh() ? cn : en;
-  const samples = {
-    language: { wordPractices:24, musicPractices:8, worlds:4 },
-    music: { wordPractices:6, musicPractices:18, worlds:3 }
-  };
-  const allowedWorlds = new Set(["fruits","transport","animals","colors","numbers","food","shapes","family"]);
-  let active = false, words = 0, music = 0, worlds = new Set(), busy = false, result = null;
-  let message = ["Ready when you are.", "準備就緒。", false];
 
-  // Preserve the original Learning Journey function and its own recording preference.
-  // Capture only aggregate counts, and only after an adult explicitly starts a new test.
-  const original = window.heartSyncRecordPractice;
-  if (typeof original === "function") {
-    window.heartSyncRecordPractice = function (word, world, kind) {
-      const value = original.apply(this, arguments);
-      if (active && adult.checked && mode.value === "live" &&
-          allowedWorlds.has(world) && ["word","music"].includes(kind)) {
+const themeLabels = {
+  fruits: ["Fruits", "水果"],
+  transport: ["Transport", "交通工具"],
+  animals: ["Animals", "動物"],
+  colors: ["Colours", "顏色"],
+  numbers: ["Numbers", "數字"],
+  food: ["Food", "食物"],
+  shapes: ["Shapes", "形狀"],
+  family: ["Family", "家庭"]
+};
+
+const samples = {
+
+  language: {
+    wordPractices: 24,
+    musicPractices: 8,
+    worlds: 4,
+    themeCounts: {
+      fruits: 12,
+      animals: 8,
+      transport: 6,
+      colors: 6
+    }
+  },
+
+  music: {
+    wordPractices: 6,
+    musicPractices: 18,
+    worlds: 3,
+    themeCounts: {
+      shapes: 10,
+      numbers: 8,
+      food: 6
+    }
+  }
+
+};
+
+const allowedWorlds =
+  new Set(Object.keys(themeLabels));
+
+let active = false,
+    words = 0,
+    music = 0,
+    worlds = new Map(),
+    busy = false,
+    result = null;
+
+let message = [
+  "Ready when you are.",
+  "準備就緒。",
+  false
+];
+
+const original =
+  window.heartSyncRecordPractice;
+
+if (typeof original === "function") {
+
+  window.heartSyncRecordPractice =
+    function (word, world, kind) {
+
+      const value =
+        original.apply(this, arguments);
+
+      if (
+        active &&
+        adult.checked &&
+        mode.value === "live" &&
+        allowedWorlds.has(world) &&
+        ["word", "music"].includes(kind)
+      ) {
+
         if (words + music < 1000) {
-          if (kind === "word") words++; else music++;
-          worlds.add(world);
-        }
-        if (words + music >= 1000) active = false;
-        render();
-      }
-      return value;
-    };
-  }
 
-  function counts() {
-    return mode.value === "live" ?
-      { wordPractices:words, musicPractices:music, worlds:worlds.size } : samples[mode.value];
-  }
+          if (kind === "word") words++;
+          else music++;
+
+          worlds.set(
+            world,
+            (worlds.get(world) || 0) + 1
+          );
+
+        }
+
+        if (words + music >= 1000)
+          active = false;
+
+        render();
+
+      }
+
+      return value;
+
+    };
+
+}
+
+function counts() {
+
+  return mode.value === "live" ? {
+
+    wordPractices: words,
+    musicPractices: music,
+    worlds: worlds.size,
+    themeCounts: Object.fromEntries(worlds)
+
+  } : samples[mode.value];
+
+}
   function clearResult() {
     result = null;
     $("hsa-output").hidden = true;
@@ -285,6 +416,59 @@ $("hsa-mix-track").setAttribute(
 );
 
 // ===== End HeartSync Activity Overview =====
+    
+// ===== HeartSync Learning Themes =====
+
+const themes = $("hsa-themes");
+
+themes.replaceChildren();
+
+const entries = Object.entries(c.themeCounts)
+  .sort((a, b) => b[1] - a[1]);
+
+if (!entries.length) {
+
+  themes.textContent = t(
+    "No completed activities yet.",
+    "暫未完成學習活動。"
+  );
+
+}
+
+for (const [key, n] of entries) {
+
+  const row = document.createElement("div");
+
+  row.style.margin = "14px 0";
+
+  const label = document.createElement("p");
+
+  label.textContent =
+    t(...themeLabels[key]) + " · " +
+    t(n + " practices", n + " 次");
+
+  const track = document.createElement("div");
+
+  track.style.cssText =
+    "height:9px;background:#F0EBF9;" +
+    "border-radius:10px;overflow:hidden";
+
+  const bar = document.createElement("div");
+
+  bar.style.cssText =
+    "height:100%;background:#A590D7;" +
+    "border-radius:10px";
+
+  bar.style.width =
+    (total ? n / total * 100 : 0) + "%";
+
+  track.append(bar);
+  row.append(label, track);
+  themes.append(row);
+
+}
+
+// ===== End HeartSync Learning Themes =====
     $("hsa-source").textContent = live ?
       t("Source: current adult test only; completed activities, not individual taps.", "來源：目前成人測試；完成活動次數，並非單次敲擊。") :
       t("Source: fictional example; not an actual learner's record.", "來源：虛構示例，並非真實學習者的記錄。");
@@ -501,6 +685,35 @@ $("hsa-print").addEventListener("click", () => {
     (s.wordPractices + s.musicPractices)
   );
 
+  
+// ===== Export Learning Themes =====
+
+if (s.themeCounts) {
+
+  add("h2", tr(
+    "Learning themes",
+    "學習主題分布"
+  ));
+
+  for (const [key, n] of
+       Object.entries(s.themeCounts)
+         .sort((a, b) => b[1] - a[1])) {
+
+    if (!Object.hasOwn(themeLabels, key))
+      continue;
+
+    add(
+      "p",
+      tr(...themeLabels[key]) +
+      " · " +
+      tr(n + " practices", n + " 次")
+    );
+
+  }
+
+}
+
+// ===== End Export Learning Themes =====
   for (const [label, key] of [
 
     [
