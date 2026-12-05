@@ -7426,4 +7426,114 @@ createBtn.disabled = false;
 
 // ===== End HeartSync 3.0 Language Meets Rhythm =====
 
+// ===== HeartSync 3.0 Trust Navigation =====
+
+(() => {
+
+  const trust =
+    document.getElementById("hs10-trust");
+
+  const about =
+    document.getElementById("about");
+
+  if (!trust || !about) return;
+
+
+  function revealTrust() {
+
+    requestAnimationFrame(() => {
+
+      if (about.hidden) return;
+
+      trust.focus({ preventScroll: true });
+
+      const header =
+        document.querySelector("body > header");
+
+      const position = header
+
+        ? getComputedStyle(header).position
+
+        : "";
+
+      const offset =
+
+        position === "sticky" ||
+        position === "fixed"
+
+          ? header.getBoundingClientRect().height
+
+          : 0;
+
+      window.scrollTo({
+
+        top: Math.max(
+          0,
+          window.scrollY +
+          trust.getBoundingClientRect().top -
+          offset - 20
+        ),
+
+        behavior: "instant"
+
+      });
+
+    });
+
+  }
+
+
+  document.querySelectorAll(
+    "[data-hs10-open]"
+  ).forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
+
+      if (
+        typeof window.heartSyncNavigate
+        !== "function"
+      ) return;
+
+      event.preventDefault();
+
+      if (window.location.hash !== "#about") {
+
+        window.addEventListener(
+          "hashchange",
+          () => {
+
+            if (window.location.hash === "#about") {
+              revealTrust();
+            }
+
+          },
+          { once: true }
+        );
+
+        window.heartSyncNavigate("about");
+
+      } else {
+
+        window.heartSyncNavigate("about");
+
+        revealTrust();
+
+      }
+
+    });
+
+  });
+
+})();
+
+// ===== End HeartSync 3.0 Trust Navigation =====
+
 
