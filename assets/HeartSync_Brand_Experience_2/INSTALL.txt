@@ -1,0 +1,22 @@
+HeartSync Brand Experience 2.0
+安裝方法（保留原有 app.js / style.css / index.html 內容）
+1. 將這個 ZIP 內的所有 PNG、SVG、ICO、CSS 和 JS 檔上傳至現有 GitHub 專案的根目錄。
+   不要將整個資料夾再包一層，也不要刪除現有圖片及程式碼。
+2. 在 index.html 內找到：
+   <link rel="stylesheet" href="style.css">
+   在其下一行加入：
+   <link rel="stylesheet" href="brand-experience.css">
+3. 在 index.html 最底部找到：
+   <script src="app.js"></script>
+   在其下一行加入：
+   <script src="brand-experience.js"></script>
+4. Commit changes 並確認 Vercel 已部署新版本，重新整理。
+5. 先測試 Home / About Us / 中英文 / 手機，再測試 Play、Parents、交通工具圖片及學習記錄。
+6. 需要回復舊外觀時，只刪除第 2、3 步新增的兩行即可。
+注意：
+- PNG 保留已確認高清 Logo 的原有像素色彩（移除近白背景）。SVG 為輪廓及漸層追蹤版本，並非原始設計源檔。
+- 導覽列使用水平排列版本，完整 Logo 保留於首頁產品預留位置和首頁結尾。
+- 真實產品照片尚未提供時，首頁維持品牌圖示及產品預留文字；上傳 heartsync-product.jpg 後沿用原有顯示邏輯。
+- 滾動固定效果僅於足夠大的桌面視窗啟用，手機及減少動態效果設定不使用固定動畫。
+- 不修改遊戲程式、BLE、家長資料、學習紀錄或第三方服務；不加入資料收集或 AI 功能。
+- 本套件以目前可讀的舊版 Home / About 結構製作；未直接連接 GitHub / Vercel，不能保證最新線上版本的相容性。

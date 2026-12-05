@@ -1,0 +1,116 @@
+
+/* HeartSync Brand Experience 2.0 | Add after the existing stylesheet. */
+body > header.hs-brand-ready > img.hs-brand-nav-logo {
+  width: clamp(112px, 13vw, 162px) !important;
+  height: 48px !important;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  cursor: pointer;
+}
+body > header.hs-brand-ready > h1 {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+body > header.hs-brand-ready > img:focus-visible {
+  outline: 2px solid #6250B4; outline-offset: 4px;
+}
+#home.hs-brand-ad .hs-brand-hero-logo {
+  display: block; width: 100%; max-width: 230px;
+  height: auto; margin: 0 auto 12px;
+}
+#home.hs-brand-ad .hsad-stage:not(.hsad-has-photo) .hsad-product-placeholder strong {
+  font-size: clamp(30px,3.7vw,48px);
+}
+#home.hs-brand-ad .hsad-stage:not(.hsad-has-photo) .hsad-tiny { display:none; }
+#home.hs-brand-ad .hs-brand-end-logo,
+#about.hs-about-ad .hs-brand-end-logo {
+  display:block; width:clamp(112px,16vw,180px); height:auto;
+  margin:0 auto 26px;
+}
+#about.hs-about-ad .hs-brand-about-symbol {
+  display:block; width:86px; height:auto; margin:0 0 24px;
+}
+#home.hs-brand-ad .hs-brand-scroll-shell {
+  position:relative;
+  --hs-progress:0;
+  --hs-zoom:1;
+  --hs-orbit-scale:1;
+  --hs-orbit-y:0px;
+  --hs-copy-y:0px;
+}
+#home.hs-brand-ad .hsad-stage .hsad-orbitart {
+  transform: translate3d(0,var(--hs-orbit-y,0px),0) scale(var(--hs-orbit-scale,1));
+  transform-origin:center;
+}
+#home.hs-brand-ad .hsad-stage .hsad-product-photo,
+#home.hs-brand-ad .hsad-stage .hsad-product-placeholder {
+  transform:scale(var(--hs-zoom,1));
+  transform-origin:center;
+}
+#home.hs-brand-ad .hsad-hero-copy {
+  transform:translate3d(0,var(--hs-copy-y,0px),0);
+}
+#home.hs-brand-ad .hs-brand-scroll-cue {
+  position:absolute; bottom:12px; left:50%;
+  transform:translateX(-50%);
+  display:none; align-items:center; gap:12px;
+  color:#615E78; font-size:11px; letter-spacing:.09em;
+  pointer-events:none; white-space:nowrap;
+}
+#home.hs-brand-ad .hs-brand-scroll-cue i {
+  height:3px; width:64px; background:#E5E0ED; border-radius:10px; overflow:hidden;
+}
+#home.hs-brand-ad .hs-brand-scroll-cue i::after {
+  content:""; display:block; height:100%; width:100%; border-radius:10px;
+  background:linear-gradient(90deg,#F4A9B7,#A99ADA,#9BC6E4,#F2D48F);
+  transform-origin:left; transform:scaleX(var(--hs-progress,0));
+}
+@media (min-width: 951px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
+  #home.hs-brand-ad .hs-brand-scroll-shell.hs-brand-motion {
+    min-height:142vh;
+    background:linear-gradient(180deg,#FCFAFB 30%,#F5F0FA 82%,#FCFAFB 100%);
+  }
+  #home.hs-brand-ad .hs-brand-scroll-shell.hs-brand-motion > .hsad-hero {
+    position:sticky; top:0;
+    min-height:calc(100vh - 18px);
+    padding-bottom:64px;
+  }
+  #home.hs-brand-ad .hs-brand-scroll-shell.hs-brand-motion .hs-brand-scroll-cue { display:flex; }
+}
+@keyframes hsBrandReveal {
+  from {opacity:.18; transform:translateY(22px);}
+  to {opacity:1; transform:translateY(0);}
+}
+#home.hs-brand-ad .hs-brand-revealed,
+#about.hs-about-ad .hs-brand-revealed {
+  animation:hsBrandReveal 780ms cubic-bezier(.2,.75,.25,1) both;
+}
+@media(max-width:600px) {
+  body > header.hs-brand-ready > img.hs-brand-nav-logo {
+    width:122px !important; height:39px !important;
+  }
+  #home.hs-brand-ad .hs-brand-hero-logo {max-width:165px;}
+  #about.hs-about-ad .hs-brand-about-symbol {margin:0 auto 20px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #home.hs-brand-ad .hs-brand-scroll-shell {min-height:0 !important;}
+  #home.hs-brand-ad .hs-brand-scroll-shell > .hsad-hero {
+    position:static !important; min-height:0 !important;
+  }
+  #home.hs-brand-ad .hs-brand-scroll-cue {display:none !important;}
+  #home.hs-brand-ad .hsad-stage .hsad-orbitart,
+  #home.hs-brand-ad .hsad-stage .hsad-product-photo,
+  #home.hs-brand-ad .hsad-stage .hsad-product-placeholder,
+  #home.hs-brand-ad .hsad-hero-copy,
+  #home.hs-brand-ad .hs-brand-revealed,
+  #about.hs-about-ad .hs-brand-revealed {
+    animation:none !important; transition:none !important; transform:none !important;
+    opacity:1 !important;
+  }
+}
