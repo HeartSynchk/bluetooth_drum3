@@ -6698,6 +6698,104 @@ createBtn.disabled = false;
   let writeFailed = false;
 
 
+// ===== HeartSync Learning History Privacy =====
+
+const recordingKey =
+  "heartsync-learning-recording-v1";
+
+const recordingToggle =
+  $("hs17-save-history");
+
+const recordingStatus =
+  $("hs17-save-status");
+
+let recordingBlocked = false;
+
+
+function recordingEnabled() {
+
+  return Boolean(recordingToggle) &&
+
+    !recordingBlocked &&
+
+    localStorage.getItem(recordingKey) === "on";
+
+}
+
+
+function renderRecordingPreference() {
+
+  if (!recordingToggle || !recordingStatus) return;
+
+  try {
+
+    const enabled =
+      localStorage.getItem(recordingKey) === "on";
+
+    recordingToggle.checked = enabled;
+    recordingToggle.disabled = false;
+
+    recordingStatus.textContent = recordingBlocked
+
+      ? text(
+          "Setting update failed. Recording is paused in this tab; other tabs may keep their previous setting.",
+          "未能更新設定。此分頁已暫停記錄，其他分頁可能仍沿用先前設定。"
+        )
+
+      : enabled
+
+        ? text(
+            "Recording is on.",
+            "學習記錄已啟用。"
+          )
+
+        : text(
+            "Recording is off.",
+            "學習記錄已關閉。"
+          );
+
+  } catch (error) {
+
+    recordingToggle.checked = false;
+    recordingToggle.disabled = true;
+
+    recordingStatus.textContent = text(
+      "Storage unavailable. New practices will not be saved.",
+      "暫時無法使用瀏覽器儲存，不會儲存新的練習。"
+    );
+
+  }
+
+}
+
+
+recordingToggle?.addEventListener("change", () => {
+
+  try {
+
+    if (recordingToggle.checked) {
+
+      localStorage.setItem(recordingKey, "on");
+
+    } else {
+
+      localStorage.removeItem(recordingKey);
+
+    }
+
+    recordingBlocked = false;
+
+  } catch (error) {
+
+    recordingBlocked = true;
+
+  }
+
+  render();
+
+});
+
+// ===== End HeartSync Learning History Privacy =====
   // ===== 驗證學習資料 =====
 
   const valid = r =>
@@ -7074,7 +7172,7 @@ function renderTimeline(rows) {
   // ===== 顯示家長學習記錄 =====
 
   function render() {
-
+renderRecordingPreference();
     set(
       "hs-journey-words-label",
       text("Words practised", "已練習單詞")
@@ -7196,8 +7294,8 @@ renderTimeline(rows);
               "未能儲存最近一次練習。"
             )
           : text(
-              "Saved in this browser only. Tap counts do not assess accuracy or mastery.",
-              "記錄只儲存在此瀏覽器。敲擊次數不代表準確度或掌握程度。"
+"Learning history is stored in this browser. Practice counts do not measure accuracy or mastery.",
+"學習記錄儲存在此瀏覽器。練習次數不代表準確度或掌握程度。"
             )
       );
 
@@ -7233,7 +7331,7 @@ renderTimeline(null);
   ) {
 
     try {
-
+if (!recordingEnabled()) return;
       const record = {
         word,
         world,
@@ -7347,10 +7445,12 @@ window.addEventListener("hashchange", () => {
 
   window.addEventListener("storage", event => {
 
-    if (
-      event.key === key ||
-      event.key === null
-    ) render();
+
+if (
+  event.key === key ||
+  event.key === recordingKey ||
+  event.key === null
+) render();
 
   });
 
