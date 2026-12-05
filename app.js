@@ -8523,6 +8523,64 @@ if (
     }
   ];
 
+  
+  // ===== Music Library =====
+
+  const melodyBars = bars => bars.map(bar =>
+    bar.map(([note, length = 1]) =>
+      [length, note ? 1 : 0, note]
+    )
+  );
+
+  patterns.push(
+    {
+      en: 'Twinkle, Twinkle, Little Star',
+      cn: '小星星',
+      bpm: 70,
+      max: 80,
+      music: true,
+
+      bars: melodyBars([
+        [[60],[60],[67],[67]],
+        [[69],[69],[67,2]],
+        [[65],[65],[64],[64]],
+        [[62],[62],[60,2]],
+
+        [[67],[67],[65],[65]],
+        [[64],[64],[62,2]],
+        [[67],[67],[65],[65]],
+        [[64],[64],[62,2]],
+
+        [[60],[60],[67],[67]],
+        [[69],[69],[67,2]],
+        [[65],[65],[64],[64]],
+        [[62],[62],[60,2]]
+      ])
+    },
+    {
+      en: 'Ode to Joy - opening theme',
+      cn: '歡樂頌（開首主題）',
+      bpm: 72,
+      max: 80,
+      music: true,
+
+      bars: melodyBars([
+        [[64],[64],[65],[67]],
+        [[67],[65],[64],[62]],
+        [[60],[60],[62],[64]],
+        [[64,1.5],[62,.5],[62,2]],
+
+        [[64],[64],[65],[67]],
+        [[67],[65],[64],[62]],
+        [[60],[60],[62],[64]],
+        [[62,1.5],[60,.5],[60,2]]
+      ])
+    }
+  );
+
+  const barsFor = p => p.bars ||
+    Array.from({length:4}, () => p.slots);
+
   // ===== Game Interface =====
 
   const panel = document.createElement('section');
@@ -8715,14 +8773,39 @@ if (
 
   // ===== Bilingual Interface =====
 
+
   function language() {
 
     const selected = select.value || '0';
 
+    const groups = [
+      [false, tr('Rhythm Library','節奏庫')],
+      [true, tr('Music Library','音樂庫')]
+    ];
+
     select.replaceChildren(
-      ...patterns.map((p,i) =>
-        new Option(tr(p.en,p.cn),i)
-      )
+      ...groups.map(([music,label]) => {
+
+        const group =
+          document.createElement('optgroup');
+
+        group.label = label;
+
+        patterns.forEach((p,i) => {
+
+          if(Boolean(p.music) === music) {
+
+            group.append(
+              new Option(tr(p.en,p.cn),i)
+            );
+
+          }
+
+        });
+
+        return group;
+
+      })
     );
 
     select.value = selected;
@@ -8731,15 +8814,15 @@ if (
       tr('Follow the Light','燈光引導');
 
     $('hs-rhythm-intro').textContent = tr(
-      'Watch first, then tap along. A rest is a moment of silence.',
-      '先觀看，再跟拍。休止時，讓鼓安靜一下。'
+      'Choose a rhythm or melody. Listen and watch first, then tap at each note onset. Sound Effects controls all playback.',
+      '選擇節奏或旋律。先聆聽與觀看，再於每個音符開始時敲鼓。音效開關控制所有聲音。'
     );
 
     $('hs-rhythm-label').textContent =
-      tr('Choose a rhythm','選擇節奏');
+      tr('Choose an activity','選擇活動');
 
     watch.textContent =
-      tr('Watch Rhythm','觀看示範');
+      tr('Listen & Watch','聆聽及觀看');
 
     start.textContent =
       tr('Start Practice','開始跟拍');
@@ -8755,6 +8838,7 @@ if (
 
   }
 
+
   // ===== Physical Drum Lighting =====
 
   function led(n,total=4) {
@@ -8768,23 +8852,13 @@ if (
 
   }
 
-  // ===== Rhythm Selection =====
 
-  function updatePattern(resetTempo=false) {
+  // ===== Rhythm and Music Selection =====
 
-    const p = pattern();
-
-    tempo.max = p.max;
-
-    if(resetTempo) {
-      tempo.value = p.bpm;
-    }
-
-    $('hs-rhythm-speed').textContent =
-      tempo.value + ' BPM';
+  function drawTrack(slots) {
 
     track.replaceChildren(
-      ...p.slots.map(([length,kind]) => {
+      ...slots.map(([length,kind,note]) => {
 
         const node =
           document.createElement('span');
@@ -8795,13 +8869,28 @@ if (
         node.style.flex = `${length} 1 0`;
 
         node.textContent =
-          kind===2 ? '◆' :
-          kind===1 ? '●' : '○';
+          !kind ? '○' :
+          kind === 2 ? '◆' : '●';
 
         return node;
 
       })
     );
+
+  }
+
+  function updatePattern(resetTempo=false) {
+
+    const p = pattern();
+
+    tempo.max = p.max;
+
+    if(resetTempo) tempo.value = p.bpm;
+
+    $('hs-rhythm-speed').textContent =
+      tempo.value + ' BPM';
+
+    drawTrack(barsFor(p)[0]);
 
     cue.textContent = tr(
       'Ready when you are.',
@@ -8812,35 +8901,98 @@ if (
 
   }
 
-  // ===== Optional Rhythm Sound =====
+  // ===== Melody and Rhythm Audio =====
 
-  function sound(accent) {
+  const voices = new Set();
+
+  function sound(s) {
 
     if(
       window.heartSyncSession?.sound !== true ||
       audio?.state !== 'running'
     ) return;
 
-    const o = audio.createOscillator();
-    const g = audio.createGain();
-    const t = audio.currentTime;
+    try {
 
-    o.type = 'sine';
-    o.frequency.value = accent ? 480 : 320;
+      const o = audio.createOscillator();
+      const g = audio.createGain();
 
-    g.gain.setValueAtTime(.035,t);
+      const t = audio.currentTime;
 
-    g.gain.exponentialRampToValueAtTime(
-      .001,t+.09
-    );
+      const duration = s.note
+        ? (s.end-s.at)/1000 * .9
+        : .10;
 
-    o.connect(g);
-    g.connect(audio.destination);
+      o.type = s.note ? 'triangle' : 'sine';
 
-    o.start(t);
-    o.stop(t+.1);
+      o.frequency.value = s.note
+        ? 440 * Math.pow(2,(s.note-69)/12)
+        : s.kind === 2 ? 480 : 320;
+
+      g.gain.setValueAtTime(.001,t);
+
+      g.gain.linearRampToValueAtTime(
+        .035,t+.012
+      );
+
+      g.gain.exponentialRampToValueAtTime(
+        .001,t+duration
+      );
+
+      o.connect(g);
+      g.connect(audio.destination);
+
+      const voice = {o,g};
+
+      voices.add(voice);
+
+      o.onended = () => {
+
+        voices.delete(voice);
+
+        o.disconnect();
+        g.disconnect();
+
+      };
+
+      o.start(t);
+      o.stop(t+duration+.01);
+
+    } catch(error) {
+
+      console.warn('HeartSync audio:',error);
+
+    }
 
   }
+
+  // Stop all remaining notes
+
+  function stopSound() {
+
+    for(const {o,g} of voices) {
+
+      try {
+
+        const t = audio.currentTime;
+
+        g.gain.cancelScheduledValues(t);
+
+        g.gain.setTargetAtTime(
+          .001,t,.005
+        );
+
+        o.stop(t+.025);
+
+      } catch {}
+
+    }
+
+    voices.clear();
+
+  }
+
+  // ===== Activity Controls =====
 
   function controls(active,practice=false) {
 
@@ -8855,7 +9007,7 @@ if (
 
   }
 
-  // ===== Finish or Stop Rhythm =====
+  // ===== Finish or Stop Activity =====
 
   function finish(
     completed=false,
@@ -8867,6 +9019,8 @@ if (
     run = null;
 
     cancelAnimationFrame(frame);
+
+    stopSound();
 
     pad.classList.remove('cue');
 
@@ -8880,40 +9034,43 @@ if (
 
     cue.textContent = completed
       ? tr('Well done!','做得好！')
-      : tr('Ready when you are.','準備好就可以開始。');
+      : tr(
+          'Ready when you are.',
+          '準備好就可以開始。'
+        );
 
-    if(completed && old?.practice) {
+    result.textContent = completed
 
-      result.textContent = tr(
-        `Rhythm finished · ${old.matched.size} matched beats.`,
-        `完成節奏 · 配合了 ${old.matched.size} 拍。`
-      );
+      ? old?.practice
 
-    } else if(completed) {
+        ? tr(
+            `Activity finished · ${old.matched.size} matched taps.`,
+            `完成活動 · 配合了 ${old.matched.size} 次敲擊。`
+          )
 
-      result.textContent =
-        tr('Ready to try?','想試試嗎？');
+        : tr(
+            'Ready to try?',
+            '想試試嗎？'
+          )
 
-    } else {
-
-      result.textContent = '';
-
-    }
+      : '';
 
   }
 
-  // ===== Real BPM Rhythm Clock =====
+  // ===== Shared BPM Clock =====
 
   function tick(now) {
 
     if(!run) return;
 
     if(!visible() || document.hidden) {
+
       finish();
       return;
+
     }
 
-    const t = now - run.startAt;
+    const t = now-run.startAt;
 
     if(t < 0) {
 
@@ -8938,6 +9095,16 @@ if (
 
         const s = run.steps[i];
 
+        // Display the current musical bar
+
+        if(run.currentBar !== s.bar) {
+
+          run.currentBar = s.bar;
+
+          drawTrack(run.bars[s.bar-1]);
+
+        }
+
         [...track.children].forEach((n,k) =>
           n.classList.toggle(
             'active',
@@ -8945,21 +9112,37 @@ if (
           )
         );
 
-        pad.classList.toggle('cue',!!s.kind);
+        pad.classList.toggle(
+          'cue',
+          !!s.kind
+        );
 
-        cue.textContent = s.kind
-          ? tr('Tap · Bar ','敲擊 · 第 ') +
-            s.bar + (zh() ? ' 小節' : '')
-          : tr('Rest · Wait','休止 · 等一等');
+        cue.textContent =
+
+          (
+            s.kind
+              ? tr('Tap','敲擊')
+              : tr('Rest','休止')
+          )
+
+          + tr(' · Bar ',' · 小節 ')
+
+          + s.bar
+
+          + '/'
+
+          + run.bars.length;
+
+        // Physical light follows the melody
 
         led(
           s.kind ? s.progress : 0,
-          run.targetsPerBar
+          s.targets
         );
 
-        if(s.kind) {
-          sound(s.kind === 2);
-        }
+        // Play the corresponding musical note
+
+        if(s.kind) sound(s);
 
       }
 
@@ -8969,7 +9152,7 @@ if (
 
   }
 
-  // ===== Start a Four-bar Activity =====
+  // ===== Start Selected Activity =====
 
   function begin(practice) {
 
@@ -8997,61 +9180,84 @@ if (
 
     const p = pattern();
 
+    const bars = barsFor(p);
+
     const beat =
-      60000 / Number(tempo.value);
+      60000/Number(tempo.value);
 
     const steps = [];
 
-    const targetsPerBar =
-      p.slots.filter(s => s[1]).length;
-
     let offset = 0;
 
-    for(let bar=1;bar<=4;bar++) {
+    bars.forEach((slots,bar) => {
+
+      const targets = Math.max(
+        1,
+        slots.filter(s=>s[1]).length
+      );
 
       let progress = 0;
 
-      p.slots.forEach(([length,kind],slot) => {
+      slots.forEach(
+        ([length,kind,note],slot) => {
 
-        if(kind) progress++;
+          if(kind) progress++;
 
-        const end = offset + length * beat;
+          const end =
+            offset + length*beat;
 
-        steps.push({
-          at:offset,
-          end,
-          slot,
-          kind,
-          bar,
-          progress
-        });
+          steps.push({
 
-        offset = end;
+            at:offset,
+            end,
+            slot,
+            kind,
+            note,
 
-      });
+            bar:bar+1,
+            progress,
+            targets
 
-    }
+          });
+
+          offset = end;
+
+        }
+      );
+
+    });
 
     result.textContent = '';
 
+    drawTrack(bars[0]);
+
     run = {
+
       practice,
       beat,
       steps,
+      bars,
+
       duration:offset,
-      targetsPerBar,
-      startAt:performance.now()+2*beat,
+
+      startAt:
+        performance.now()+2*beat,
+
       current:-1,
+      currentBar:0,
+
       matched:new Set()
+
     };
 
     controls(true,practice);
 
-    led(0,targetsPerBar);
+    led(0,steps[0].targets);
 
     frame = requestAnimationFrame(tick);
 
   }
+
 
   // ===== Physical and Virtual Drum Hits =====
 
