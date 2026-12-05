@@ -5259,3 +5259,169 @@ button:disabled {
 }
 
 /* ===== End HeartSync My Words Finish V1 ===== */
+
+/* ===== HeartSync Main Navigation V5 ===== */
+
+body > header {
+
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+
+  gap: 12px !important;
+
+  width: calc(100% - 48px);
+  max-width: 1360px;
+
+  margin: 12px auto !important;
+  padding: 9px 22px !important;
+
+  box-sizing: border-box;
+
+  background: #FFFCF7;
+
+  border: 1px solid #EAD5C6;
+  border-radius: 50px;
+
+  box-shadow:
+    0 4px 15px rgba(117, 72, 57, .06);
+
+}
+
+
+/* ===== HeartSync Logo ===== */
+
+body > header > img {
+
+  width: 42px !important;
+  height: 42px !important;
+
+  object-fit: contain;
+
+}
+
+body > header > h1 {
+
+  font-size: 23px !important;
+  font-weight: 800;
+
+  white-space: nowrap;
+
+}
+
+
+/* ===== Main Navigation ===== */
+
+#hs-main-nav {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  flex: 1;
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+}
+
+#hs-main-nav > a {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 17px;
+
+  border: 1px solid #EFDDD0;
+  border-radius: 40px;
+
+  background: #F8ECE1;
+  color: #805039;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+}
+
+
+/* ===== Learning World Active ===== */
+
+body:has(
+  #play:not([hidden])
+  #learning-world-selection:not([hidden])
+)
+#hs-main-nav > a[href="#play"] {
+
+  background: #F48E85;
+  border-color: #E77C74;
+  color: #FFFFFF;
+
+}
+
+
+/* ===== Keyboard Accessibility ===== */
+
+#hs-main-nav > a:focus-visible {
+
+  outline: 3px solid #805039;
+  outline-offset: 3px;
+
+}
+
+
+/* ===== Tablet ===== */
+
+@media (max-width: 1050px) {
+
+  #hs-main-nav {
+
+    order: 3;
+    flex: 1 1 100%;
+
+  }
+
+  body > header {
+
+    border-radius: 26px;
+
+  }
+
+}
+
+
+/* ===== Mobile ===== */
+
+@media (max-width: 600px) {
+
+  body > header {
+
+    width: calc(100% - 24px);
+    padding: 12px !important;
+
+    gap: 8px !important;
+
+  }
+
+  body > header > h1 {
+
+    font-size: 20px !important;
+
+  }
+
+  #hs-main-nav > a {
+
+    padding: 9px 12px;
+    font-size: 13px;
+
+  }
+
+}
+
+/* ===== End HeartSync Main Navigation V5 ===== */
