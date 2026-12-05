@@ -8086,3 +8086,457 @@ html[lang="zh-Hant"] #play .hsp-intro h2 {
 }
 
 /* ===== End HeartSync Play Entrance A+D ===== */
+
+
+/* ===== HeartSync Sensory Settings A+D ===== */
+
+body:has(
+  #play:not([hidden])
+  #sensory-settings:not([hidden])
+) {
+  background: #FCFAFB !important;
+}
+
+#play #sensory-settings {
+
+  max-width: 1120px;
+  margin: 0 auto 30px !important;
+  padding: 45px 30px !important;
+
+  background: #FCFAFB !important;
+
+  border: 1px solid #E5E0ED;
+  border-radius: 24px !important;
+
+  color: #292648;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    "PingFang TC",
+    sans-serif;
+
+}
+
+#play #sensory-settings[hidden] {
+  display: none !important;
+}
+
+#play #sensory-settings * {
+  box-sizing: border-box;
+}
+
+
+/* ===== Main Heading ===== */
+
+#play #sensory-settings > h2 {
+
+  color: #292648 !important;
+
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+
+  margin: 8px 0 18px;
+
+}
+
+#play #selected-mode-label {
+
+  display: inline-block;
+
+  padding: 8px 16px;
+
+  background: #EEEAF8;
+  color: #51458E !important;
+
+  border-radius: 30px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+}
+
+#play #sensory-settings > p {
+
+  color: #615E78 !important;
+  line-height: 1.6;
+
+}
+
+
+/* ===== Settings Layout ===== */
+
+#play #sensory-settings > div {
+
+  max-width: 960px !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 20px !important;
+
+  margin: 30px auto !important;
+
+}
+
+
+/* ===== Settings Panels ===== */
+
+#play #sensory-settings > div > div {
+
+  min-width: 0;
+
+  background: #F5F2FA !important;
+
+  border: 1px solid #E0D9EE;
+
+  border-radius: 20px !important;
+  padding: 26px !important;
+
+}
+
+#play #sensory-settings
+> div > div:nth-child(2) {
+
+  background: #F0F3FC !important;
+
+  border-color: #DAE2F2;
+
+}
+
+#play #sensory-settings
+> div > div:nth-child(3) {
+
+  grid-column: 1 / -1;
+
+}
+
+#play #sensory-settings h3 {
+
+  color: #292648 !important;
+
+  font-size: 23px;
+  font-weight: 650;
+
+  margin: 0 0 12px;
+
+}
+
+#play #sensory-settings > div p {
+
+  color: #615E78 !important;
+
+  font-size: 15px;
+
+  line-height: 1.65;
+
+}
+
+
+/* ===== Radio & Checkbox Options ===== */
+
+#play #sensory-settings
+label:has(> input[type="radio"]),
+
+#play #sensory-settings
+label:has(> input[type="checkbox"]) {
+
+  display: grid !important;
+
+  grid-template-columns:
+    auto minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 48px;
+
+  padding: 13px 15px;
+
+  margin: 12px 0 !important;
+
+  background: #FFFFFF;
+
+  border: 2px solid #E0D9EE;
+
+  border-radius: 13px;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  color: #292648;
+
+  cursor: pointer;
+
+}
+
+#play #sensory-settings
+label:has(> input:checked) {
+
+  border-color: #8971CD;
+
+}
+
+#play #sensory-settings
+input[type="radio"],
+
+#play #sensory-settings
+input[type="checkbox"] {
+
+  width: 19px;
+  height: 19px;
+
+  margin: 0;
+
+  accent-color: #6250B4;
+
+  cursor: pointer;
+
+}
+
+
+/* ===== Gentle Colour Preview ===== */
+
+#play #sensory-settings
+label:has(
+  input[name="visual-mode"][value="gentle"]
+)::after {
+
+  content: "";
+
+  grid-column: 2;
+
+  height: 16px;
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #E4D9E8 0% 25%,
+    #D9E6DF 25% 50%,
+    #E7E2D3 50% 75%,
+    #D8E3F1 75% 100%
+  );
+
+}
+
+
+/* ===== Colourful Colour Preview ===== */
+
+#play #sensory-settings
+label:has(
+  input[name="visual-mode"][value="colourful"]
+)::after {
+
+  content: "";
+
+  grid-column: 2;
+
+  height: 16px;
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #F3A9B6 0% 25%,
+    #EFD078 25% 50%,
+    #94CDBD 50% 75%,
+    #A5B7EE 75% 100%
+  );
+
+}
+
+
+/* ===== Brightness Control ===== */
+
+#play #sensory-settings
+label[for="drum-brightness"] {
+
+  color: #292648 !important;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  margin-top: 22px;
+
+}
+
+#play #drum-brightness {
+
+  width: 100%;
+
+  height: 32px;
+
+  accent-color: #6250B4 !important;
+
+  cursor: pointer;
+
+}
+
+#play #drum-brightness-value {
+
+  color: #51458E !important;
+
+  font-size: 22px !important;
+  font-weight: 650;
+
+  margin: 4px 0 0;
+
+}
+
+#play #sensory-settings hr {
+
+  border: 0 !important;
+
+  border-top: 1px solid #E0D9EE !important;
+
+  margin: 18px 0;
+
+}
+
+
+/* ===== Back & Continue ===== */
+
+#play #sensory-back-btn,
+
+#play #sensory-start-btn {
+
+  min-width: 130px;
+  min-height: 48px;
+
+  padding: 14px 28px !important;
+
+  border: none !important;
+  border-radius: 30px !important;
+
+  font-size: 16px !important;
+  font-weight: 600;
+
+}
+
+#play #sensory-back-btn {
+
+  background: #EEEAF8 !important;
+  color: #51458E !important;
+
+}
+
+#play #sensory-start-btn {
+
+  background: #6250B4 !important;
+  color: #FFFFFF !important;
+
+}
+
+#play #sensory-start-btn:hover {
+
+  background: #514097 !important;
+
+}
+
+
+/* ===== Colourful Mode ===== */
+
+#play.hs-colourful #sensory-settings {
+
+  background: #FFF1EA !important;
+
+}
+
+#play.hs-colourful #sensory-settings
+#sensory-start-btn {
+
+  background: #A8466B !important;
+
+  color: #FFFFFF !important;
+
+}
+
+
+/* ===== Keyboard Accessibility ===== */
+
+#play #sensory-settings input:focus-visible,
+
+#play #sensory-settings button:focus-visible {
+
+  outline: 3px solid #8971CD;
+
+  outline-offset: 4px;
+
+}
+
+
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 700px) {
+
+  #play #sensory-settings {
+
+    padding: 30px 16px !important;
+
+    border-radius: 18px !important;
+
+  }
+
+  #play #sensory-settings > div {
+
+    grid-template-columns: 1fr;
+
+    gap: 16px !important;
+
+  }
+
+  #play #sensory-settings > div > div {
+
+    padding: 20px !important;
+
+  }
+
+  #play #sensory-settings h3 {
+
+    font-size: 21px;
+
+  }
+
+  #play #sensory-back-btn,
+  #play #sensory-start-btn {
+
+    min-width: 110px;
+
+    padding: 12px 20px !important;
+
+  }
+
+}
+
+
+/* ===== Reduced Motion ===== */
+
+#play:not(.hs-soft-motion)
+#sensory-settings * {
+
+  animation: none !important;
+  transition: none !important;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #play #sensory-settings * {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+}
+
+/* ===== End HeartSync Sensory Settings A+D ===== */
