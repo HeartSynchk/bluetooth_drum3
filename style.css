@@ -9383,3 +9383,305 @@ body:has(
 
 
 /* ===== End HeartSync 3.0 Cinematic Hero ===== */
+
+
+/* ===== HeartSync 3.0 Scroll Experience ===== */
+
+#home .hs3-scroll-track {
+  position: relative;
+
+  --hs3-header-height: 76px;
+  --hs3-progress: 0;
+  --hs3-first: 1;
+  --hs3-second: 0;
+  --hs3-zoom: 1;
+  --hs3-rotation: 0deg;
+
+  scroll-margin-top: var(--hs3-header-height);
+}
+
+
+/* ===== Two Chapters ===== */
+
+#home .hs3-copy-stack {
+  width: min(100%, 1100px);
+}
+
+#home .hs3-next-copy {
+  margin-top: 30px;
+}
+
+#home.hs-brand-ad .hs3-next-copy .hs3-headline {
+  font-size: clamp(28px, 4vw, 48px);
+}
+
+
+/* ===== Motion Control ===== */
+
+#home .hs3-motion-toggle {
+  position: relative;
+  z-index: 3;
+
+  padding: 5px 10px;
+  margin-top: 8px;
+
+  background: transparent;
+  border: none;
+
+  color: #615E78;
+  font-size: 12px;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  cursor: pointer;
+}
+
+#home .hs3-motion-toggle:focus-visible {
+  outline: 2px solid #6250B4;
+  outline-offset: 4px;
+}
+
+#home .hs3-motion-toggle:disabled {
+  cursor: default;
+}
+
+
+/* ===== Desktop Scroll-driven Experience ===== */
+
+#home .hs3-scroll-track.hs3-is-moving {
+
+  min-height: calc(
+    205vh - var(--hs3-header-height)
+  );
+
+  background:
+    linear-gradient(
+      180deg,
+      #FCFAFB,
+      #F4EFF9,
+      #FCFAFB
+    );
+
+}
+
+
+#home.hs-brand-ad
+.hs3-is-moving .hs3-hero {
+
+  position: sticky;
+  top: var(--hs3-header-height);
+
+  height: calc(
+    100vh - var(--hs3-header-height)
+  );
+
+  min-height: 0;
+
+  padding: 24px 24px 16px;
+  gap: 8px;
+
+  justify-content: space-between;
+
+}
+
+
+/* ===== Continuous Text Transition ===== */
+
+#home .hs3-is-moving .hs3-copy-stack {
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  align-items: center;
+  flex-shrink: 0;
+
+}
+
+
+#home .hs3-is-moving
+.hs3-copy-stack > div {
+
+  grid-area: 1 / 1;
+  width: 100%;
+
+  margin: 0;
+
+}
+
+
+#home .hs3-is-moving .hs3-intro-copy {
+
+  opacity: var(--hs3-first);
+
+  transform: translateY(
+    calc(-24px * var(--hs3-progress))
+  );
+
+}
+
+
+#home .hs3-is-moving .hs3-next-copy {
+
+  opacity: var(--hs3-second);
+
+  transform: translateY(
+    calc(24px * (1 - var(--hs3-second)))
+  );
+
+}
+
+
+#home.hs-brand-ad
+.hs3-is-moving .hs3-headline {
+
+  font-size:
+    clamp(34px, min(5.2vw, 8vh), 84px);
+
+  line-height: 1.08;
+
+}
+
+
+#home.hs-brand-ad
+.hs3-is-moving .hs3-lead {
+
+  margin-top: 14px;
+  font-size: clamp(16px, 1.5vw, 20px);
+
+}
+
+
+/* ===== Product Movement ===== */
+
+#home .hs3-is-moving .hs3-stage {
+
+  flex: 1 1 auto;
+
+  min-height: 0;
+  height: auto;
+
+  margin: 4px auto;
+
+}
+
+
+#home .hs3-is-moving .hs3-symbol,
+#home .hs3-is-moving .hs3-product {
+
+  height: 80%;
+
+  transform:
+    translate(-50%, -50%)
+    scale(var(--hs3-zoom));
+
+  will-change: transform;
+
+}
+
+
+#home .hs3-is-moving .hs3-orbits {
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--hs3-rotation))
+    scale(var(--hs3-zoom));
+
+  will-change: transform;
+
+}
+
+
+#home .hs3-is-moving .hs3-halo {
+
+  transform:
+    translate(-50%, -50%)
+    scale(var(--hs3-zoom));
+
+}
+
+
+/* ===== Scroll Progress ===== */
+
+#home .hs3-is-moving .hs3-scroll-hint {
+
+  flex-direction: row;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 8px;
+  gap: 12px;
+
+}
+
+
+#home .hs3-is-moving .hs3-scroll-line {
+
+  position: relative;
+
+  width: 100px;
+  height: 3px;
+
+  overflow: hidden;
+
+  background: #E5E0ED;
+
+}
+
+
+#home .hs3-is-moving
+.hs3-scroll-line::after {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #F45B63,
+      #F5B344,
+      #159D9F
+    );
+
+  transform: scaleX(var(--hs3-progress));
+  transform-origin: left;
+
+}
+
+
+/* ===== Seamless Chapter Background ===== */
+
+#home .hs3-hero {
+
+  background:
+    radial-gradient(
+      ellipse at 23% 55%,
+      #F6D6D5 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 78% 55%,
+      #C4DAF7 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      #DDD0F6 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      #FCFAFB,
+      #F4EFF9 65%,
+      #FCFAFB
+    );
+
+}
+
+
+/* ===== End HeartSync 3.0 Scroll Experience ===== */
