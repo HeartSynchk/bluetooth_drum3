@@ -7626,3 +7626,463 @@ body:has(> #parents:not([hidden]))
 }
 
 /* ===== End HeartSync Parents Studio A+D ===== */
+
+
+/* ===== HeartSync Play Entrance A+D ===== */
+
+#play #play-mode-selection.hsp-menu {
+
+  max-width: 1120px;
+  margin: 0 auto 30px;
+  padding: 0;
+
+  color: #292648;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    "PingFang TC",
+    sans-serif;
+
+  text-align: left;
+  box-sizing: border-box;
+
+}
+
+#play #play-mode-selection[hidden] {
+  display: none !important;
+}
+
+#play #play-mode-selection * {
+  box-sizing: border-box;
+}
+
+#play #play-mode-selection img[hidden] {
+  display: none !important;
+}
+
+
+/* ===== Language Switch ===== */
+
+#play .hsp-zh {
+  display: none;
+}
+
+html[lang="zh-Hant"] #play .hsp-en {
+  display: none;
+}
+
+html[lang="zh-Hant"] #play .hsp-zh {
+  display: inline;
+}
+
+
+/* ===== Entrance Background ===== */
+
+body:has(
+  #play:not([hidden])
+  #play-mode-selection:not([hidden])
+) {
+  background: #FCFAFB !important;
+}
+
+body:has(
+  #play:not([hidden])
+  #play-mode-selection:not([hidden])
+) #play {
+
+  max-width: 1200px !important;
+  width: calc(100% - 32px) !important;
+  margin: 24px auto 40px !important;
+
+}
+
+
+/* ===== Spectrum Hero ===== */
+
+#play .hsp-intro {
+
+  padding: 36px 22px;
+  border-radius: 22px;
+  text-align: center;
+
+  background:
+
+    radial-gradient(
+      ellipse at 15% 20%,
+      #F6D6D5,
+      transparent 55%
+    ),
+
+    radial-gradient(
+      ellipse at 85% 35%,
+      #C4DAF7,
+      transparent 58%
+    ),
+
+    #F0EBF9;
+
+}
+
+#play .hsp-intro h2 {
+
+  font-size: clamp(30px, 4.5vw, 52px);
+  line-height: 1.15;
+
+  margin: 10px 0 12px;
+
+  color: #292648;
+  letter-spacing: -.025em;
+
+}
+
+#play .hsp-menu p {
+
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #615E78;
+
+}
+
+#play .hsp-menu .hsp-kicker {
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #6250B4;
+
+}
+
+
+/* ===== Shared Learning Cards ===== */
+
+#play .hsp-card {
+
+  display: grid;
+  align-items: center;
+  min-width: 0;
+
+  border-radius: 22px;
+  overflow: hidden;
+
+  border: 1px solid #E0D7F1;
+
+  cursor: pointer;
+
+  transition:
+    box-shadow .2s ease,
+    border-color .2s ease;
+
+}
+
+#play .hsp-card:hover {
+
+  box-shadow:
+    0 8px 24px rgba(41, 38, 72, .08);
+
+  border-color: #8971CD;
+
+}
+
+#play .hsp-card:focus-visible {
+
+  outline: 3px solid #6250B4;
+  outline-offset: 4px;
+
+}
+
+
+/* ===== Featured Learning Journey ===== */
+
+#play .hsp-feature {
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  background: #F0EAF9;
+
+  margin-top: 22px;
+
+}
+
+#play .hsp-copy {
+
+  min-width: 0;
+  padding: 28px;
+
+}
+
+#play .hsp-card h3 {
+
+  margin: 10px 0 12px;
+
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+
+  color: #292648;
+
+}
+
+#play .hsp-topics {
+
+  margin-top: 15px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #615E78;
+
+}
+
+
+/* ===== Original Illustrations ===== */
+
+#play .hsp-art {
+
+  display: grid;
+  place-items: center;
+
+  min-width: 0;
+  padding: 16px;
+
+}
+
+#play .hsp-art img {
+
+  display: block;
+
+  width: 100%;
+  height: 210px;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 12px;
+
+}
+
+#play .hsp-feature .hsp-art img {
+  height: 270px;
+}
+
+
+/* ===== Start Buttons ===== */
+
+#play .hsp-cta {
+
+  display: inline-flex;
+
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 20px;
+  padding: 12px 20px;
+
+  min-height: 44px;
+
+  border-radius: 28px;
+
+  background: #6250B4;
+  color: #FFFFFF;
+
+  font-size: 15px;
+  font-weight: 650;
+
+}
+
+
+/* ===== Mode 1 and Mode 2 ===== */
+
+#play .hsp-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 22px;
+  margin-top: 22px;
+
+}
+
+#play .hsp-grid .hsp-card {
+
+  grid-template-columns:
+    minmax(0, .85fr)
+    minmax(0, 1fr);
+
+}
+
+#play .hsp-grid .hsp-copy {
+
+  padding: 22px 18px 22px 0;
+
+}
+
+#play .hsp-grid h3 {
+
+  font-size: clamp(21px, 2.1vw, 28px);
+
+}
+
+
+/* ===== Free Exploration ===== */
+
+#play .hsp-free {
+
+  background: #E9F3F0;
+  border-color: #C9DFD9;
+
+}
+
+#play .hsp-free .hsp-kicker {
+  color: #356C66;
+}
+
+#play .hsp-free .hsp-cta {
+  background: #356C66;
+}
+
+
+/* ===== Follow the Light ===== */
+
+#play .hsp-light {
+
+  background: #FFF1E7;
+  border-color: #E9D5C2;
+
+}
+
+#play .hsp-light .hsp-kicker {
+  color: #8B5C38;
+}
+
+#play .hsp-light .hsp-cta {
+  background: #8B5C38;
+}
+
+
+/* ===== Sensory Reminder ===== */
+
+#play .hsp-menu .hsp-note {
+
+  text-align: center;
+  font-size: 13px;
+
+  margin: 24px 12px 0;
+
+}
+
+
+/* ===== Chinese Typography ===== */
+
+html[lang="zh-Hant"] #play .hsp-card h3,
+html[lang="zh-Hant"] #play .hsp-intro h2 {
+
+  letter-spacing: 0;
+
+}
+
+
+/* ===== Tablet ===== */
+
+@media (max-width: 850px) {
+
+  #play .hsp-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+
+/* ===== Mobile ===== */
+
+@media (max-width: 560px) {
+
+  #play .hsp-feature {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  #play .hsp-feature .hsp-art {
+
+    order: -1;
+
+  }
+
+  #play .hsp-feature .hsp-art img {
+
+    height: 200px;
+
+  }
+
+  #play .hsp-copy {
+
+    padding: 22px;
+
+  }
+
+  #play .hsp-grid .hsp-card {
+
+    grid-template-columns:
+      minmax(0, .8fr)
+      minmax(0, 1fr);
+
+  }
+
+  #play .hsp-grid .hsp-art {
+
+    padding: 10px;
+
+  }
+
+  #play .hsp-grid .hsp-art img {
+
+    height: 145px;
+
+  }
+
+  #play .hsp-grid .hsp-copy {
+
+    padding: 18px 12px 18px 0;
+
+  }
+
+  #play .hsp-cta {
+
+    padding: 10px 14px;
+    font-size: 14px;
+
+  }
+
+  #play .hsp-intro {
+
+    padding: 28px 16px;
+
+  }
+
+}
+
+
+/* ===== Reduced Motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #play .hsp-menu * {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+}
+
+/* ===== End HeartSync Play Entrance A+D ===== */
