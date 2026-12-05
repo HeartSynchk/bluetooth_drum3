@@ -11893,9 +11893,11 @@ html[lang="zh-Hant"] #hs17b-auth .hs17b-zh {
 
 /* ===== End HeartSync Parent Authentication ===== */
 
+
 /* ===== HeartSync Exhibition Mode ===== */
 
 #open-login-btn,
+#heartsync-login,
 #hs17b-auth {
   display: none !important;
 }
