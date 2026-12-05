@@ -9685,3 +9685,320 @@ body:has(
 
 
 /* ===== End HeartSync 3.0 Scroll Experience ===== */
+
+
+/* ===== HeartSync 3.0 Chapter Motion ===== */
+
+
+/* ===== 01. Immersive SEN Statistics ===== */
+
+#home.hs-brand-ad .hsad-impact {
+
+  width: 100%;
+
+  padding:
+    clamp(145px, 14vw, 210px)
+    24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #FCFAFB 0px,
+      #302955 110px,
+      #302955 calc(100% - 110px),
+      #FCFAFB 100%
+    );
+
+  text-align: center;
+
+}
+
+
+#home .hsad-impact-inner {
+
+  max-width: 1050px;
+
+  display: grid;
+
+  grid-template-columns: 1fr;
+
+  gap: 48px;
+
+  margin: auto;
+
+}
+
+
+#home .hsad-big-number {
+
+  font-size: clamp(52px, 13vw, 164px);
+
+  font-weight: 650;
+
+  line-height: 1.1;
+
+  letter-spacing: -.055em;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #FFF9FC;
+
+  margin: 18px auto;
+
+  transform-origin: center;
+
+}
+
+
+#home.hs-brand-ad .hsad-numbertext {
+
+  max-width: 680px;
+
+  margin: 18px auto 0;
+
+  font-size: clamp(16px, 1.6vw, 20px);
+
+  line-height: 1.75;
+
+  color: #E3DCF6;
+
+}
+
+
+#home .hsad-source {
+
+  margin-top: 20px;
+
+}
+
+
+#home .hsad-mission {
+
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  padding: 42px 0 0;
+
+  border-left: none;
+
+  border-top:
+    1px solid rgba(255, 249, 252, .22);
+
+}
+
+
+#home.hs-brand-ad .hsad-mission h2 {
+
+  font-size: clamp(32px, 4.7vw, 64px);
+
+  letter-spacing: -.035em;
+
+  line-height: 1.15;
+
+}
+
+
+#home.hs-brand-ad .hsad-mission p {
+
+  max-width: 700px;
+
+  margin: 20px auto 0;
+
+  font-size: clamp(16px, 1.8vw, 22px);
+
+}
+
+
+/* ===== 02. Learning World Transition ===== */
+
+#home .hsad-learn-wrap {
+
+  background:
+    linear-gradient(
+      180deg,
+      #FCFAFB 0%,
+      #F0EDF8 22%,
+      #F0EDF8 78%,
+      #FCFAFB 100%
+    );
+
+}
+
+
+/* ===== 03. Golden Starlight Chapter ===== */
+
+#home.hs-brand-ad .hsad-star-section {
+
+  background:
+
+    radial-gradient(
+      ellipse at 25% 48%,
+      #FAE6AD 0%,
+      transparent 58%
+    ),
+
+    linear-gradient(
+      180deg,
+      #FCFAFB 0%,
+      #FFF8E9 28%,
+      #FFF8E9 72%,
+      #FCFAFB 100%
+    );
+
+}
+
+
+#home .hsad-star-content {
+
+  padding-top: 120px;
+  padding-bottom: 120px;
+
+}
+
+
+#home .hsad-star-visual {
+
+  background:
+    radial-gradient(
+      ellipse,
+      #F9E2A4 0%,
+      #FBEAC1 30%,
+      transparent 72%
+    );
+
+}
+
+
+#home .hsad-star-original,
+#home .hsad-star-visual svg {
+
+  transform-origin: center;
+
+}
+
+
+/* ===== 04. Scroll-driven Movement ===== */
+
+#home.hs4-motion-active
+.hsad-big-number {
+
+  transform:
+
+    translateY(
+      var(--hs4-number-y, 0px)
+    )
+
+    scale(
+      var(--hs4-number-scale, 1)
+    );
+
+}
+
+
+#home.hs4-motion-active
+.hsad-star-original,
+
+#home.hs4-motion-active
+.hsad-star-visual svg {
+
+  transform:
+
+    translateY(
+      var(--hs4-star-y, 0px)
+    )
+
+    rotate(
+      var(--hs4-star-rotation, 0deg)
+    )
+
+    scale(
+      var(--hs4-star-scale, 1)
+    );
+
+}
+
+
+/* ===== 05. Mobile Layout ===== */
+
+@media (max-width: 740px) {
+
+  #home.hs-brand-ad .hsad-impact {
+
+    padding: 135px 20px;
+
+  }
+
+  #home .hsad-impact-inner {
+
+    gap: 32px;
+
+  }
+
+  #home .hsad-big-number {
+
+    font-size: clamp(52px, 15vw, 105px);
+
+  }
+
+  #home .hsad-mission {
+
+    padding: 30px 0 0;
+
+  }
+
+  #home .hsad-star-content {
+
+    padding-top: 85px;
+    padding-bottom: 85px;
+
+  }
+
+  #home.hs-brand-ad .hsad-star-section {
+
+    background:
+
+      radial-gradient(
+        ellipse at 50% 30%,
+        #FAE6AD 0%,
+        transparent 55%
+      ),
+
+      linear-gradient(
+        180deg,
+        #FCFAFB,
+        #FFF8E9 35%,
+        #FFF8E9 70%,
+        #FCFAFB
+      );
+
+  }
+
+}
+
+
+/* ===== 06. Reduced Motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #home.hs4-motion-active
+  .hsad-big-number,
+
+  #home.hs4-motion-active
+  .hsad-star-original,
+
+  #home.hs4-motion-active
+  .hsad-star-visual svg {
+
+    transform: none !important;
+
+    animation: none !important;
+
+    transition: none !important;
+
+  }
+
+}
+
+
+/* ===== End HeartSync 3.0 Chapter Motion ===== */
