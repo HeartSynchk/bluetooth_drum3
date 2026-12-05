@@ -2451,51 +2451,40 @@
         <span class="hs10-zh">學習記錄</span>
       </h3>
 
-      <p>
+     
+<p>
 
+  <span class="hs10-en">
 
-<span class="hs10-en">
+    My Words and Learning Journey use browser local storage.
+    Learning Journey saves new supported practice records only
+    when recording is enabled in Parents Studio.
+    Up to 300 recent completion times are retained.
+    Earlier aggregate counts remain until learning history is cleared.
+    Turning recording off does not delete existing records.
+    My Words storage is separate and unaffected.
+    These records and settings are shared within the same browser
+    profile; authenticated account isolation is not yet available.
+    Please take care when using shared devices.
 
-  My Words and Learning Journey use
-  browser local storage. Saved records
-  include custom words and learning
-  activity information, including recent practice
-  completion times.
+  </span>
 
-  Up to 300 detailed practice entries
-  are retained, while older aggregate counts
-  are kept until learning history is cleared.
+  <span class="hs10-zh">
 
-  They are not currently separated by
-  authenticated user accounts.
-  Please take care when using shared devices.
+    我的單詞及學習旅程使用瀏覽器本機儲存。
+    只有在家長學習工作室啟用記錄功能後，
+    學習旅程才會儲存新的受支援練習記錄。
+    最多保留最近 300 次練習的完成時間，
+    舊有累計次數保留至清除學習記錄為止。
+    關閉記錄功能不會刪除現有記錄，
+    我的單詞則獨立儲存，不受影響。
+    同一瀏覽器使用者設定檔內共用這些記錄及設定，
+    目前尚未提供經驗證的帳戶資料隔離。
+    共用裝置時請特別留意。
 
-</span>
+  </span>
 
-<span class="hs10-zh">
-
-  我的單詞及學習旅程使用瀏覽器本機儲存。
-
-  記錄包括自訂單詞、學習活動資訊
-  及最近練習的完成時間。
-
-  本機最多保留 300 次詳細練習記錄，
-  舊有累計次數保留至清除學習記錄為止。
-
-  目前尚未透過經驗證的個人帳戶
-  隔離資料，共用裝置時請特別留意。
-
-</span>
-
-        <span class="hs10-zh">
-          我的單詞及學習旅程使用瀏覽器本機儲存。
-          記錄包括自訂單詞及學習活動資訊。
-          目前尚未透過經驗證的個人帳戶
-          隔離資料，共用裝置時請特別留意。
-        </span>
-
-      </p>
-
+</p>
       <h3>
         <span class="hs10-en">Voice playback</span>
         <span class="hs10-zh">語音播放</span>
@@ -4310,6 +4299,78 @@ style="
   </div>
 
   
+<!-- ===== HeartSync Learning History Privacy ===== -->
+
+<div id="hs17-recording">
+
+  <h4>
+    <span class="hs15-en">
+      Learning history privacy
+    </span>
+    <span class="hs15-zh">
+      學習記錄私隱設定
+    </span>
+  </h4>
+
+  <label class="hs17-choice"
+         for="hs17-save-history">
+
+    <input type="checkbox"
+           id="hs17-save-history"
+           aria-describedby="hs17-note hs17-save-status"
+           disabled>
+
+    <span>
+
+      <span class="hs15-en">
+        Save new practice records in this browser
+      </span>
+
+      <span class="hs15-zh">
+        在此瀏覽器儲存新的練習記錄
+      </span>
+
+    </span>
+
+  </label>
+
+  <p id="hs17-save-status" role="status">
+
+    <span class="hs15-en">
+      Checking recording settings...
+    </span>
+
+    <span class="hs15-zh">
+      正在讀取記錄設定……
+    </span>
+
+  </p>
+
+  <p id="hs17-note">
+
+    <span class="hs15-en">
+      Recording is off by default.
+      Turning it off stops new learning history records,
+      but does not delete existing records.
+      Use Clear learning history to delete them.
+      My Words is unaffected.
+      This is a browser setting, not an account lock.
+    </span>
+
+    <span class="hs15-zh">
+      記錄功能預設關閉。
+      關閉後停止儲存新的學習記錄，
+      但不會刪除現有記錄。
+      你可使用「清除學習記錄」刪除歷史資料。
+      我的單詞不受影響。
+      此設定僅適用於瀏覽器，並非帳戶存取鎖。
+    </span>
+
+  </p>
+
+</div>
+
+<!-- ===== End HeartSync Learning History Privacy ===== -->
 <!-- ===== HeartSync Parents Studio Overview ===== -->
 
 <div id="hs15-overview">
