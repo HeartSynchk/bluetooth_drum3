@@ -6637,6 +6637,326 @@ document.addEventListener(
 );
 
 // ===== End HeartSync Journey Milestones & Memory Adventure =====
+  
+// ===== HeartSync Journey Progress V1 =====
+
+const journeyProgress =
+  document.createElement('section');
+
+journeyProgress.id = 'hs-journey-progress';
+journeyProgress.hidden = true;
+
+journeyProgress.innerHTML = `
+
+  <style>
+
+    #hs-journey-progress[hidden],
+    #apple-learning.hs-memory-open
+    #hs-journey-progress {
+      display:none!important;
+    }
+
+    #hs-journey-progress {
+      display:grid;
+      grid-template-columns:
+        repeat(3,minmax(0,1fr));
+      gap:8px;
+      margin:0 0 12px;
+      text-align:left;
+      color:#795449;
+    }
+
+    #hs-journey-progress .jp-level {
+      min-width:0;
+      padding:10px 12px;
+      border:2px solid #E9D9C8;
+      border-radius:16px;
+      background:#FFFCF8;
+      overflow-wrap:anywhere;
+    }
+
+    #hs-journey-progress .jp-level.done {
+      background:#EAF1E4;
+    }
+
+    #hs-journey-progress .jp-level.current {
+      border-color:#C8A96C;
+      background:#F9EACB;
+    }
+
+    #hs-journey-progress .jp-name {
+      display:block;
+      font-weight:700;
+      font-size:clamp(12px,2vw,16px);
+    }
+
+    #hs-journey-progress .jp-count {
+      display:block;
+      font-size:12px;
+      margin-top:5px;
+    }
+
+    #hs-journey-progress progress {
+      display:block;
+      width:100%;
+      height:6px;
+      margin:8px 0 0;
+      accent-color:#79956D;
+    }
+
+    @media(max-width:480px) {
+
+      #hs-journey-progress {
+        gap:5px;
+      }
+
+      #hs-journey-progress .jp-level {
+        padding:8px 6px;
+      }
+
+    }
+
+  </style>
+
+`;
+
+applePage.querySelector(
+  '.hs-apple-top'
+).after(journeyProgress);
+
+// ===== Create Three Level Cards =====
+
+const journeyCards = [1,2,3].map(level => {
+
+  const card =
+    document.createElement('div');
+
+  card.className = 'jp-level';
+
+  card.innerHTML = `
+
+    <strong class="jp-name"></strong>
+
+    <progress value="0"
+              max="1"></progress>
+
+    <span class="jp-count"></span>
+
+  `;
+
+  journeyProgress.append(card);
+
+  return card;
+
+});
+
+// ===== Update Learning Journey Progress =====
+
+function updateJourneyProgress() {
+
+  const builtIn =
+    Object.hasOwn(WORLD_COURSES,currentWorld);
+
+  journeyProgress.hidden = !builtIn;
+
+  if (!builtIn) return;
+
+  const level =
+    getCurrentWordData().musicLevel;
+
+  journeyProgress.setAttribute(
+    'aria-label',
+    say('Journey progress','學習旅程進度')
+  );
+
+  journeyCards.forEach((card,index) => {
+
+    const n = index+1;
+
+    const words = wordOrder.filter(k =>
+      WORD_RHYTHMS[k].musicLevel === n
+    );
+
+    const count = words.filter(k =>
+      journeyPracticed.has(k)
+    ).length;
+
+    const current = n === level;
+
+    const done =
+      words.length>0 &&
+      count===words.length;
+
+    card.classList.toggle(
+      'current',current
+    );
+
+    card.classList.toggle(
+      'done',done
+    );
+
+    if(current) {
+
+      card.setAttribute(
+        'aria-current','step'
+      );
+
+    } else {
+
+      card.removeAttribute(
+        'aria-current'
+      );
+
+    }
+
+    card.querySelector(
+      '.jp-name'
+    ).textContent =
+
+      levelName(n) +
+
+      (
+        current
+
+          ? say(' · Now',' · 目前')
+
+          : done
+            ? ' ✓'
+            : ''
+      );
+
+    const bar =
+      card.querySelector('progress');
+
+    bar.max = Math.max(1,words.length);
+
+    bar.value = count;
+
+    bar.setAttribute(
+      'aria-label',
+      levelName(n)
+    );
+
+    card.querySelector(
+      '.jp-count'
+    ).textContent =
+
+      `${count}/${words.length} ` +
+
+      say('practised','已練習');
+
+  });
+
+  // ===== Clear Next Step Labels =====
+
+  const next =
+    wordOrder[wordOrder.indexOf(currentWord)+1];
+
+  wordNext.removeAttribute('data-i18n');
+
+  wordNext.textContent = !next
+
+    ? say(
+        'Journey summary →',
+        '旅程小結 →'
+      )
+
+    : WORD_RHYTHMS[next].musicLevel !== level
+
+      ? say(
+          `Level ${level} summary →`,
+          `第 ${level} 關小結 →`
+        )
+
+      : say(
+          'Next word →',
+          '下一個單詞 →'
+        );
+
+}
+
+// ===== Connect Existing Learning Functions =====
+
+const hs25Refresh = refreshAppleText;
+
+refreshAppleText = function(...args) {
+
+  hs25Refresh(...args);
+
+  updateJourneyProgress();
+
+};
+
+const hs25Reset = resetApple;
+
+resetApple = function(...args) {
+
+  hs25Reset(...args);
+
+  updateJourneyProgress();
+
+};
+
+// ===== Optional Quiz Keyboard Support =====
+
+document.addEventListener(
+  'keydown',
+  event => {
+
+    if(
+      !quizVisible() ||
+      memoryAnswered ||
+      event.key !== ' ' ||
+      event.repeat ||
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.metaKey
+    ) return;
+
+    const target = event.target;
+
+    if(
+      target?.isContentEditable ||
+      target?.closest?.(
+        'button,input,textarea,select,a'
+      )
+    ) return;
+
+    if(!memoryQuestions[memoryIndex]) return;
+
+    event.preventDefault();
+
+    memoryDrumHit();
+
+  }
+);
+
+// ===== Update Accessible Drum Instructions =====
+
+const hs25MemoryAnswer =
+  updateMemoryAnswer;
+
+updateMemoryAnswer = function(...args) {
+
+  hs25MemoryAnswer(...args);
+
+  if(memoryQuestions[memoryIndex]) {
+
+    mem('memory-drum-guide').textContent +=
+
+      say(
+        ' You can also press Space outside the buttons.',
+        ' 也可以在非按鈕區域按空白鍵。'
+      );
+
+  }
+
+};
+
+updateJourneyProgress();
+
+// ===== End HeartSync Journey Progress V1 =====
 updateLanguage();
 
 })();
