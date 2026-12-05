@@ -3581,7 +3581,21 @@ function tapApple() {
 
   stopAppleDemo();
 
+
   hits++;
+
+  if (
+    hits === getCurrentTotalBeats() &&
+    currentWorld !== "custom"
+  ) {
+
+    window.heartSyncRecordPractice?.(
+      getCurrentWordData().word,
+      currentWorld,
+      musicMode ? "music" : "word"
+    );
+
+  }
 
   updateAppleLedRing();
 
@@ -6639,3 +6653,356 @@ createBtn.disabled = false;
 })();
 
 // ===== End HeartSync My Words World V1 =====
+
+
+// ===== HeartSync Learning Journey V1 =====
+
+(function () {
+
+  const card = document.querySelector(
+    "#parents .hs-parent-journey"
+  );
+
+  if (
+    !card ||
+    !document.getElementById("hs-journey-list")
+  ) return;
+
+  const key = "heartsync-learning-journey-v1";
+
+  const $ = id => document.getElementById(id);
+
+  const worlds = {
+    fruits: ["Fruits", "水果"],
+    transport: ["Transport", "交通工具"],
+    animals: ["Animals", "動物"],
+    colors: ["Colors", "顏色"],
+    numbers: ["Numbers", "數字"],
+    food: ["Food", "食物"],
+    shapes: ["Shapes", "形狀"],
+    family: ["Family", "家庭"],
+    mywords: ["My Words", "我的單詞"]
+  };
+
+  const zh = () =>
+    $("language-select")?.value === "zh";
+
+  const text = (en, cn) => zh() ? cn : en;
+
+  const set = (id, value) => {
+    $(id).textContent = value;
+  };
+
+  const list = $("hs-journey-list");
+
+  let writeFailed = false;
+
+
+  // ===== 驗證學習資料 =====
+
+  const valid = r =>
+    r &&
+    typeof r.word === "string" &&
+    r.word.length > 0 &&
+    r.word.length <= 60 &&
+    Object.prototype.hasOwnProperty.call(
+      worlds, r.world
+    ) &&
+    ["word", "music"].includes(r.kind) &&
+    Number.isSafeInteger(r.count) &&
+    r.count > 0 &&
+    typeof r.last === "string" &&
+    Number.isFinite(Date.parse(r.last));
+
+
+  // ===== 讀取學習記錄 =====
+
+  function read() {
+
+    const raw = localStorage.getItem(key);
+
+    const rows = raw === null
+      ? []
+      : JSON.parse(raw);
+
+    if (
+      !Array.isArray(rows) ||
+      !rows.every(valid)
+    ) {
+      throw new Error("Invalid learning history");
+    }
+
+    return rows;
+
+  }
+
+
+  // ===== 顯示家長學習記錄 =====
+
+  function render() {
+
+    set(
+      "hs-journey-words-label",
+      text("Words practised", "已練習單詞")
+    );
+
+    set(
+      "hs-journey-practices-label",
+      text("Tap practices", "敲擊練習次數")
+    );
+
+    set(
+      "hs-journey-worlds-label",
+      text("Worlds explored", "已練習主題")
+    );
+
+    set(
+      "hs-journey-open",
+      text("View learning history", "查看學習記錄")
+    );
+
+    set(
+      "hs-journey-clear",
+      text("Clear learning history", "清除學習記錄")
+    );
+
+    list.replaceChildren();
+
+    try {
+
+      const rows = read();
+
+      const wordRows = rows.filter(
+        r => r.kind === "word"
+      );
+
+      set(
+        "hs-journey-words",
+        new Set(
+          wordRows.map(r => r.word.toLowerCase())
+        ).size
+      );
+
+      set(
+        "hs-journey-practices",
+        rows.reduce((n, r) => n + r.count, 0)
+      );
+
+      set(
+        "hs-journey-worlds",
+        new Set(rows.map(r => r.world)).size
+      );
+
+
+      // 尚未有學習記錄
+
+      if (!rows.length) {
+
+        list.textContent = text(
+          "No practice recorded yet. Every little step matters.",
+          "暫時未有練習記錄。每一小步都值得珍惜。"
+        );
+
+      }
+
+
+      // 顯示最近 20 項單詞及音樂練習
+
+      rows.sort(
+        (a, b) =>
+          Date.parse(b.last) - Date.parse(a.last)
+      ).slice(0, 20).forEach(r => {
+
+        const row = document.createElement("div");
+
+        row.className = "hs-journey-row";
+
+        const info = document.createElement("div");
+
+        const title = document.createElement("strong");
+
+        title.textContent = r.word;
+
+        const sub = document.createElement("small");
+
+        sub.textContent =
+          worlds[r.world][zh() ? 1 : 0] +
+          " · " +
+          (
+            r.kind === "music"
+              ? text("Music practice", "音樂練習")
+              : text("Word practice", "單詞練習")
+          ) +
+          " · " +
+          new Date(r.last).toLocaleDateString(
+            zh() ? "zh-HK" : "en-GB"
+          );
+
+        const count = document.createElement("span");
+
+        count.textContent = "× " + r.count;
+
+        info.append(title, sub);
+
+        row.append(info, count);
+
+        list.append(row);
+
+      });
+
+
+      // 資料儲存說明
+
+      set(
+        "hs-journey-notice",
+        writeFailed
+          ? text(
+              "Unable to save the latest practice.",
+              "未能儲存最近一次練習。"
+            )
+          : text(
+              "Saved in this browser only. Tap counts do not assess accuracy or mastery.",
+              "記錄只儲存在此瀏覽器。敲擊次數不代表準確度或掌握程度。"
+            )
+      );
+
+    } catch (error) {
+
+      ["words", "practices", "worlds"].forEach(
+        id => set("hs-journey-" + id, "—")
+      );
+
+      list.textContent = text(
+        "Learning history is unavailable.",
+        "暫時無法讀取學習記錄。"
+      );
+
+      set(
+        "hs-journey-notice",
+        text(
+          "Please check browser storage.",
+          "請檢查瀏覽器儲存設定。"
+        )
+      );
+
+    }
+
+  }
+
+
+  // ===== 儲存完成的練習 =====
+
+  window.heartSyncRecordPractice = function (
+    word, world, kind
+  ) {
+
+    try {
+
+      const record = {
+        word,
+        world,
+        kind,
+        count: 1,
+        last: new Date().toISOString()
+      };
+
+      if (!valid(record)) return;
+
+      const rows = read();
+
+      const existing = rows.find(
+        r =>
+          r.word.toLowerCase() ===
+            word.toLowerCase() &&
+          r.world === world &&
+          r.kind === kind
+      );
+
+      if (existing) {
+
+        existing.count++;
+        existing.last = record.last;
+
+      } else {
+
+        rows.push(record);
+
+      }
+
+      localStorage.setItem(
+        key,
+        JSON.stringify(rows)
+      );
+
+      writeFailed = false;
+
+    } catch (error) {
+
+      writeFailed = true;
+
+    }
+
+    render();
+
+  };
+
+
+  // ===== 清除學習記錄 =====
+
+  $("hs-journey-clear").addEventListener(
+    "click",
+    () => {
+
+      const confirmed = window.confirm(
+        text(
+          "Clear learning history on this browser? Your saved words will be kept.",
+          "確定清除此瀏覽器的學習記錄？已儲存單詞將保留。"
+        )
+      );
+
+      if (!confirmed) return;
+
+      try {
+
+        localStorage.removeItem(key);
+
+        writeFailed = false;
+
+      } catch (error) {
+
+        writeFailed = true;
+
+      }
+
+      render();
+
+    }
+  );
+
+
+  // ===== 中英文及資料同步 =====
+
+  $("language-select")?.addEventListener(
+    "change",
+    render
+  );
+
+  $("hs-journey-details").addEventListener(
+    "toggle",
+    render
+  );
+
+  window.addEventListener("storage", event => {
+
+    if (
+      event.key === key ||
+      event.key === null
+    ) render();
+
+  });
+
+  render();
+
+})();
+
+// ===== End HeartSync Learning Journey V1 =====
