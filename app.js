@@ -371,7 +371,15 @@ worldNumbers: 'Numbers',
 worldFood: 'Food',
 worldShapes: 'Shapes',
 worldFamily: 'Family',
+// ===== My Words Learning World =====
 
+worldMyWords: 'My Words',
+
+worldMyWordsDesc: 'My personalised learning world',
+
+worldMyWordsLoading: 'My Word Library',
+
+worldMyWordsEmpty: 'Ask your parent to create a learning word.',
 worldComingSoon: 'Coming Soon',
 
 appleProgressStart: 'Tap the drum to begin the first beat',
@@ -611,6 +619,15 @@ worldNumbers: '數字',
 worldFood: '食物',
 worldShapes: '形狀',
 worldFamily: '家庭',
+      // ===== My Words Learning World =====
+
+worldMyWords: '我的單詞',
+
+worldMyWordsDesc: '我的專屬學習世界',
+
+worldMyWordsLoading: '我的單詞庫',
+
+worldMyWordsEmpty: '請家長建立第一個學習單詞。',
 worldComingSoon: '即將推出',
 
 appleProgressStart: '點擊鼓面，開始第一拍',
