@@ -10159,3 +10159,33 @@ body:has(
 /* ===== End HeartSync 3.1 Minimal Logo Opening ===== */
 
 /* ===== End HeartSync 3.0 Chapter Motion ===== */
+
+/* ===== HeartSync 3.2 Cinematic Opening ===== */
+
+@keyframes hs32Prepare {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html:not(.hs32-ready)
+  #home .hs3-symbol,
+
+  html:not(.hs32-ready)
+  #home .hs3-copy-stack,
+
+  html:not(.hs32-ready)
+  #home .hs3-hero > .hs3-hero-copy,
+
+  html:not(.hs32-ready)
+  #home .hs3-actions {
+
+    animation:
+      hs32Prepare 1.6s step-end both;
+
+  }
+
+}
+
+/* ===== End HeartSync 3.2 Cinematic Opening ===== */
