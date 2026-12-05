@@ -5370,3 +5370,52 @@ button:disabled {
 }
 
 /* ===== End HeartSync My Words World V1 ===== */
+
+/* ===== HeartSync Adaptive Word Progress ===== */
+
+#apple-learning
+.hs-apple-dots.hs-word-position-bar {
+
+  display: block;
+
+  width: clamp(80px, 11vw, 150px);
+
+  height: 12px;
+
+  flex-shrink: 0;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+
+    to right,
+
+    #80A38A 0%,
+
+    #80A38A var(--hs-word-position, 0%),
+
+    #DFE8D8 var(--hs-word-position, 0%),
+
+    #DFE8D8 100%
+
+  );
+
+}
+
+
+/* ===== Mobile Responsive ===== */
+
+@media (max-width: 600px) {
+
+  #apple-learning
+  .hs-apple-dots.hs-word-position-bar {
+
+    width: 100px;
+
+    height: 10px;
+
+  }
+
+}
+
+/* ===== End HeartSync Adaptive Word Progress ===== */
