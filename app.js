@@ -1144,23 +1144,24 @@ let firstBeatTime = null;
 
   // Synchronise physical drum lighting
 
-  function syncFreeDrum() {
+ 
+  function syncFreeDrum(pulse = false) {
 
-    if (!freeVisible()) return;
+    if (!freeVisible() || document.hidden) return;
 
+    const { brightness, mode } =
+      window.heartSyncReadDrumLight();
 
-const { brightness, mode } =
-  window.heartSyncReadDrumLight();
+    const effect =
+      window.heartSyncReadLightEffect?.() || 'R';
 
-    const completed =
-      hits ? (hits - 1) % 4 + 1 : 0;
+    const action = pulse ? 'PULSE' : 'FX';
 
     window.heartSyncSendDrumCommand?.(
-      `SYNC:${completed}:4:${brightness}:${mode}`
+      `${action}:${effect}:${brightness}:${mode}`
     );
 
   }
-
   // ===== Sound Effects =====
 
   let freeAudio = null;
@@ -1250,10 +1251,8 @@ const { brightness, mode } =
     updateDrumColor();
 
     if (freeVisible()) {
-      syncFreeDrum();
-      playFreeSound();
-    }
-
+  playFreeSound();
+}
   }
 
   function resetDemo() {
@@ -1339,7 +1338,7 @@ const { brightness, mode } =
 
   window.addEventListener('heartsync:drum-hit', () => {
 
-    if (freeVisible()) tapDrum();
+if (freeVisible()) tapDrum(true);
 
   });
 
@@ -1574,62 +1573,27 @@ const { brightness, mode } =
 
   };
 
-  // ===== Physical Drum Idle Light =====
-
-  let freeIdleTimer = null;
-
-  function clearFreeTimer() {
-
-    clearTimeout(freeIdleTimer);
-    freeIdleTimer = null;
-
-  }
-
-  function dimFreeDrum() {
-
-    clearFreeTimer();
-
-    if(!freeVisible()) return;
-
-    const {brightness,mode} =
-      window.heartSyncReadDrumLight();
-
-    window.heartSyncSendDrumCommand?.(
-      `SYNC:0:4:${brightness}:${mode}`
-    );
-
-  }
+  
+  // ===== HeartSync Light Engine: Mode 1 =====
 
   const originalFreeTap = tapDrum;
 
-  tapDrum = function() {
+  tapDrum = function(physical = false) {
 
-    if(!freeVisible() || document.hidden) return;
+    if (!freeVisible() || document.hidden) return;
 
     originalFreeTap();
 
-    clearFreeTimer();
+    // Physical hits trigger the ESP32 locally.
 
-    freeIdleTimer =
-      setTimeout(dimFreeDrum,1000);
+    if (!physical) syncFreeDrum(true);
 
   };
-
-  resetBtn.addEventListener(
-    'click',
-    clearFreeTimer
-  );
-
-  // ===== Mode 1 Lifecycle =====
 
   const freeGardenObserver =
     new MutationObserver(() => {
 
-      if(!freeVisible()) {
-
-        clearFreeTimer();
-
-      } else {
+      if (freeVisible()) {
 
         refreshFreeSoundCopy();
 
@@ -1637,24 +1601,30 @@ const { brightness, mode } =
 
     });
 
-  [demoPage,playPage,coursePage]
+  [demoPage, playPage, coursePage]
     .filter(Boolean)
-    .forEach(el =>
+    .forEach(el => freeGardenObserver.observe(el, {
 
-      freeGardenObserver.observe(el,{
+      attributes: true,
+      attributeFilter: ['hidden']
 
-        attributes:true,
-        attributeFilter:['hidden']
-
-      })
-
-    );
+    }));
 
   document.addEventListener(
     'visibilitychange',
     () => {
 
-      if(document.hidden) dimFreeDrum();
+      if (!freeVisible()) return;
+
+      if (document.hidden) {
+
+        window.heartSyncSendDrumCommand?.('FREE');
+
+      } else {
+
+        syncFreeDrum();
+
+      }
 
     }
   );
@@ -1803,6 +1773,174 @@ const { brightness, mode } =
 
   updateBrightness();
 
+  // ===== HeartSync Light Effect Studio =====
+
+  const studio = document.createElement('div');
+
+  studio.id = 'hs-light-effect-studio';
+
+  studio.style.cssText =
+    'margin-top:18px;padding-top:15px;' +
+    'border-top:1px solid #e3d8ed';
+
+  studio.innerHTML = `
+
+    <label for="hs-light-effect"
+           id="hs-light-effect-label">
+    </label>
+
+    <select id="hs-light-effect"
+      style="
+        display:block;
+        width:100%;
+        margin:10px 0;
+        padding:12px;
+        border:1px solid #cfc3e7;
+        border-radius:12px;
+        font:inherit;
+        color:#55418d;
+        background:white;
+      ">
+    </select>
+
+    <button type="button"
+      id="hs-light-preview"
+      style="
+        padding:10px 16px;
+        background:#6250b4;
+        color:white;
+        border:0;
+        border-radius:12px;
+        cursor:pointer;
+      ">
+    </button>
+
+    <p id="hs-light-effect-note"
+       style="font-size:13px;color:#615e78">
+    </p>
+
+    <p id="hs-light-preview-status"
+       role="status"
+       style="font-size:13px;color:#615e78">
+    </p>
+
+  `;
+
+  value.after(studio);
+
+  const effectSelect =
+    document.getElementById('hs-light-effect');
+
+  const previewButton =
+    document.getElementById('hs-light-preview');
+
+  const previewStatus =
+    document.getElementById('hs-light-preview-status');
+
+  const effects = [
+
+    ['R','Ripple','漣漪'],
+
+    ['A','Aurora','極光'],
+
+    ['H','Heartbeat','柔和心跳'],
+
+    ['S','Stardust','星塵'],
+
+    ['C','Comet','流星']
+
+  ];
+
+  const fxText = (en, cn) =>
+    document.getElementById('language-select')
+      ?.value === 'zh' ? cn : en;
+
+  function refreshEffects() {
+
+    const selected =
+      effectSelect.value || 'R';
+
+    effectSelect.replaceChildren(
+
+      ...effects.map(([id,en,cn]) =>
+        new Option(fxText(en,cn),id)
+      )
+
+    );
+
+    effectSelect.value = selected;
+
+    document.getElementById(
+      'hs-light-effect-label'
+    ).textContent = fxText(
+      'Mode 1 Light Effect',
+      '模式一燈光效果'
+    );
+
+    previewButton.textContent = fxText(
+      'Preview on drum',
+      '在實體鼓預覽'
+    );
+
+    document.getElementById(
+      'hs-light-effect-note'
+    ).textContent = fxText(
+      'For gentler lighting, choose Heartbeat or reduce brightness. Mode 2 keeps its guided cues.',
+      '如想減少燈光移動，可選柔和心跳或降低亮度。模式二保留節拍提示。'
+    );
+
+    previewStatus.textContent = '';
+
+  }
+
+  window.heartSyncReadLightEffect = () =>
+    effectSelect.value || 'R';
+
+  // ===== Physical Drum Preview =====
+
+  previewButton.addEventListener('click', () => {
+
+    if (!visible()) return;
+
+    const send =
+      window.heartSyncSendDrumCommand;
+
+    if (typeof send !== 'function') {
+
+      previewStatus.textContent = fxText(
+        'Connect your drum first, then return here.',
+        '請先連接實體鼓，再返回這裏。'
+      );
+
+      return;
+
+    }
+
+    clearTimeout(timer);
+
+    timer = null;
+    previewed = true;
+
+    const {brightness,mode} =
+      window.heartSyncReadDrumLight();
+
+    send(
+      `PREVIEW:${effectSelect.value}:${brightness}:${mode}`
+    );
+
+    previewStatus.textContent = fxText(
+      'Look at your drum.',
+      '請看看實體鼓。'
+    );
+
+  });
+
+  document.getElementById('language-select')
+    ?.addEventListener('change',refreshEffects);
+
+  refreshEffects();
+
+  // ===== End HeartSync Light Effect Studio =====
 })();
 
 /* ===== HeartSync Screen Appearance ===== */
