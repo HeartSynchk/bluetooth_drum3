@@ -381,6 +381,17 @@ worldMyWordsLoading: 'My Word Library',
 
 worldMyWordsEmpty: 'Ask your parent to create a learning word.',
       worldMyWordsStorageError: 'Word library unavailable',
+      worldMyWordsFinish: 'Finish →',
+
+worldMyWordsFinishTitle: 'Every Little Step Matters!',
+
+worldMyWordsFinishDesc: "You've reached the end of your word journey. Keep exploring, learning and shining at your own pace.",
+
+worldMyWordsFinishEncourage: '⭐ We loved learning with you!',
+
+worldMyWordsAgain: '↻ Explore Again',
+
+worldMyWordsBackMap: '← Back to Learning Map',
 worldComingSoon: 'Coming Soon',
 
 appleProgressStart: 'Tap the drum to begin the first beat',
@@ -630,6 +641,17 @@ worldMyWordsLoading: '我的單詞庫',
 
 worldMyWordsEmpty: '請家長建立第一個學習單詞。',
       worldMyWordsStorageError: '暫時未能讀取單詞庫',
+      worldMyWordsFinish: '完成 →',
+
+worldMyWordsFinishTitle: '每一小步，都值得欣賞！',
+
+worldMyWordsFinishDesc: '你已經來到這段單詞旅程的終點。繼續按照自己的速度探索、學習及發光吧！',
+
+worldMyWordsFinishEncourage: '⭐ 很開心能陪伴你一起學習！',
+
+worldMyWordsAgain: '↻ 再次探索',
+
+worldMyWordsBackMap: '← 返回學習地圖',
 worldComingSoon: '即將推出',
 
 appleProgressStart: '點擊鼓面，開始第一拍',
@@ -3492,12 +3514,30 @@ positionLabel.textContent =
 wordPrev.disabled = i === 0;
 
 
+// ===== My Words 最後一個單詞 =====
+
+const isMyWordsLast =
+
+  currentWorld === "mywords" &&
+
+  i === totalWords - 1;
+
+
+const nextKey = isMyWordsLast
+
+  ? "worldMyWordsFinish"
+
+  : "appleNext";
+
+
+wordNext.dataset.i18n = nextKey;
+
+wordNext.textContent = appleText(nextKey);
+
+
 wordNext.disabled =
 
-  (
-    currentWorld === "custom" ||
-    currentWorld === "mywords"
-  ) &&
+  currentWorld === "custom" &&
 
   i === totalWords - 1;
 
@@ -3847,7 +3887,119 @@ audio.src = (currentWorld === "fruits"
 
 // ===== 通用學習世界入口 =====
 
+  // ===== HeartSync My Words 課程完成控制 =====
+
+const myWordsFinishPanel =
+  document.getElementById("hs-mywords-finish");
+
+
+// ===== 隱藏完成畫面 =====
+
+function hideMyWordsFinish() {
+
+  if (myWordsFinishPanel) {
+
+    myWordsFinishPanel.hidden = true;
+
+  }
+
+}
+
+
+// ===== 顯示完成畫面 =====
+
+function showMyWordsFinish() {
+
+  if (
+    !myWordsFinishPanel ||
+    currentWorld !== "mywords" ||
+    !visible() ||
+    currentWord !== wordOrder[wordOrder.length - 1]
+  ) return;
+
+
+  stopAppleDemo();
+
+  clearPoses();
+
+
+  applePage.hidden = true;
+
+  worldPage.hidden = true;
+
+  myWordsFinishPanel.hidden = false;
+
+
+  myWordsFinishPanel.scrollIntoView();
+
+  document.getElementById(
+    "hs-mywords-finish-title"
+  )?.focus({ preventScroll: true });
+
+}
+
+
+// ===== 再次探索 =====
+
+document.getElementById(
+  "hs-mywords-finish-again"
+)?.addEventListener("click", () => {
+
+  if (
+    !myWordsFinishPanel ||
+    myWordsFinishPanel.hidden ||
+    currentWorld !== "mywords"
+  ) return;
+
+  openCourse("mywords");
+
+});
+
+
+// ===== 返回學習地圖 =====
+
+document.getElementById(
+  "hs-mywords-finish-back"
+)?.addEventListener("click", () => {
+
+  if (
+    !myWordsFinishPanel ||
+    myWordsFinishPanel.hidden
+  ) return;
+
+
+  hideMyWordsFinish();
+
+  applePage.hidden = true;
+
+  worldPage.hidden = false;
+
+  window.heartSyncRefreshMyWords?.();
+
+  worldPage.scrollIntoView();
+
+
+  const button = document.getElementById(
+    "world-mywords-btn"
+  );
+
+  if (button && !button.disabled) {
+
+    button.focus({ preventScroll: true });
+
+  } else {
+
+    document.getElementById(
+      "world-back-btn"
+    )?.focus({ preventScroll: true });
+
+  }
+
+});
+
+// ===== End My Words 課程完成控制 =====
 function openCourse(id) {
+  hideMyWordsFinish();
   if (!memoryPanel.hidden) {
     closeMemoryAdventure();
   }
@@ -3949,6 +4101,7 @@ window.heartSyncLeaveCustomCourse = function () {
 // ===== 離開 My Words 學習世界 =====
 
 if (currentWorld === "mywords") {
+  hideMyWordsFinish();
 
   applePage.hidden = true;
 
@@ -4102,12 +4255,30 @@ wordPrev.addEventListener("click", () => {
 
 wordNext.addEventListener("click", () => {
 
-// 自訂單詞暫時不進入記憶大冒險
+  // ===== My Words 專屬導航 =====
 
-if (
-  currentWorld === "custom" ||
-  currentWorld === "mywords"
-) {
+  if (currentWorld === "mywords") {
+
+    if (
+      currentWord === wordOrder[wordOrder.length - 1]
+    ) {
+
+      showMyWordsFinish();
+
+    } else {
+
+      changeWord(1);
+
+    }
+
+    return;
+
+  }
+
+
+  // ===== 家長單一單詞試玩 =====
+
+  if (currentWorld === "custom") {
 
     changeWord(1);
 
@@ -4115,9 +4286,12 @@ if (
 
   }
 
-  // 保留原有八大主題功能
 
-  if (currentWord === wordOrder[wordOrder.length - 1]) {
+  // ===== 保留八大世界記憶大冒險 =====
+
+  if (
+    currentWord === wordOrder[wordOrder.length - 1]
+  ) {
 
     openMemoryAdventure();
 
