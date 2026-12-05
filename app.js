@@ -7336,4 +7336,94 @@ createBtn.disabled = false;
 
 // ===== End HeartSync 3.0 Touch the Light =====
 
+// ===== HeartSync 3.0 Language Meets Rhythm =====
+
+(() => {
+
+  const section =
+    document.getElementById("hs-rhythm");
+
+  if (!section) return;
+
+  const buttons = [
+    ...section.querySelectorAll(".hs8-syllable")
+  ];
+
+  const statusEn =
+    section.querySelector(".hs8-status .hsad-en");
+
+  const statusZh =
+    section.querySelector(".hs8-status .hsad-zh");
+
+  const language =
+    document.getElementById("language-select");
+
+  const syllables = ["ba", "NA", "na"];
+
+
+  function updateLabels() {
+
+    const chinese = language?.value === "zh";
+
+    buttons.forEach((button, i) => {
+
+      button.setAttribute(
+
+        "aria-label",
+
+        chinese
+
+          ? `${syllables[i]}，第 ${i + 1} 拍${i === 1 ? "，重讀音節" : ""}`
+
+          : `${syllables[i]}, beat ${i + 1}${i === 1 ? ", stressed syllable" : ""}`
+
+      );
+
+    });
+
+  }
+
+
+  buttons.forEach((button, i) => {
+
+    button.disabled = false;
+
+    button.addEventListener("click", () => {
+
+      section.dataset.active = String(i);
+
+      buttons[1]
+        .querySelector(".hs8-letter")
+        .textContent = "NA";
+
+      buttons.forEach((item, j) => {
+
+        item.setAttribute(
+          "aria-pressed",
+          String(i === j)
+        );
+
+      });
+
+      statusEn.textContent =
+        `Beat ${i + 1} of 3${i === 1 ? " · Stressed syllable" : ""}`;
+
+      statusZh.textContent =
+        `第 ${i + 1} 拍，共 3 拍${i === 1 ? " · 重讀音節" : ""}`;
+
+    });
+
+  });
+
+  updateLabels();
+
+  language?.addEventListener(
+    "change",
+    updateLabels
+  );
+
+})();
+
+// ===== End HeartSync 3.0 Language Meets Rhythm =====
+
 
