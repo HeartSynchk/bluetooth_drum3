@@ -9928,3 +9928,296 @@ body:has(#language-select option[value="zh"]:checked)
 }
 
 /* ===== End HeartSync 3.0 Language Meets Rhythm ===== */
+
+/* ===== HeartSync 3.0 Every Child Belongs ===== */
+
+#home.hs-brand-ad #hs9-stars {
+  background: linear-gradient(
+    180deg,
+    #FCFAFB,
+    #FFF8EC 50%,
+    #FCFAFB
+  );
+
+  overflow: hidden;
+}
+
+#home #hs9-stars .hsad-star-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  padding: clamp(76px, 10vw, 144px) 22px;
+
+  text-align: center;
+}
+
+#home.hs-brand-ad #hs9-stars .hsad-eyebrow {
+  margin: 0;
+  color: #88642B;
+}
+
+
+/* ===== Starlight Stage ===== */
+
+#home #hs9-stars .hs9-sky {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  width: min(100%, 660px);
+  height: clamp(230px, 42vw, 375px);
+
+  margin: 12px auto 18px;
+
+  background: radial-gradient(
+    ellipse,
+    #FAE6AD 0%,
+    #FAE9C150 40%,
+    transparent 72%
+  );
+}
+
+#home #hs9-stars .hs9-constellation {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+#home #hs9-stars .hsad-star-visual {
+  position: relative;
+  width: min(58%, 340px);
+  height: 100%;
+  background: none;
+}
+
+#home #hs9-stars .hsad-star-original {
+  width: 100%;
+  max-height: 88%;
+  object-fit: contain;
+}
+
+
+/* ===== The HeartSync Promise ===== */
+
+#home #hs9-stars .hs9-copy {
+  max-width: 900px;
+}
+
+#home.hs-brand-ad #hs9-stars h2 {
+  font-size: clamp(32px, 5.1vw, 69px);
+  line-height: 1.12;
+  font-weight: 660;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  color: #292648;
+}
+
+#home.hs-brand-ad #hs9-stars .hs9-description {
+  max-width: 570px;
+  margin: 22px auto 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #75644F;
+}
+
+#home.hs-brand-ad #hs9-stars .hsad-star-message {
+  margin: 34px auto 0;
+  font-size: clamp(20px, 2.4vw, 29px);
+  line-height: 1.5;
+  color: #88642B;
+}
+
+#home #hs9-stars .hs9-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #6250B4;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+#home #hs9-stars .hs9-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== Scroll-driven Starlight ===== */
+
+@keyframes hs9-starlight {
+
+  from {
+    opacity: .15;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+@supports (animation-timeline: view()) {
+
+  #home.hs4-motion-active #hs9-stars .hs9-sky {
+    view-timeline-name: --hs9-sky;
+    view-timeline-axis: block;
+  }
+
+  #home.hs4-motion-active
+  #hs9-stars .hs9-stars-far {
+
+    animation: hs9-starlight linear both;
+    animation-duration: auto;
+    animation-timeline: --hs9-sky;
+    animation-range: entry 0% cover 36%;
+
+  }
+
+  #home.hs4-motion-active
+  #hs9-stars .hs9-stars-near {
+
+    animation: hs9-starlight linear both;
+    animation-duration: auto;
+    animation-timeline: --hs9-sky;
+    animation-range: entry 15% cover 48%;
+
+  }
+
+}
+
+
+/* ===== Our Story: Editorial Layout ===== */
+
+#about.hs-about-ad #hs9-story {
+  max-width: 1000px;
+}
+
+#about.hs-about-ad #hs9-story .hs9-story-lead {
+  margin-top: 26px;
+  max-width: 800px;
+  font-size: clamp(20px, 2.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #6250B4;
+}
+
+#about #hs9-story .hs9-story-body {
+  max-width: 760px;
+  margin-top: 30px;
+}
+
+#about.hs-about-ad
+#hs9-story .hs9-story-body p + p {
+  margin-top: 18px;
+}
+
+#about #hs9-story .hs9-pillars {
+  margin-top: 46px;
+}
+
+#about #hs9-story .hs9-pillars article {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 20px;
+
+  padding: 26px 0;
+
+  border-top: 1px solid #E5E0ED;
+}
+
+#about #hs9-story .hs9-number {
+  font-size: 15px;
+  font-weight: 650;
+  color: #8971CD;
+  padding-top: 4px;
+}
+
+#about.hs-about-ad
+#hs9-story .hs9-pillars h3 {
+  font-size: clamp(20px, 2.3vw, 27px);
+  color: #292648;
+}
+
+#about.hs-about-ad
+#hs9-story .hs9-pillars p {
+  margin-top: 10px;
+  max-width: 700px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+#about.hs-about-ad
+#hs9-story .hs9-story-ending {
+
+  margin-top: 32px;
+  max-width: 760px;
+  font-size: clamp(19px, 2.5vw, 28px);
+  font-weight: 650;
+  color: #6250B4;
+  line-height: 1.5;
+
+}
+
+
+/* ===== Chinese Typography ===== */
+
+body:has(#language-select option[value="zh"]:checked)
+#home.hs-brand-ad #hs9-stars h2,
+
+html[lang="zh-Hant"]
+#about.hs-about-ad #hs9-story h2 {
+
+  letter-spacing: -.02em;
+  line-height: 1.24;
+
+}
+
+
+/* ===== Sensory-friendly Motion ===== */
+
+#home:has([data-hsb-motion][aria-pressed="true"])
+#hs9-stars .hs9-constellation g {
+
+  animation: none !important;
+  opacity: 1;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #home #hs9-stars .hs9-constellation g {
+
+    animation: none !important;
+    opacity: 1;
+
+  }
+
+}
+
+
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 740px) {
+
+  #home.hs-brand-ad
+  #hs9-stars .hs9-description {
+    font-size: 16px;
+  }
+
+  #about #hs9-story .hs9-pillars article {
+
+    grid-template-columns:
+      32px minmax(0, 1fr);
+
+    gap: 12px;
+
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Every Child Belongs ===== */
