@@ -90,7 +90,61 @@
         <div class="hsa-stat"><strong id="hsa-music">8</strong><span class="hs15-en">Music practices</span><span class="hs15-zh">音樂練習次數</span></div>
         <div class="hsa-stat"><strong id="hsa-worlds">4</strong><span class="hs15-en">Themes explored</span><span class="hs15-zh">探索主題</span></div>
       </div>
-      <p id="hsa-source"></p>
+      
+<!-- HeartSync Activity Overview -->
+
+<div class="hsa-pane">
+
+  <div style="display:flex;align-items:center;
+              justify-content:space-between;gap:12px;">
+
+    <h4 style="margin:0">
+      <span class="hs15-en">Activity mix</span>
+      <span class="hs15-zh">學習活動分布</span>
+    </h4>
+
+    <strong id="hsa-total"
+            style="font-size:28px;color:#6250B4">
+      0
+    </strong>
+
+  </div>
+
+  <div id="hsa-mix-track"
+       role="img"
+       style="display:flex;height:14px;
+              border-radius:20px;overflow:hidden;
+              background:#F0EBF9;margin:16px 0;">
+
+    <div id="hsa-mix-word"
+         style="width:0%;background:#A590D7">
+    </div>
+
+    <div id="hsa-mix-music"
+         style="width:0%;background:#9CC3E7">
+    </div>
+
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;
+              justify-content:space-between;
+              gap:8px;font-size:12px;color:#615E78;">
+
+    <span>
+      <i style="color:#A590D7">●</i>
+      <span id="hsa-mix-word-label"></span>
+    </span>
+
+    <span>
+      <i style="color:#9CC3E7">●</i>
+      <span id="hsa-mix-music-label"></span>
+    </span>
+
+  </div>
+
+</div>
+
+<p id="hsa-source"></p>
       <label for="hsa-code"><span class="hs15-en">Team demo access code (not an account)</span><span class="hs15-zh">團隊展示通行碼（並非帳戶登入）</span>
         <input type="password" id="hsa-code" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false">
       </label>
@@ -102,7 +156,27 @@
       <p id="hsa-status" role="status" aria-live="polite"></p>
     </div>
     <div id="hsa-output" hidden>
-      <p id="hsa-generated"></p>
+   
+<div class="hsa-head"
+     style="margin:20px 0 12px">
+
+  <h4 style="margin:0">
+    <span class="hs15-en">Your learning report</span>
+    <span class="hs15-zh">AI 學習報告</span>
+  </h4>
+
+  <button id="hsa-print"
+          type="button"
+          class="hsa-secondary">
+
+    <span class="hs15-en">Print / Save PDF</span>
+    <span class="hs15-zh">列印／儲存 PDF</span>
+
+  </button>
+
+</div>
+
+<p id="hsa-generated"></p>
       <div class="hsa-pane"><h4><span class="hs15-en">Learning observations</span><span class="hs15-zh">學習觀察</span></h4><p class="hsa-result-text" id="hsa-observation"></p></div>
       <div class="hsa-pane"><h4><span class="hs15-en">What to try next</span><span class="hs15-zh">下一步學習建議</span></h4><p class="hsa-result-text" id="hsa-next"></p></div>
       <div class="hsa-pane"><h4><span class="hs15-en">Learn together</span><span class="hs15-zh">親子共學建議</span></h4><p class="hsa-result-text" id="hsa-together"></p></div>
@@ -165,6 +239,52 @@
     $("hsa-words").textContent = c.wordPractices;
     $("hsa-music").textContent = c.musicPractices;
     $("hsa-worlds").textContent = c.worlds;
+    
+// ===== HeartSync Activity Overview =====
+
+const total =
+  c.wordPractices + c.musicPractices;
+
+const wordShare = total
+  ? c.wordPractices / total * 100
+  : 0;
+
+const musicShare = total
+  ? 100 - wordShare
+  : 0;
+
+$("hsa-total").textContent = t(
+  total + " completed",
+  total + " 次"
+);
+
+$("hsa-mix-word").style.width =
+  wordShare + "%";
+
+$("hsa-mix-music").style.width =
+  musicShare + "%";
+
+$("hsa-mix-word-label").textContent = t(
+  "Words " + Math.round(wordShare) + "%",
+  "單詞 " + Math.round(wordShare) + "%"
+);
+
+$("hsa-mix-music-label").textContent = t(
+  "Music " + Math.round(musicShare) + "%",
+  "音樂 " + Math.round(musicShare) + "%"
+);
+
+$("hsa-mix-track").setAttribute(
+  "aria-label",
+  t(
+    "Word practices: " + c.wordPractices +
+    "; music practices: " + c.musicPractices,
+    "單詞練習：" + c.wordPractices +
+    "；音樂練習：" + c.musicPractices
+  )
+);
+
+// ===== End HeartSync Activity Overview =====
     $("hsa-source").textContent = live ?
       t("Source: current adult test only; completed activities, not individual taps.", "來源：目前成人測試；完成活動次數，並非單次敲擊。") :
       t("Source: fictional example; not an actual learner's record.", "來源：虛構示例，並非真實學習者的記錄。");
@@ -217,6 +337,209 @@
     clearResult(); code.value = ""; consent.checked = false;
     say("Report cleared.", "已清除報告。");
   });
+  
+// ===== HeartSync Report Export =====
+
+$("hsa-print").addEventListener("click", () => {
+
+  if (!result || busy) return;
+
+  const report = result;
+  const s = report.summary;
+
+  if (!s || ![
+    s.wordPractices,
+    s.musicPractices,
+    s.learningThemesExplored
+  ].every(n => Number.isSafeInteger(n) && n >= 0)) {
+
+    say(
+      "Report summary unavailable.",
+      "未能取得報告摘要。",
+      true
+    );
+
+    return;
+  }
+
+  const chinese = report.lang === "zh";
+  const tr = (en, cn) => chinese ? cn : en;
+
+  const win = window.open("", "_blank");
+
+  if (!win) {
+    say(
+      "Please allow pop-ups for this site.",
+      "請允許此網站開啟彈出視窗。",
+      true
+    );
+    return;
+  }
+
+  win.opener = null;
+
+  const d = win.document;
+
+  d.title = "HeartSync Intelligence";
+
+  d.documentElement.lang =
+    chinese ? "zh-Hant" : "en";
+
+  const css = d.createElement("style");
+
+  css.textContent = `
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    body {
+      font: 15px/1.75 Arial, sans-serif;
+      color: #292648;
+      max-width: 720px;
+      margin: 28px auto;
+      padding: 0 18px;
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      color: #6250B4;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 22px 0 8px;
+      border-top: 1px solid #DDD4EE;
+      padding-top: 15px;
+    }
+
+    p {
+      white-space: pre-wrap;
+    }
+
+    small {
+      color: #615E78;
+    }
+
+    button {
+      border: 0;
+      border-radius: 20px;
+      background: #6250B4;
+      color: white;
+      padding: 12px 20px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @media print {
+      button {
+        display: none;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+    }
+
+  `;
+
+  d.head.append(css);
+
+  const add = (tag, value) => {
+    const el = d.createElement(tag);
+    el.textContent = value;
+    d.body.append(el);
+    return el;
+  };
+
+  const print = add(
+    "button",
+    tr("Print / Save PDF", "列印／儲存 PDF")
+  );
+
+  print.onclick = () => win.print();
+
+  add("small", "HEARTSYNC INTELLIGENCE");
+
+  add("h1", tr(
+    "Every little step matters.",
+    "每一小步，都有意義。"
+  ));
+
+  add("p", report.mode === "example"
+    ? tr(
+        "Fictional example — not an actual learner record.",
+        "虛構示例，並非真實學習記錄。"
+      )
+    : tr(
+        "Adult-only test session.",
+        "成人測試練習。"
+      )
+  );
+
+  add("small",
+    "AI model: " +
+    (report.model || "OpenRouter")
+  );
+
+  add("p",
+    tr("Word practices: ", "單詞練習：") +
+    s.wordPractices + "\n" +
+
+    tr("Music practices: ", "音樂練習：") +
+    s.musicPractices + "\n" +
+
+    tr("Themes explored: ", "探索主題：") +
+    s.learningThemesExplored + "\n" +
+
+    tr("Completed practices: ", "完成練習：") +
+    (s.wordPractices + s.musicPractices)
+  );
+
+  for (const [label, key] of [
+
+    [
+      tr("Learning observations", "學習觀察"),
+      "observation"
+    ],
+
+    [
+      tr("What to try next", "下一步學習建議"),
+      "nextActivity"
+    ],
+
+    [
+      tr("Learn together", "親子共學建議"),
+      "together"
+    ]
+
+  ]) {
+
+    add("h2", label);
+    add("p", report.report[key]);
+
+  }
+
+  add("small", tr(
+
+    "AI may make mistakes. Counts show completed activities only, not accuracy or attention. Educational demonstration only; not diagnosis or assessment. Saved copies are stored on your device.",
+
+    "AI 可能出錯。次數僅代表完成活動，並非準確率或專注力。僅供教育展示，不作診斷或能力評估。儲存的副本由你的裝置保存。"
+
+  ));
+
+  add("p", "Music Lights Brighter Tomorrows.");
+
+  win.focus();
+
+});
+
+// ===== End HeartSync Report Export =====
   code.addEventListener("input",render);
   consent.addEventListener("change",render);
   language?.addEventListener("change",render);
