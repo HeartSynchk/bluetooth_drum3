@@ -19,16 +19,65 @@ function authorised(request, expected) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+
+const themeKeys = new Set([
+  "fruits", "transport", "animals", "colors",
+  "numbers", "food", "shapes", "family"
+]);
+
 function validCounts(s) {
-  return s && typeof s === "object" &&
-    Object.keys(s).length === 3 &&
-    ["wordPractices", "musicPractices", "worlds"].every(k =>
-      Number.isSafeInteger(s[k]) && s[k] >= 0 && s[k] <= 1000
+
+  if (!s || typeof s !== "object" ||
+      Array.isArray(s)) return false;
+
+  const base = [
+    "wordPractices",
+    "musicPractices",
+    "worlds"
+  ];
+
+  if (!Object.keys(s).every(k =>
+    base.includes(k) || k === "themeCounts"
+  )) return false;
+
+  if (!base.every(k =>
+    Object.hasOwn(s, k) &&
+    Number.isSafeInteger(s[k]) &&
+    s[k] >= 0 && s[k] <= 1000
+  )) return false;
+
+  const total =
+    s.wordPractices + s.musicPractices;
+
+  if (
+    total < 1 || total > 1000 ||
+    s.worlds < 1 || s.worlds > 8 ||
+    s.worlds > total
+  ) return false;
+
+  if (!Object.hasOwn(s, "themeCounts"))
+    return true;
+
+  const themes = s.themeCounts;
+
+  if (!themes ||
+      typeof themes !== "object" ||
+      Array.isArray(themes)) return false;
+
+  const entries = Object.entries(themes);
+
+  return entries.length === s.worlds &&
+
+    entries.every(([k, n]) =>
+      themeKeys.has(k) &&
+      Number.isSafeInteger(n) &&
+      n > 0 && n <= total
     ) &&
-    s.wordPractices + s.musicPractices > 0 &&
-    s.wordPractices + s.musicPractices <= 1000 &&
-    s.worlds >= 1 && s.worlds <= 8 &&
-    s.worlds <= s.wordPractices + s.musicPractices;
+
+    entries.reduce(
+      (sum, [, n]) => sum + n, 0
+    ) === total;
+
 }
 
 export default {
@@ -78,24 +127,76 @@ export default {
     if (recent.length >= 6) return reply(429, { error: "rate_limited" });
     recent.push(now);
 
-    const summary = {
-      source: body.mode === "example" ? "fictional demonstration" : "adult-only test session",
-      wordPractices: counts.wordPractices,
-      musicPractices: counts.musicPractices,
-      completedPractices: counts.wordPractices + counts.musicPractices,
-      learningThemesExplored: counts.worlds
-    };
-    const model = "openrouter/free";
-    const instructions = [
-      "You write brief educational demonstration reports for HeartSync, a rhythm-based English learning and music activity platform.",
-      "The inputs are fictional or adult-only demonstration counts, not a child assessment.",
-      "Describe only the supplied counts, distinguishing completed word and music activities from taps, scores, or time.",
-      "Do not infer attention, ability, intelligence, improvement, diagnoses, emotional state, motivation, preferences, or clinical outcomes.",
-      "Do not invent dates, words practised, accuracy, duration, or other data. No medical advice.",
-      "Give one optional rhythm learning activity and one optional shared activity; avoid pressure, ranking, or guaranteed benefits.",
-      "Each field must be concise plain text, without Markdown or HTML.",
-      body.lang === "zh" ? "Write all fields in natural Traditional Chinese suitable for Hong Kong." : "Write all fields in clear British English."
-    ].join(" ");
+   
+const exampleThemes = {
+  language: {
+    fruits: 12,
+    animals: 8,
+    transport: 6,
+    colors: 6
+  },
+  music: {
+    shapes: 10,
+    numbers: 8,
+    food: 6
+  }
+};
+
+const themeCounts = body.mode === "example"
+  ? exampleThemes[body.scenario]
+  : body.counts.themeCounts;
+
+const summary = {
+
+  source: body.mode === "example"
+    ? "fictional demonstration"
+    : "adult-only test session",
+
+  wordPractices: counts.wordPractices,
+  musicPractices: counts.musicPractices,
+
+  completedPractices:
+    counts.wordPractices + counts.musicPractices,
+
+  learningThemesExplored: counts.worlds,
+
+  ...(themeCounts ? { themeCounts } : {})
+
+};
+
+const model = "openrouter/free";
+
+const instructions = [
+
+  "You write brief educational demonstration reports for HeartSync, a rhythm-based English learning and music activity platform.",
+
+  "The inputs are fictional or adult-only demonstration counts, not a child assessment.",
+
+  "Describe only the supplied counts, distinguishing completed word and music activities from taps, scores, or time.",
+
+  "If themeCounts are provided, name one or two recorded themes and their actual counts. They represent completed activities, not preferences or mastery. Do not invent a word/music breakdown within each theme. Suggest an optional activity linked to a recorded theme.",
+
+  "Do not infer attention, ability, intelligence, improvement, diagnoses, emotional state, motivation, preferences, or clinical outcomes.",
+
+  "Do not invent dates, words practised, accuracy, duration, or other data. No medical advice.",
+
+  "Give one optional rhythm learning activity and one optional shared activity; avoid pressure, ranking, or guaranteed benefits.",
+
+  
+"Research context: IES (2016, revised 2019), recommendation 2, supports teaching recognition and manipulation of speech sounds and linking sounds to letters.",
+
+"Gordon et al. (2015, DOI 10.3389/fpsyg.2015.01777) found a small average benefit of music training for phonological awareness, but no significant overall reading fluency effect.",
+
+"As a HeartSync activity adaptation, suggest saying a familiar word, separating its syllables, tapping once per syllable, and blending the word again, when appropriate. For music activities, offer optional turn-taking and simple rhythms.",
+
+"These sources inform activity design only. Do not claim that HeartSync has proven effects, infer learning gains from activity counts, or invent research findings or citations. Any suggested word is an example, not a recorded word.",
+  "Each field must be concise plain text, without Markdown or HTML.",
+
+  body.lang === "zh"
+    ? "Write all fields in natural Traditional Chinese suitable for Hong Kong."
+    : "Write all fields in clear British English."
+
+].join(" ");
 
     try {
       const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
