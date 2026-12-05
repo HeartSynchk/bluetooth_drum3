@@ -6829,3 +6829,45 @@ body:has(#language-select option[value="zh"]:checked)
 }
 
 /* ===== End HeartSync Starlight Spectrum A+D ===== */
+
+
+/* ===== HeartSync Unified Brand Navigation ===== */
+
+body > header {
+  background: #FCFAFB !important;
+  border: 1px solid #E5E0ED !important;
+  box-shadow: 0 4px 20px rgba(41, 38, 72, .04) !important;
+}
+
+body > header > h1 {
+  color: #292648 !important;
+}
+
+#hs-main-nav {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+#hs-main-nav > a {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #615E78 !important;
+  font-weight: 550;
+}
+
+#hs-main-nav > a:hover {
+  background: #EEEAF8 !important;
+  color: #6250B4 !important;
+}
+
+#open-login-btn {
+  background: #6250B4 !important;
+  color: #FFFFFF !important;
+}
+
+#language-select {
+  color: #292648 !important;
+}
+
+/* ===== End Unified Brand Navigation ===== */
