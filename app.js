@@ -7250,5 +7250,90 @@ createBtn.disabled = false;
 
 // ===== End HeartSync 3.0 Chapter Motion =====
 
+// ===== HeartSync 3.0 Touch the Light =====
+
+(() => {
+
+  const section =
+    document.getElementById("hs-light");
+
+  const button =
+    document.getElementById("hs7-tap");
+
+  if (!section || !button) return;
+
+  const dots =
+    section.querySelectorAll(".hs7-dots i");
+
+  const status =
+    section.querySelector(".hs7-status");
+
+  const language =
+    document.getElementById("language-select");
+
+  const reduce = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let tone = 0;
+
+  button.disabled = false;
+
+  button.addEventListener("click", () => {
+
+    tone = (tone + 1) % dots.length;
+
+    section.dataset.tone = String(tone);
+
+    dots.forEach((dot, i) => {
+
+      dot.classList.toggle(
+        "active",
+        i === tone
+      );
+
+    });
+
+    const manualReduce = document.querySelector(
+      '[data-hsb-motion][aria-pressed="true"]'
+    );
+
+    button.classList.remove("hs7-lit");
+
+    if (!reduce.matches && !manualReduce) {
+
+      void button.offsetWidth;
+
+      button.classList.add("hs7-lit");
+
+    }
+
+    const en = [
+      "Lilac",
+      "Coral",
+      "Blue",
+      "Gold",
+      "Teal"
+    ];
+
+    const zh = [
+      "星光紫",
+      "珊瑚粉",
+      "柔藍",
+      "淡金",
+      "共融青"
+    ];
+
+    status.textContent = language?.value === "zh"
+
+      ? `燈光：${zh[tone]}`
+
+      : `Light: ${en[tone]}`;
+
+  });
+
+})();
+
+// ===== End HeartSync 3.0 Touch the Light =====
 
 
