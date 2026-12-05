@@ -7678,98 +7678,117 @@ createBtn.disabled = false;
 // ===== End HeartSync 3.0 Chapter Motion =====
 
 
-// ===== HeartSync 3.1 Logo Orbital Reveal =====
+
+// ===== HeartSync 3.2 Cinematic Brand Reveal =====
 
 (() => {
 
   "use strict";
 
-  function initLogoReveal() {
+  function initReveal() {
 
-    const home =
-      document.getElementById("home");
+    const home = document.getElementById("home");
+    const stage = home?.querySelector(".hs3-stage");
+    const logo = stage?.querySelector(".hs3-symbol");
+    const orbits = stage?.querySelector(".hs3-orbits");
+    const ring = orbits?.querySelector(
+      "g ellipse:nth-of-type(3)"
+    );
 
-    const stage =
-      home?.querySelector(".hs3-stage");
+    const copy = home?.querySelector(
+      ".hs3-copy-stack"
+    );
 
-    const logo =
-      stage?.querySelector(".hs3-symbol");
+    const actions = home?.querySelector(
+      ".hs3-actions"
+    );
 
-    const ring =
-      stage?.querySelector(
-        ".hs3-orbits g ellipse:nth-of-type(2)"
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const ready = () => {
+      document.documentElement.classList.add(
+        "hs32-ready"
       );
-
-    if (!stage || !logo || !ring) return;
-
-    const reduce =
-      window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      );
+    };
 
     let played = false;
-    let animation = null;
+    let animations = [];
 
-    function motionReduced() {
+    const startY = window.scrollY;
 
+    function finish() {
+      played = true;
+      ready();
+
+      animations.forEach(a => a.cancel());
+      animations = [];
+    }
+
+    function reduced() {
       return reduce.matches ||
-        home.querySelector(
+        home?.querySelector(
           '.hs3-motion-toggle[aria-pressed="true"]'
-        ) !== null;
+        );
+    }
+
+    if (!stage || !logo || !ring ||
+        reduced() || home.hidden ||
+        typeof logo.animate !== "function") {
+
+      finish();
+      return;
 
     }
 
-    function stopAnimation() {
+    function play() {
 
-      if (animation) {
+      if (played) return;
 
-        animation.cancel();
-        animation = null;
+      if (reduced() || home.hidden) {
+        finish();
+        return;
+      }
+
+      if (!logo.complete ||
+          !logo.naturalWidth) return;
+
+      const rect = stage.getBoundingClientRect();
+
+      if (!logo.offsetWidth ||
+          rect.bottom <= 0 ||
+          rect.top >= window.innerHeight) {
+
+        finish();
+        return;
 
       }
 
-    }
-
-    function playReveal() {
-
-      if (
-        played ||
-        motionReduced() ||
-        home.hidden ||
-        !logo.complete ||
-        !logo.naturalWidth ||
-        !logo.offsetWidth ||
-        typeof logo.animate !== "function"
-      ) return;
-
-      const rect =
-        stage.getBoundingClientRect();
-
-      if (
-        rect.bottom <= 0 ||
-        rect.top >= window.innerHeight
-      ) return;
-
       const matrix = ring.getScreenCTM();
-
-      if (!matrix) return;
-
       const length = ring.getTotalLength();
 
-      if (!length) return;
+      if (!matrix || !length) {
+        finish();
+        return;
+      }
 
       played = true;
 
       const points = [];
 
-      // Follow the actual elliptical light ring.
+      // A complete, gently paced orbit.
 
-      for (let i = 0; i <= 48; i++) {
+      for (let i = 0; i <= 60; i++) {
 
-        const point =
-          ring.getPointAtLength(
-            length * i / 48
-          ).matrixTransform(matrix);
+        const t = i / 60;
+
+        const smooth =
+          t * t * (3 - 2 * t);
+
+        const point = ring.getPointAtLength(
+          ((smooth + .70) % 1) * length
+        ).matrixTransform(matrix);
 
         points.push({
 
@@ -7783,142 +7802,192 @@ createBtn.disabled = false;
 
       }
 
-      // Keep the moving Logo inside the stage.
-
       const maxX = Math.max(
-        1,
-        ...points.map(p => Math.abs(p.x))
+        1, ...points.map(p => Math.abs(p.x))
       );
 
       const maxY = Math.max(
+        1, ...points.map(p => Math.abs(p.y))
+      );
+
+      const fit = Math.max(0, Math.min(
+
         1,
-        ...points.map(p => Math.abs(p.y))
-      );
 
-      const fit = Math.max(
-        0,
-        Math.min(
-          1,
-          (rect.width / 2 -
-            logo.offsetWidth * .17 - 8) / maxX,
+        (rect.width / 2 -
+          logo.offsetWidth * .33 - 10) / maxX,
 
-          (rect.height / 2 -
-            logo.offsetHeight * .17 - 8) / maxY
-        )
-      );
+        (rect.height / 2 -
+          logo.offsetHeight * .33 - 10) / maxY
 
-      const frames = points.map((p, i) => ({
+      ));
 
-        offset: .78 * i / 48,
+      const pose = (p, size) =>
+        `translate(-50%, -50%)
+         translate(${p.x * fit}px,
+                   ${p.y * fit}px)
+         scale(${size})`;
 
-        transform:
-          `translate(-50%, -50%)
-           translate(${p.x * fit}px,
-                     ${p.y * fit}px)
-           scale(.32)`,
+      const frames = [{
 
-        opacity: i === 0 ? .35 : 1
+        offset: 0,
+        opacity: 0,
+        transform: pose(points[0], .58)
 
-      }));
+      }];
 
-      // Complete the orbit, then return to centre.
+      points.forEach((p, i) => {
+
+        frames.push({
+
+          offset: .10 + .66 * i / 60,
+          opacity: 1,
+          transform: pose(p, .66)
+
+        });
+
+      });
+
+      // Decelerate smoothly into the centre.
 
       frames[frames.length - 1].easing =
-        "cubic-bezier(.2,.75,.25,1)";
+        "cubic-bezier(.16,1,.3,1)";
 
       frames.push({
 
         offset: 1,
 
+        opacity: 1,
+
         transform:
-          "translate(-50%, -50%) scale(1)",
-
-        opacity: 1
+          "translate(-50%, -50%) scale(1)"
 
       });
 
-      animation = logo.animate(frames, {
+      animations.push(
 
-        duration: 1900,
-        easing: "linear",
-        iterations: 1
+        logo.animate(frames, {
 
-      });
+          duration: 5000,
+          easing: "linear",
+          iterations: 1
 
-    }
+        })
 
-    function scheduleReveal() {
+      );
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(playReveal);
-      });
+      // The light rings gently emerge.
 
-    }
+      animations.push(
 
-    // Run only once when the Logo becomes visible.
+        orbits.animate([
 
-    if ("IntersectionObserver" in window) {
+          { opacity: .12 },
+          { opacity: .65 },
+          { opacity: 1 }
 
-      const observer =
-        new IntersectionObserver(
-          entries => {
+        ], {
 
-            if (
-              entries.some(
-                entry => entry.isIntersecting
-              )
-            ) scheduleReveal();
+          duration: 2600,
+          easing: "ease-out"
 
-          },
-          { threshold: .15 }
+        })
+
+      );
+
+      // Reveal the brand message as the Logo settles.
+
+      function revealText(element, delay) {
+
+        if (!element) return;
+
+        animations.push(
+
+          element.animate([
+
+            {
+              opacity: 0,
+              transform: "translateY(14px)"
+            },
+
+            {
+              opacity: 1,
+              transform: "translateY(0)"
+            }
+
+          ], {
+
+            delay,
+            duration: 950,
+            easing: "cubic-bezier(.2,.7,.25,1)",
+            fill: "backwards"
+
+          })
+
         );
 
-      observer.observe(stage);
+      }
 
-    } else {
+      revealText(copy, 3850);
+      revealText(actions, 4350);
 
-      scheduleReveal();
+      ready();
+
+    }
+
+    function schedule() {
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(play);
+      });
 
     }
 
     logo.addEventListener(
-      "load",
-      scheduleReveal,
-      { once: true }
+      "load", schedule, { once: true }
     );
 
-    // Respect reduced-motion settings.
+    // Never keep the page hidden if assets fail.
 
-    if (reduce.addEventListener) {
+    setTimeout(() => {
 
-      reduce.addEventListener("change", () => {
+      if (!played) finish();
 
-        if (reduce.matches) stopAnimation();
+    }, 1400);
 
-      });
+    // Allow visitors to skip the opening naturally.
 
-    }
+    window.addEventListener("scroll", () => {
+
+      if (Math.abs(window.scrollY - startY) > 12) {
+        finish();
+      }
+
+    }, { passive: true });
+
+    home.addEventListener("focusin", finish);
 
     home.addEventListener("click", event => {
 
-      if (
-        event.target.closest(
-          ".hs3-motion-toggle"
-        ) &&
-        motionReduced()
-      ) stopAnimation();
+      if (event.target.closest(
+        ".hs3-motion-toggle"
+      )) finish();
 
     });
 
-    // Do not interrupt visitors who start scrolling.
+    window.addEventListener("hashchange", () => {
 
-    window.addEventListener(
-      "scroll",
-      stopAnimation,
-      { passive: true }
-    );
+      if (home.hidden) finish();
 
-    scheduleReveal();
+    });
+
+    if (reduce.addEventListener) {
+      reduce.addEventListener("change", () => {
+        if (reduce.matches) finish();
+      });
+    }
+
+    schedule();
 
   }
 
@@ -7926,16 +7995,16 @@ createBtn.disabled = false;
 
     document.addEventListener(
       "DOMContentLoaded",
-      initLogoReveal,
+      initReveal,
       { once: true }
     );
 
   } else {
 
-    initLogoReveal();
+    initReveal();
 
   }
 
 })();
 
-// ===== End HeartSync 3.1 Logo Orbital Reveal =====
+// ===== End HeartSync 3.2 Cinematic Brand Reveal =====
