@@ -836,440 +836,181 @@ padding: 24px 0 !important;
 }
 
 
-/* Learning World V5 - make mascots visibly larger */
-/* Learning World V5 - mascot size fix */
-#learning-world-selection > div.world-hero
-.world-hero-mascots > img {
-  width: clamp(100px, 13vw, 190px) !important;
-  max-width: 32% !important;
-  height: auto !important;
-  object-fit: contain !important;
-  flex-shrink: 0 !important;
+/* ===== HeartSync V5 Compact Learning World Hero ===== */
+
+html, body {
+  overflow-x: clip;
 }
+
+
+/* ===== 森林歡迎區 ===== */
+
+#learning-world-selection > div.world-hero {
+
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+
+  align-items: center !important;
+  justify-content: flex-start !important;
+
+  gap: 0 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+
+  margin: 0 auto !important;
+  padding: 8px 0 0 !important;
+
+  position: relative;
+  overflow: hidden !important;
+
+  background-size: cover !important;
+  background-position: center 55% !important;
+
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+
+}
+
+
+/* ===== 三位吉祥物排列 ===== */
 
 #learning-world-selection .world-hero-mascots {
-  gap: 0 !important;
+
+  display: flex !important;
   justify-content: center !important;
+  align-items: flex-end !important;
+
+  gap: 0 !important;
+  width: 100% !important;
+
+  position: relative;
+  z-index: 1;
+
 }
 
-@media (max-width: 700px) {
-  .learning-world-v3 .world-hero-mascots img {
-    width: 30% !important;
-    height: auto !important;
-  }
+
+/* ===== 吉祥物尺寸 ===== */
+
+#learning-world-selection > div.world-hero
+.world-hero-mascots > img {
+
+  width: clamp(120px, 15.5vw, 235px) !important;
+
+  height: clamp(120px, 15.5vw, 235px) !important;
+
+  min-width: 0 !important;
+  max-width: 32% !important;
+
+  object-fit: contain !important;
+  object-position: center bottom;
+
+  flex-shrink: 0 !important;
+
+  transform: none !important;
+
 }
 
-/* HeartSync Learning World - Watercolor Cloud V3 */
+
+/* ===== 奶油色雲朵 ===== */
+
 #learning-world-selection .world-hero-copy {
+
   position: relative !important;
-  z-index: 2 !important;
+  z-index: 2;
 
-width: 110vw !important;
-max-width: none !important;
-flex-shrink: 0 !important;
-left: 50% !important;
-transform: translateX(-50%) !important;
-min-height: 175px !important;
-padding: 48px 55px 28px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
 
-margin: -100px auto -130px !important;
-padding: 78px 55px 48px !important;
+  margin: -35px auto 0 !important;
 
-  background-color: transparent !important;
-  background-image: url("assets/mascots/柔和奶油色雲朵標籤.png") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: 100% 100% !important;
+  padding: 40px 20px 16px !important;
+
+  box-sizing: border-box;
+
+  background: transparent
+    url("assets/mascots/柔和奶油色雲朵標籤.png")
+    center / 100% 100%
+    no-repeat !important;
 
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 
-  text-align: center !important;
 }
 
-#learning-world-selection .world-hero-mascots {
-  position: relative !important;
-  z-index: 1 !important;
-}
+
+/* ===== 歡迎標題 ===== */
 
 #learning-world-selection .world-hero-copy h2 {
-  color: #754839 !important;
-  position: relative !important;
-  z-index: 3 !important;
+
+  margin: 0 0 6px !important;
+
+  color: #80503D !important;
+
+  font-family:
+    "Trebuchet MS",
+    "Arial Rounded MT Bold",
+    sans-serif !important;
+
+  font-size: clamp(25px, 2.7vw, 38px) !important;
+
+  line-height: 1.2 !important;
+  font-weight: 900;
+
 }
+
+
+/* ===== 歡迎副標題 ===== */
 
 #learning-world-selection .world-hero-copy p {
-  color: #805b4e !important;
-  position: relative !important;
-  z-index: 3 !important;
+
+  margin: 0 !important;
+
+  font-size: clamp(14px, 1.3vw, 18px) !important;
+
+  line-height: 1.5 !important;
+  color: #805B4E !important;
+
 }
+
+
+/* ===== 手機版 ===== */
 
 @media (max-width: 600px) {
-  #learning-world-selection .world-hero-copy {
-    width: 100% !important;
-    min-height: 170px !important;
-    margin-top: -12px !important;
-    padding: 45px 22px 30px !important;
-  }
-}
 
-/* Learning World - Panda position adjustment */
-#learning-world-selection .world-hero-mascots img:nth-child(3) {
-  transform: translateY(-20px) !important;
-}
+  #learning-world-selection > div.world-hero
+  .world-hero-mascots > img {
 
-/* Learning World - Star position adjustment */
-#learning-world-selection .world-hero-mascots img:nth-child(2) {
-  transform: translateY(-15px) !important;
-}
+    width: 31% !important;
 
-/* HeartSync Learning World - Storybook Title */
-#learning-world-selection .world-hero-copy h2 {
-  font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif !important;
-  font-size: clamp(28px, 3vw, 46px) !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.5px !important;
-  line-height: 1.2 !important;
-  color: #80503d !important;
-  text-shadow: 1px 2px 0 rgba(255, 255, 255, 0.65) !important;
-}
+    height: clamp(90px, 29vw, 155px) !important;
 
-html,
-body {
-  overflow-x: clip;
-}
-
-/* Learning World V10 - Taller Watercolor Cloud */
-
-#learning-world-selection .world-hero-copy {
-  min-height: 245px !important;
-  padding: 88px 55px 85px !important;
-  margin-top: -100px !important;
-  margin-bottom: -170px !important;
-  box-sizing: border-box !important;
-}
-
-@media (max-width: 600px) {
-  #learning-world-selection .world-hero-copy {
-    min-height: 205px !important;
-    padding: 65px 20px 55px !important;
-    margin-top: -35px !important;
-    margin-bottom: -110px !important;
-  }
-}
-
-/* Learning World V11 - Lower Cloud to Reveal Sign */
-
-#learning-world-selection .world-hero-copy {
-  margin-top: 0px !important;
-  margin-bottom: -170px !important;
-  min-height: 245px !important;
-  padding: 88px 55px 85px !important;
-}
-
-@media (max-width: 600px) {
-  #learning-world-selection .world-hero-copy {
-    margin-top: -15px !important;
-    margin-bottom: -110px !important;
-  }
-}
-
-/* Learning World - hide grass beneath cloud edges */
-
-#learning-world-selection > .world-hero::before {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 54%,
-transparent 76%
-  ) !important;
-
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 58%,
-    transparent 83%
-  ) !important;
-}
-
-/* HeartSync Learning World - Cloud Final Adjustment */
-
-@media (min-width: 601px) {
-  #learning-world-selection .world-hero-copy {
-    margin-top: 24px !important;
-    margin-bottom: -170px !important;
-  }
-}
-
-/* HeartSync - Three Mascots Together */
-
-@media (min-width: 601px) {
-
-  #learning-world-selection .world-hero-mascots {
-    gap: 0 !important;
-    width: 100% !important;
-    justify-content: center !important;
-    align-items: flex-end !important;
-    position: relative !important;
-    z-index: 1 !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img {
-    width: clamp(160px, 15vw, 230px) !important;
-    max-width: none !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* 兔兔往右靠 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(1) {
-    transform: translateX(22px) !important;
-  }
-
-  /* 星星保持中間 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(2) {
-    transform: translateY(-15px) !important;
-  }
-
-  /* 熊貓往左靠 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(3) {
-    transform: translate(-22px, -20px) !important;
-  }
-}
-
-/* HeartSync - Mascots refined proportions */
-@media (min-width: 601px) {
-
-  #learning-world-selection .world-hero-mascots {
-    gap: 18px !important;
-    justify-content: center !important;
-    align-items: flex-end !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img {
-    width: clamp(320px, 28vw, 440px) !important;
-    max-width: none !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* 兔兔 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(1) {
-    transform: translate(18px, 0) !important;
-  }
-
-  /* 星星 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(2) {
-    transform: translate(0, 0) !important;
-  }
-
-  /* 熊貓 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(3) {
-    transform: translate(-18px, 0) !important;
-  }
-}
-
-/* HeartSync - Mascot Size Test */
-@media (min-width: 701px) {
-  #learning-world-selection .world-hero-mascots > img {
-    width: 380px !important;
-    min-width: 380px !important;
-    max-width: none !important;
-    height: auto !important;
-    flex-shrink: 0 !important;
-  }
-}
-
-/* HeartSync - Mascots Closer + Cloud Fix */
-@media (min-width: 701px) {
-
-  /* 給放大後的人物和雲朵足夠空間 */
-#learning-world-selection > div.world-hero {
- aspect-ratio: auto !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 35px 0 0 !important;
-  align-content: start !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-}
-
-  /* 三隻靠近 */
-  #learning-world-selection .world-hero-mascots {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: flex-end !important;
-    gap: 0 !important;
-    width: 100% !important;
-  }
-
-  /* 保留現在滿意的大小 */
-  #learning-world-selection .world-hero-mascots > img {
-    width: 380px !important;
-    min-width: 380px !important;
-    max-width: none !important;
-    height: auto !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* 兔兔和熊貓往星星靠近 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(1) {
-    transform: translateX(55px) !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img:nth-child(2) {
-    transform: none !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img:nth-child(3) {
-    transform: translateX(-55px) !important;
-  }
-
-  /* 雲朵和文字恢復顯示 */
-  #learning-world-selection .world-hero-copy {
-    margin: -65px auto 0 !important;
-    padding: 78px 55px 60px !important;
-    min-height: 250px !important;
-    position: relative !important;
-    z-index: 3 !important;
-  }
-}
-
-/* HeartSync - Fix Navigation Gap and Soft Hero Top */
-@media (min-width: 701px) {
-
-  /* 縮短導覽按鈕與田園背景之間的距離 */
-  body:has(#learning-world-selection:not([hidden])) nav {
-    margin-bottom: 0 !important;
-  }
-
-  #learning-world-selection {
-    padding-top: 0 !important;
-  }
-
-  #learning-world-selection > .world-hero {
-    margin-top: 0 !important;
-    position: relative !important;
-  }
-
-
-  /* 在田園背景頂部加入柔和漸層，不裁切背景 */
-#learning-world-selection > .world-hero::after {
-  content: "";
-  position: absolute;
-
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 55px;
-
-  background: linear-gradient(
-    to bottom,
-    #FFF8EF 0%,
-    rgba(255, 248, 239, 0) 100%
-  );
-
-  pointer-events: none;
-  z-index: 5;
-}
-}
-
-/* HeartSync - Closer Mascots + Cloud Overlap + Remove Gap */
-@media (min-width: 701px) {
-
-  /* 保留完整田園背景，不放大、不裁切 */
-  #learning-world-selection > .world-hero {
-    aspect-ratio: auto !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 35px 0 0 !important;
-    gap: 0 !important;
-    overflow: visible !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* 三隻靠近，保留原本大小 */
-  #learning-world-selection .world-hero-mascots {
-    gap: 0 !important;
-    justify-content: center !important;
-    align-items: flex-end !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img {
-    width: 380px !important;
-    min-width: 380px !important;
-  }
-
-  /* 左右人物靠向星星 */
-  #learning-world-selection .world-hero-mascots > img:nth-child(1) {
-    transform: translateX(100px) !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img:nth-child(2) {
-    transform: none !important;
-  }
-
-  #learning-world-selection .world-hero-mascots > img:nth-child(3) {
-    transform: translateX(-100px) !important;
-  }
-
-  /* 雲朵往上，遮住人物下方約三分之一 */
-  #learning-world-selection .world-hero-copy {
-    margin: -155px auto 0 !important;
-    padding: 85px 55px 75px !important;
-    min-height: 300px !important;
-    position: relative !important;
-    z-index: 3 !important;
-  }
-
-  /* 縮短雲朵與單元卡片的距離 */
-  #learning-world-selection .world-theme-grid {
-    margin-top: 10px !important;
-  }
-}
-
-/* HeartSync - Cloud and Learning Cards Layout */
-@media (min-width: 701px) {
-
-  #learning-world-selection > .world-hero {
-    margin-bottom: -300px !important;
-    position: relative !important;
-    z-index: 1 !important;
   }
 
   #learning-world-selection .world-hero-copy {
-    position: relative !important;
-    z-index: 3 !important;
+
+    margin-top: -18px !important;
+
+    padding: 26px 12px 14px !important;
+
   }
 
-  #learning-world-selection > .world-theme-grid {
-    position: relative !important;
-    z-index: 4 !important;
-    margin-top: 0 !important;
-  }
-}
+  #learning-world-selection .world-hero-copy h2 {
 
-/* HeartSync - Fix Large Empty Space Under Cloud */
-@media (min-width: 701px) {
+    font-size: clamp(20px, 5.6vw, 28px) !important;
 
-  #learning-world-selection > .world-hero {
-    aspect-ratio: auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-  }
-
-#learning-world-selection .world-hero-copy {
-  margin-bottom: -60px !important;
-  padding-bottom: 135px !important;
-}
-
-  #learning-world-selection .world-theme-grid {
-    margin-top: 12px !important;
   }
 
 }
 
+/* ===== End HeartSync V5 Compact Learning World Hero ===== */
 
 /* ===== HeartSync Apple Learning Journey ===== */
 
