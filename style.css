@@ -10522,3 +10522,174 @@ html[lang="zh-Hant"]
 }
 
 /* ===== End HeartSync 3.0 Privacy Safety and Trust ===== */
+
+/* ===== HeartSync 3.0 Research and Design ===== */
+
+#about.hs-about-ad #hs11-research {
+  max-width: 1000px;
+}
+
+#about.hs-about-ad #hs11-title {
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 660;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  color: #292648;
+}
+
+#about #hs11-title em {
+  font-style: normal;
+  color: #6250B4;
+}
+
+#about.hs-about-ad
+#hs11-research .hs11-intro {
+  max-width: 720px;
+  margin-top: 24px;
+  color: #615E78;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+
+/* ===== Research References ===== */
+
+#about #hs11-research .hs11-principles {
+  margin-top: 48px;
+}
+
+#about #hs11-research .hs11-principles article {
+
+  display: grid;
+
+  grid-template-columns:
+    48px minmax(0, 1fr);
+
+  gap: 20px;
+  padding: 30px 0;
+  border-top: 1px solid #E5E0ED;
+
+}
+
+#about #hs11-research .hs11-number {
+  padding-top: 5px;
+  color: #8971CD;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+#about.hs-about-ad #hs11-research h3 {
+  color: #292648;
+  font-size: clamp(21px, 2.5vw, 28px);
+  line-height: 1.35;
+}
+
+#about.hs-about-ad
+#hs11-research .hs11-principles p {
+  max-width: 740px;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #615E78;
+}
+
+#about #hs11-research .hs11-source {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.6;
+  color: #6250B4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#about #hs11-research .hs11-source:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== Evidence Boundaries ===== */
+
+#about #hs11-research .hs11-evidence {
+
+  margin-top: 36px;
+  padding: 32px 0 0;
+  border-top: 1px solid #D8CCF7;
+
+}
+
+#about.hs-about-ad
+#hs11-research .hs11-evidence h3 {
+  color: #6250B4;
+}
+
+#about.hs-about-ad
+#hs11-research .hs11-evidence p {
+  max-width: 760px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+#about #hs11-research .hs11-details {
+  margin-top: 24px;
+  border-top: 1px solid #E5E0ED;
+  border-bottom: 1px solid #E5E0ED;
+}
+
+#about #hs11-research .hs11-details summary {
+  padding: 20px 0;
+  color: #6250B4;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#about.hs-about-ad
+#hs11-research .hs11-details p {
+  margin: 0 0 24px;
+}
+
+#about #hs11-research a:focus-visible,
+#about #hs11-research summary:focus-visible {
+  outline: 2px solid #6250B4;
+  outline-offset: 4px;
+}
+
+
+/* ===== Traditional Chinese ===== */
+
+html[lang="zh-Hant"]
+#about.hs-about-ad #hs11-title {
+
+  font-size: clamp(32px, 4.8vw, 62px);
+  letter-spacing: -.02em;
+  line-height: 1.25;
+
+}
+
+
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 740px) {
+
+  #about #hs11-research .hs11-principles article {
+
+    grid-template-columns:
+      28px minmax(0, 1fr);
+
+    gap: 12px;
+
+  }
+
+  #about.hs-about-ad
+  #hs11-research .hs11-intro {
+
+    font-size: 16px;
+
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Research and Design ===== */
