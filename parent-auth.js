@@ -9,7 +9,7 @@
     "https://rolgkvaoqqkoqsldvthj.supabase.co";
 
   const publishableKey =
-    "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+ "sb_publishable_iElxtoSbtBm0p_t2uxaAXg_RXwOdBeJ";
 
 
   // ===== Interface =====
