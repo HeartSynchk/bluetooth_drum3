@@ -399,206 +399,172 @@
   </div>
 
 
-  <!-- 03. Learning Technology -->
 
-  <div class="hsad-section">
+<!-- 03. Meet HeartSync — Touch the Light -->
 
-    <p class="hsad-eyebrow">
+<div id="hs-light" data-tone="0">
+  <div class="hs7-layout">
 
-      <span class="hsad-en">
-        THE HEARTSYNC EXPERIENCE
-      </span>
+    <div class="hs7-copy">
 
-      <span class="hsad-zh">
-        HeartSync 學習體驗
-      </span>
+      <p class="hs7-kicker">
+        <span class="hsad-en">MEET HEARTSYNC</span>
+        <span class="hsad-zh">認識 HEARTSYNC</span>
+      </p>
 
-    </p>
+      <h2 class="hs7-title">
+        <span class="hsad-en">A beat<br>you can see.</span>
+        <span class="hsad-zh">看得見的<br>節拍。</span>
+      </h2>
 
-    <h2>
+      <p class="hs7-description">
+        <span class="hsad-en">
+          A smart sensing drum and an English
+          learning platform, connected through
+          rhythm and light.
+        </span>
+        <span class="hsad-zh">
+          智能感應鼓與英語學習平台，
+          透過節奏與燈光相連。
+        </span>
+      </p>
 
-      <span class="hsad-en">
-        English learning through sound and touch.
-      </span>
+      <p class="hs7-steps">
+        <span class="hsad-en">
+          Listen. Tap. See the light.
+        </span>
+        <span class="hsad-zh">
+          聆聽。敲擊。看見光。
+        </span>
+      </p>
 
-      <span class="hsad-zh">
-        用聲音與觸感，探索英語。
-      </span>
+      <a class="hs7-link" href="#play">
+        <span class="hsad-en">Explore Play</span>
+        <span class="hsad-zh">開始學習</span>
+        <span aria-hidden="true">↗</span>
+      </a>
 
-    </h2>
+    </div>
 
-    <p class="hsad-sub">
+    <div class="hs7-demo">
 
-      <span class="hsad-en">
-        Bringing pronunciation, musical rhythm
-        and physical interaction together.
-      </span>
+      <button id="hs7-tap" type="button" disabled>
 
-      <span class="hsad-zh">
-        將英語發音、音樂節奏與實體敲擊融入學習。
-      </span>
-
-    </p>
-
-    <div class="hsad-techgrid">
-
-      <!-- Listen -->
-
-      <article>
-
-        <svg viewBox="0 0 240 75"
-             fill="none"
-             aria-hidden="true">
-
-          <path d="M2 38 H238"
-                stroke="currentColor"
-                opacity=".14"/>
-
-          <path d="M2 38 H40 L48 30 L58 47
-                   L71 22 L85 57 L99 10 L114 66
-                   L129 29 L142 43 L153 33
-                   L164 38 H238"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"/>
-
-        </svg>
-
-        <h3>
-          <span class="hsad-en">Listen.</span>
-          <span class="hsad-zh">聆聽。</span>
-        </h3>
-
-        <p>
-
-          <span class="hsad-en">
-            Explore words, syllables and pronunciation.
-          </span>
-
-          <span class="hsad-zh">
-            探索英文單詞、音節與發音。
-          </span>
-
-        </p>
-
-      </article>
-
-
-      <!-- Play -->
-
-      <article>
-
-        <svg viewBox="0 0 240 75"
-             fill="none"
-             aria-hidden="true">
-
-          <g stroke="currentColor"
-             stroke-width="1.5">
-
-            <circle cx="37" cy="37.5"
-                    r="20"
-                    fill="currentColor"
-                    fill-opacity=".16"/>
-
-            <circle cx="92" cy="37.5"
-                    r="13"/>
-
-            <circle cx="142" cy="37.5"
-                    r="13"/>
-
-            <circle cx="197" cy="37.5"
-                    r="20"
-                    fill="currentColor"
-                    fill-opacity=".16"/>
-
-          </g>
-
-        </svg>
-
-        <h3>
-          <span class="hsad-en">Play.</span>
-          <span class="hsad-zh">敲擊。</span>
-        </h3>
-
-        <p>
-
-          <span class="hsad-en">
-            Practise musical rhythms with the drum.
-          </span>
-
-          <span class="hsad-zh">
-            透過實體鼓練習音樂節奏。
-          </span>
-
-        </p>
-
-      </article>
-
-
-      <!-- Respond -->
-
-      <article>
-
-        <svg viewBox="0 0 240 75"
-             fill="none"
+        <svg viewBox="0 0 360 320"
              aria-hidden="true">
 
           <defs>
 
-            <linearGradient id="hsad-signal">
-
-              <stop offset="0"
-                    stop-color="#DC9B9E"/>
-
-              <stop offset=".5"
-                    stop-color="#8F7BC7"/>
-
+            <radialGradient id="hs7-glow">
+              <stop stop-color="currentColor"
+                    stop-opacity=".32"/>
+              <stop offset=".58"
+                    stop-color="currentColor"
+                    stop-opacity=".12"/>
               <stop offset="1"
-                    stop-color="#75A5D2"/>
+                    stop-color="currentColor"
+                    stop-opacity="0"/>
+            </radialGradient>
 
+            <linearGradient id="hs7-glass"
+                            x2="1" y2="1">
+              <stop stop-color="#FFFFFF"/>
+              <stop offset="1"
+                    stop-color="#F5F1F9"/>
+            </linearGradient>
+
+            <linearGradient id="hs7-edge"
+                            x2="1" y2="1">
+              <stop stop-color="#FFFFFF"/>
+              <stop offset=".52"
+                    stop-color="currentColor"/>
+              <stop offset="1"
+                    stop-color="#D9D2E9"/>
             </linearGradient>
 
           </defs>
 
-          <path d="M0 15 H240
-                   M0 38 H240
-                   M0 61 H240"
-                stroke="currentColor"
-                opacity=".13"/>
+          <circle cx="180" cy="160" r="155"
+                  fill="url(#hs7-glow)"/>
 
-          <path d="M4 59
-                   C49 59 42 17 83 17
-                   S126 58 164 38
-                   S192 21 236 21"
-                stroke="url(#hsad-signal)"
-                stroke-width="3.5"
+          <circle class="hs7-ripple"
+                  cx="180" cy="160" r="106"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"/>
+
+          <circle cx="180" cy="160" r="105"
+                  fill="url(#hs7-glass)"
+                  stroke="#E8E3EF"/>
+
+          <circle cx="180" cy="160" r="103"
+                  fill="none"
+                  stroke="url(#hs7-edge)"
+                  stroke-width="5"/>
+
+          <circle cx="180" cy="160" r="98"
+                  fill="none"
+                  stroke="#FFFFFF"/>
+
+          <path d="M125 70 A105 105 0 0 1 255 87"
+                fill="none"
+                stroke="#FFFFFF"
+                stroke-width="2"
                 stroke-linecap="round"/>
 
         </svg>
 
-        <h3>
-          <span class="hsad-en">Respond.</span>
-          <span class="hsad-zh">互動。</span>
-        </h3>
+        <span class="hs7-tap-copy">
 
-        <p>
+          <svg viewBox="0 0 60 32"
+               aria-hidden="true">
+            <path d="M4 16H16L22 5L30 27L38 10L44 16H56"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
 
-          <span class="hsad-en">
-            Follow visual and LED light feedback.
-          </span>
+          <strong>
+            <span class="hsad-en">Tap</span>
+            <span class="hsad-zh">輕觸</span>
+          </strong>
 
-          <span class="hsad-zh">
-            感受畫面與 LED 燈光回饋。
-          </span>
+          <small>
+            <span class="hsad-en">TO ILLUMINATE</span>
+            <span class="hsad-zh">點亮光芒</span>
+          </small>
 
-        </p>
+        </span>
 
-      </article>
+      </button>
+
+      <div class="hs7-dots" aria-hidden="true">
+        <i class="active"></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+
+      <p class="hs7-caption">
+        <span class="hsad-en">
+          Interactive concept · No drum connection required
+        </span>
+        <span class="hsad-zh">
+          互動概念展示 · 無需連接智能鼓
+        </span>
+      </p>
+
+      <span class="hs7-status" role="status"></span>
 
     </div>
 
   </div>
+</div>
+
+<!-- End HeartSync — Touch the Light -->
 
 
   <!-- 04. Personalised Learning -->
