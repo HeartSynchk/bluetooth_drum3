@@ -9382,3 +9382,311 @@ body:has(
 }
 
 
+
+/* ===== HeartSync 3.0 Touch the Light ===== */
+
+#home.hs-brand-ad #hs-light {
+  --hs7-tone: #B6A1DF;
+  padding: clamp(76px, 11vw, 148px) 28px;
+  background: #FCFAFB;
+  overflow: hidden;
+}
+
+#home #hs-light[data-tone="1"] {
+  --hs7-tone: #E6A1B3;
+}
+
+#home #hs-light[data-tone="2"] {
+  --hs7-tone: #89BBD9;
+}
+
+#home #hs-light[data-tone="3"] {
+  --hs7-tone: #D8B56C;
+}
+
+#home #hs-light[data-tone="4"] {
+  --hs7-tone: #72B7B2;
+}
+
+
+/* ===== Editorial Layout ===== */
+
+#home #hs-light .hs7-layout {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+}
+
+#home.hs-brand-ad #hs-light .hs7-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: #6250B4;
+  margin-bottom: 20px;
+}
+
+#home.hs-brand-ad #hs-light .hs7-title {
+  font-size: clamp(44px, 5.8vw, 80px);
+  font-weight: 660;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  color: #292648;
+}
+
+body:has(#language-select option[value="zh"]:checked)
+#home.hs-brand-ad #hs-light .hs7-title {
+  font-size: clamp(38px, 5vw, 70px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+#home.hs-brand-ad #hs-light .hs7-description {
+  max-width: 440px;
+  margin-top: 22px;
+  color: #615E78;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+#home.hs-brand-ad #hs-light .hs7-steps {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #6250B4;
+}
+
+#home #hs-light .hs7-link {
+  display: inline-flex;
+  gap: 7px;
+  margin-top: 24px;
+  color: #6250B4;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+#home #hs-light .hs7-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== Interactive Light ===== */
+
+#home #hs-light .hs7-demo {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+#home.hs-brand-ad #hs7-tap {
+  appearance: none;
+  position: relative;
+  display: block;
+
+  width: min(100%, 460px);
+
+  margin: 0 auto;
+  padding: 0;
+
+  border: 0;
+  border-radius: 24px;
+
+  background: transparent;
+  box-shadow: none;
+
+  color: var(--hs7-tone);
+  font: inherit;
+  min-height: 0;
+
+  cursor: pointer;
+  transition: color .4s ease;
+}
+
+#home #hs7-tap:disabled {
+  cursor: default;
+}
+
+#home #hs7-tap > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#home #hs7-tap .hs7-tap-copy {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 54%;
+
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+
+  pointer-events: none;
+}
+
+#home #hs7-tap .hs7-tap-copy svg {
+  width: 52px;
+  height: auto;
+}
+
+#home #hs7-tap strong {
+  color: #292648;
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.2;
+}
+
+#home #hs7-tap small {
+  color: #615E78;
+  font-size: 10px;
+  letter-spacing: .10em;
+}
+
+#home #hs7-tap:focus-visible,
+#home #hs-light .hs7-link:focus-visible {
+  outline: 2px solid #6250B4;
+  outline-offset: 5px;
+}
+
+
+/* ===== Gentle Light Ripple ===== */
+
+#home #hs-light .hs7-ripple {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#home #hs7-tap.hs7-lit .hs7-ripple {
+  animation: hs7-wave 1.25s ease-out both;
+}
+
+@keyframes hs7-wave {
+
+  from {
+    transform: scale(1);
+    opacity: .65;
+  }
+
+  to {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+
+}
+
+
+/* ===== Starlight Palette ===== */
+
+#home #hs-light .hs7-dots {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  margin: 0 auto 18px;
+}
+
+#home #hs-light .hs7-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #B6A1DF;
+}
+
+#home #hs-light .hs7-dots i:nth-child(2) {
+  background: #E6A1B3;
+}
+
+#home #hs-light .hs7-dots i:nth-child(3) {
+  background: #89BBD9;
+}
+
+#home #hs-light .hs7-dots i:nth-child(4) {
+  background: #D8B56C;
+}
+
+#home #hs-light .hs7-dots i:nth-child(5) {
+  background: #72B7B2;
+}
+
+#home #hs-light .hs7-dots .active {
+  outline: 1px solid #6250B4;
+  outline-offset: 3px;
+}
+
+#home.hs-brand-ad #hs-light .hs7-caption {
+  font-size: 11px;
+  color: #726B83;
+}
+
+#home #hs-light .hs7-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 740px) {
+
+  #home.hs-brand-ad #hs-light {
+    padding: 72px 22px;
+  }
+
+  #home #hs-light .hs7-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  #home.hs-brand-ad #hs-light .hs7-description {
+    margin: 20px auto 0;
+    font-size: 16px;
+  }
+
+  #home.hs-brand-ad #hs7-tap {
+    max-width: 360px;
+  }
+
+}
+
+
+/* ===== Sensory-friendly Motion ===== */
+
+#home:has([data-hsb-motion][aria-pressed="true"])
+#hs7-tap {
+  transition: none !important;
+}
+
+#home:has([data-hsb-motion][aria-pressed="true"])
+#hs7-tap.hs7-lit .hs7-ripple {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #home #hs7-tap {
+    transition: none !important;
+  }
+
+  #home #hs7-tap.hs7-lit .hs7-ripple {
+    animation: none;
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Touch the Light ===== */
