@@ -3290,33 +3290,71 @@ style="
     </article>
 
 
-    <!-- Learning Journey -->
+    
+<!-- Learning Journey -->
 
-    <article class="hs-parent-card hs-parent-journey">
+<article class="hs-parent-card hs-parent-journey">
 
-      <div class="hs-parent-card-top">
+  <div class="hs-parent-icon" aria-hidden="true">
+    ⭐
+  </div>
 
-        <div class="hs-parent-icon" aria-hidden="true">
-          ⭐
-        </div>
+  <h3 data-i18n="parentsJourneyTitle">
+    Learning Journey
+  </h3>
 
-        <span class="hs-parent-badge"
-              data-i18n="parentsComing">
-          Coming Soon
-        </span>
+  <p data-i18n="parentsJourneyDesc">
+    Discover your child's learning experiences
+    and celebrate their growth.
+  </p>
 
-      </div>
+  <div id="hs-journey-summary"
+       class="hs-journey-stats">
 
-      <h3 data-i18n="parentsJourneyTitle">
-        Learning Journey
-      </h3>
+    <div>
+      <strong id="hs-journey-words">0</strong>
+      <span id="hs-journey-words-label">
+        Words practised
+      </span>
+    </div>
 
-      <p data-i18n="parentsJourneyDesc">
-        Discover your child's learning experiences
-        and celebrate their growth.
-      </p>
+    <div>
+      <strong id="hs-journey-practices">0</strong>
+      <span id="hs-journey-practices-label">
+        Tap practices
+      </span>
+    </div>
 
-    </article>
+    <div>
+      <strong id="hs-journey-worlds">0</strong>
+      <span id="hs-journey-worlds-label">
+        Worlds explored
+      </span>
+    </div>
+
+  </div>
+
+  <details id="hs-journey-details">
+
+    <summary id="hs-journey-open">
+      View learning history
+    </summary>
+
+    <div id="hs-journey-list"></div>
+
+    <button id="hs-journey-clear"
+            type="button">
+      Clear learning history
+    </button>
+
+  </details>
+
+  <p id="hs-journey-notice"
+     role="status"
+     aria-live="polite">
+  </p>
+
+</article>
 
   </div>
 <!-- ===== HeartSync Create Learning Word ===== -->
