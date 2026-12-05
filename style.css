@@ -8809,3 +8809,148 @@ label[for="drum-brightness"] {
 }
 
 /* ===== End HeartSync Live Sensory Setup Final ===== */
+
+
+/* ===== HeartSync Learning Journey V1 ===== */
+
+#parents .hs-parent-journey {
+  background: #FFFFFF;
+  border-color: #E5E0ED;
+  color: #292648;
+}
+
+
+/* ===== Learning Overview ===== */
+
+#parents .hs-journey-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  width: 100%;
+
+  margin: 24px 0 16px;
+}
+
+#parents .hs-journey-stats > div {
+  background: #F5F2FA;
+  padding: 16px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+#parents .hs-journey-stats strong {
+  display: block;
+
+  font-size: clamp(24px, 4vw, 36px);
+
+  color: #6250B4;
+  font-variant-numeric: tabular-nums;
+}
+
+#parents .hs-journey-stats span {
+  display: block;
+
+  font-size: 13px;
+  color: #615E78;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ===== Learning History ===== */
+
+#parents #hs-journey-details {
+  width: 100%;
+}
+
+#parents #hs-journey-open {
+  cursor: pointer;
+
+  padding: 14px 0;
+
+  color: #6250B4;
+  font-weight: 650;
+}
+
+#parents #hs-journey-list {
+  color: #615E78;
+  font-size: 14px;
+}
+
+#parents .hs-journey-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding: 14px 0;
+
+  border-top: 1px solid #E5E0ED;
+}
+
+#parents .hs-journey-row strong {
+  display: block;
+
+  color: #292648;
+
+  overflow-wrap: anywhere;
+}
+
+#parents .hs-journey-row small {
+  display: block;
+
+  color: #615E78;
+  margin-top: 4px;
+}
+
+#parents .hs-journey-row > span {
+  color: #6250B4;
+  white-space: nowrap;
+}
+
+
+/* ===== Clear Learning History ===== */
+
+#parents #hs-journey-clear {
+  width: auto;
+  min-height: 44px;
+
+  margin: 20px 0 0;
+  padding: 10px 16px;
+
+  background: #F5F2FA;
+  color: #6250B4;
+
+  font-size: 13px;
+}
+
+#parents #hs-journey-notice {
+  margin: 18px 0 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: #615E78;
+}
+
+#parents #hs-journey-open:focus-visible {
+  outline: 3px solid #8971CD;
+  outline-offset: 3px;
+}
+
+
+/* ===== Mobile ===== */
+
+@media (max-width: 520px) {
+
+  #parents .hs-journey-stats {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ===== End HeartSync Learning Journey V1 ===== */
