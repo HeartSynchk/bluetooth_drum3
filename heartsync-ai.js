@@ -1001,7 +1001,8 @@ TimeoutError:[
   "AI 請求已逾時，請稍後再試。"
 ]
       };
-   errors[err.message] || errors[err.name] || ["Could not generate a report. No report was produced.","未能生成報告，沒有產生任何報告。"];
+
+const msg = errors[err.message] || errors[err.name] || ["Could not generate a report. No report was produced.","未能生成報告，沒有產生任何報告。"];
       say(msg[0], msg[1], true);
     } finally {
       busy = false; code.value = ""; consent.checked = false; render();
