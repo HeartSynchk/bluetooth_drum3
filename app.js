@@ -6811,6 +6811,266 @@ function renderStudio(rows) {
   );
 
 }
+  
+// ===== HeartSync Learning Timeline =====
+
+const timelineLimit = 300;
+
+
+function collectEvents(rows) {
+
+  const events = [];
+
+  rows.forEach(row => {
+
+    if (row.recent === undefined) return;
+
+    if (
+      !Array.isArray(row.recent) ||
+      row.recent.length > row.count ||
+      !row.recent.every(at =>
+        typeof at === "string" &&
+        Number.isFinite(Date.parse(at))
+      )
+    ) {
+      throw new Error("Invalid detailed history");
+    }
+
+    row.recent.forEach(at => {
+      events.push({ row, at });
+    });
+
+  });
+
+  return events.sort(
+    (a, b) => Date.parse(b.at) - Date.parse(a.at)
+  );
+
+}
+
+
+function keepRecentEvents(rows) {
+
+  const recent =
+    collectEvents(rows).slice(0, timelineLimit);
+
+  rows.forEach(row => delete row.recent);
+
+  recent.forEach(({ row, at }) => {
+
+    (row.recent ??= []).push(at);
+
+  });
+
+}
+
+
+function localDay(date) {
+
+  return [
+
+    date.getFullYear(),
+    date.getMonth() + 1,
+    date.getDate()
+
+  ].join("-");
+
+}
+
+
+function renderTimeline(rows) {
+
+  const chart = $("hs16-chart");
+  const history = $("hs16-list");
+
+  if (!chart || !history) return;
+
+  chart.replaceChildren();
+  history.replaceChildren();
+
+  try {
+
+    if (!Array.isArray(rows)) {
+      throw new Error("History unavailable");
+    }
+
+    const events = collectEvents(rows);
+
+    const locale =
+      zh() ? "zh-HK" : "en-GB";
+
+    const now = new Date();
+
+
+    // ===== Last seven calendar days =====
+
+    const days = Array.from(
+      { length: 7 },
+      (_, i) => {
+
+        const date = new Date(now);
+
+        date.setDate(
+          now.getDate() - (6 - i)
+        );
+
+        return {
+          date,
+          key: localDay(date),
+          count: 0
+        };
+
+      }
+    );
+
+    const byDay = new Map(
+      days.map(day => [day.key, day])
+    );
+
+    events.forEach(({ at }) => {
+
+      const day = byDay.get(
+        localDay(new Date(at))
+      );
+
+      if (day) day.count++;
+
+    });
+
+    const peak = Math.max(
+      1, ...days.map(d => d.count)
+    );
+
+
+    // ===== Render chart =====
+
+    days.forEach(day => {
+
+      const item = document.createElement("div");
+      item.className = "hs16-day";
+
+      const count = document.createElement("strong");
+      count.textContent = day.count;
+
+      const track = document.createElement("div");
+      track.className = "hs16-track";
+
+      track.setAttribute("aria-hidden", "true");
+
+      const fill = document.createElement("div");
+      fill.className = "hs16-fill";
+
+      fill.style.height =
+        `${100 * day.count / peak}%`;
+
+      const label = document.createElement("span");
+
+      label.textContent = day.date.toLocaleDateString(
+
+        locale,
+
+        {
+          month: "numeric",
+          day: "numeric"
+        }
+
+      );
+
+      track.append(fill);
+
+      item.append(count, track, label);
+
+      chart.append(item);
+
+    });
+
+
+    const total = days.reduce(
+      (n, d) => n + d.count, 0
+    );
+
+    set("hs16-status", text(
+
+      `${total} retained records in the last 7 days`,
+
+      `最近 7 天保留了 ${total} 次詳細練習記錄`
+
+    ));
+
+
+    // ===== Recent completed activities =====
+
+    if (!events.length) {
+
+      history.textContent = text(
+
+        "No detailed practice recorded yet.",
+
+        "暫未有逐次練習記錄。"
+
+      );
+
+    }
+
+    events.slice(0, 20).forEach(({ row, at }) => {
+
+      const item = document.createElement("div");
+      item.className = "hs16-item";
+
+      const title = document.createElement("strong");
+
+      title.textContent = row.word;
+
+      const sub = document.createElement("small");
+
+      sub.textContent =
+
+        worlds[row.world][zh() ? 1 : 0] + " · " +
+
+        (row.kind === "music"
+
+          ? text("Music practice", "音樂練習")
+
+          : text("Word practice", "單詞練習")) +
+
+        " · " +
+
+        new Date(at).toLocaleString(locale, {
+
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+
+        });
+
+      item.append(title, sub);
+
+      history.append(item);
+
+    });
+
+
+  } catch (error) {
+
+    chart.replaceChildren();
+    history.replaceChildren();
+
+    set("hs16-status", text(
+
+      "Detailed history is unavailable.",
+
+      "暫時無法讀取逐次練習記錄。"
+
+    ));
+
+  }
+
+}
+
+// ===== End HeartSync Learning Timeline =====
+
   // ===== 顯示家長學習記錄 =====
 
   function render() {
@@ -6846,6 +7106,7 @@ function renderStudio(rows) {
 
       const rows = read();
 renderStudio(rows);
+renderTimeline(rows);
       const wordRows = rows.filter(
         r => r.kind === "word"
       );
@@ -6942,6 +7203,7 @@ renderStudio(rows);
 
     } catch (error) {
 renderStudio(null);
+renderTimeline(null);
       ["words", "practices", "worlds"].forEach(
         id => set("hs-journey-" + id, "—")
       );
@@ -6982,9 +7244,11 @@ renderStudio(null);
 
       if (!valid(record)) return;
 
-      const rows = read();
+const rows = read();
 
-      const existing = rows.find(
+collectEvents(rows);
+
+const existing = rows.find(
         r =>
           r.word.toLowerCase() ===
             word.toLowerCase() &&
@@ -6992,16 +7256,23 @@ renderStudio(null);
           r.kind === kind
       );
 
-      if (existing) {
 
-        existing.count++;
-        existing.last = record.last;
+if (existing) {
 
-      } else {
+  existing.count++;
+  existing.last = record.last;
 
-        rows.push(record);
+  (existing.recent ??= []).push(record.last);
 
-      }
+} else {
+
+  record.recent = [record.last];
+
+  rows.push(record);
+
+}
+
+keepRecentEvents(rows);
 
       localStorage.setItem(
         key,
@@ -7065,6 +7336,14 @@ renderStudio(null);
     "toggle",
     render
   );
+  
+window.addEventListener("hashchange", () => {
+
+  if (location.hash === "#parents") {
+    render();
+  }
+
+});
 
   window.addEventListener("storage", event => {
 
