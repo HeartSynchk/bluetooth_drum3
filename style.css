@@ -10961,3 +10961,284 @@ body:has(#play:not([hidden]))
 }
 
 /* ===== End HeartSync 3.0 Global Footer ===== */
+
+/* ===== HeartSync 3.0 Final Design Polish ===== */
+
+
+/* ===== Editorial Spacing ===== */
+
+#home.hs-brand-ad
+:is(#hs-light, #hs-rhythm, #hs10-home) {
+
+  padding-block: clamp(64px, 8vw, 116px);
+
+}
+
+#home.hs-brand-ad .hsad-learn,
+#home.hs-brand-ad #hs9-stars .hsad-star-content {
+
+  padding-block: clamp(64px, 8vw, 116px);
+
+}
+
+#home.hs-brand-ad .hsad-learn {
+
+  max-width: 1180px;
+  gap: clamp(26px, 5vw, 64px);
+
+}
+
+#home.hs-brand-ad .hsad-end {
+
+  padding: clamp(60px, 7vw, 96px) 22px;
+
+}
+
+
+/* ===== Refined Starlight Spectrum ===== */
+
+#home.hs-brand-ad #hs-rhythm {
+
+  background: radial-gradient(
+    ellipse at center,
+    #F0EAF8,
+    #FCFAFB 76%
+  );
+
+}
+
+#home.hs-brand-ad .hsad-learn-wrap {
+
+  background: linear-gradient(
+    180deg,
+    #FCFAFB,
+    #F3EFF9 48%,
+    #FCFAFB
+  );
+
+}
+
+#about.hs-about-ad .hsa-hero {
+
+  background:
+
+    radial-gradient(
+      ellipse at 34% 34%,
+      #F6D6D54D,
+      transparent 47%
+    ),
+
+    radial-gradient(
+      ellipse at 66% 38%,
+      #C4DAF759,
+      transparent 50%
+    ),
+
+    radial-gradient(
+      ellipse at 50% 72%,
+      #D8CCF74D,
+      transparent 56%
+    ),
+
+    #FCFAFB;
+
+}
+
+#about.hs-about-ad .hsa-friends-wrap {
+
+  background: linear-gradient(
+    180deg,
+    #FCFAFB,
+    #F0EDF8 50%,
+    #FCFAFB
+  );
+
+}
+
+
+/* ===== About Us: Editorial Rhythm ===== */
+
+#about.hs-about-ad .hsa-section {
+
+  padding-block: clamp(56px, 7vw, 100px);
+
+}
+
+#about.hs-about-ad
+:is(#hs9-story, #hs10-trust, #hs11-research) {
+
+  max-width: 1000px;
+
+}
+
+#about.hs-about-ad
+:is(#hs10-trust, #hs11-research) {
+
+  border-top: 1px solid #E5E0ED;
+
+}
+
+
+/* ===== Refined Typography ===== */
+
+#home.hs-brand-ad
+:is(
+  .hs7-title,
+  #hs8-title,
+  .hsad-learn h2,
+  #hs9-stars h2,
+  #hs10-home h2,
+  .hsad-end h2
+),
+
+#about.hs-about-ad .hsa-section h2 {
+
+  text-wrap: balance;
+  overflow-wrap: break-word;
+
+}
+
+
+/* ===== Traditional Chinese ===== */
+
+html[lang="zh-Hant"]
+#home.hs-brand-ad
+:is(
+  .hs7-title,
+  #hs8-title,
+  .hsad-learn h2,
+  #hs9-stars h2,
+  #hs10-home h2,
+  .hsad-end h2
+),
+
+html[lang="zh-Hant"]
+#about.hs-about-ad .hsa-section h2 {
+
+  letter-spacing: -.015em;
+  line-height: 1.25;
+
+}
+
+
+/* ===== Refined Learning World Preview ===== */
+
+#home .hsad-screen {
+
+  box-shadow:
+    0 12px 36px rgba(41,38,72,.06);
+
+  border-radius: 18px;
+
+}
+
+
+/* ===== Subtle Scroll Reveal ===== */
+
+@keyframes hs13-arrive {
+
+  from {
+    opacity: .72;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@supports (animation-timeline: view()) {
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    #home.hs4-motion-active
+    :is(
+      .hs7-copy,
+      #hs8-title,
+      .hs9-copy,
+      #hs10-home-title
+    ) {
+
+      animation: hs13-arrive linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+
+    }
+
+  }
+
+}
+
+
+/* ===== Respect Manual Motion Preference ===== */
+
+#home:has(
+  [data-hsb-motion][aria-pressed="true"]
+)
+
+:is(
+  .hs7-copy,
+  #hs8-title,
+  .hs9-copy,
+  #hs10-home-title
+) {
+
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+
+}
+
+
+/* ===== Mobile Refinement ===== */
+
+@media (max-width: 740px) {
+
+  #home.hs-brand-ad
+  :is(
+    #hs-light,
+    #hs-rhythm,
+    #hs10-home,
+    .hsad-learn,
+    .hsad-end
+  ) {
+
+    padding-block: 64px;
+
+  }
+
+  #home.hs-brand-ad
+  #hs9-stars .hsad-star-content {
+
+    padding-block: 64px;
+
+  }
+
+  #about.hs-about-ad .hsa-section {
+
+    padding: 56px 22px;
+
+  }
+
+  #home.hs-brand-ad .hsad-learn {
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 28px;
+    text-align: center;
+
+  }
+
+  #home .hsad-learn .hsad-settingline,
+  #home .hsad-learn .hsad-actions {
+
+    justify-content: center;
+
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Final Design Polish ===== */
