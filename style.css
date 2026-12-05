@@ -11712,3 +11712,183 @@ html[lang="zh-Hant"] #parents .hs15-zh {
 }
 
 /* ===== End HeartSync 3.0 Learning History Privacy ===== */
+
+/* ===== HeartSync Parent Authentication (Pilot) ===== */
+
+#heartsync-login #hs17b-auth {
+
+  box-sizing: border-box;
+  background: #FCFAFB;
+  border: 1px solid #E5E0ED;
+  border-radius: 20px;
+
+  padding: 22px;
+  margin: 20px 0;
+
+  text-align: left;
+  color: #292648;
+
+}
+
+
+/* ===== Visibility & Language ===== */
+
+#hs17b-auth [hidden] {
+  display: none !important;
+}
+
+#hs17b-auth .hs17b-zh {
+  display: none;
+}
+
+html[lang="zh-Hant"] #hs17b-auth .hs17b-en {
+  display: none;
+}
+
+html[lang="zh-Hant"] #hs17b-auth .hs17b-zh {
+  display: inline;
+}
+
+
+/* ===== Typography ===== */
+
+#hs17b-auth .hs17b-kicker {
+
+  margin: 0 0 12px;
+  color: #6250B4;
+  font-size: 11px;
+  letter-spacing: .08em;
+  font-weight: 700;
+
+}
+
+#hs17b-auth h3 {
+
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #292648;
+
+}
+
+#hs17b-auth .hs17b-note,
+#hs17b-status {
+
+  color: #615E78;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+}
+
+
+/* ===== Input Fields ===== */
+
+#hs17b-auth label {
+
+  display: block;
+  margin: 18px 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+
+}
+
+#hs17b-auth input {
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 12px;
+  border: 1px solid #D8CDE9;
+  border-radius: 10px;
+
+  background: #FFFFFF;
+  color: #292648;
+
+  font: inherit;
+  font-size: 16px;
+
+}
+
+#hs17b-code {
+
+  text-align: center;
+  letter-spacing: .2em;
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+/* ===== Buttons ===== */
+
+#hs17b-auth button {
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+
+  margin: 12px 0 0;
+  padding: 10px 12px;
+
+  background: #6250B4;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 12px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+
+}
+
+#hs17b-auth button.hs17b-secondary {
+
+  background: #F0EBF8;
+  color: #6250B4;
+
+}
+
+#hs17b-auth button:disabled {
+
+  opacity: .55;
+  cursor: not-allowed;
+
+}
+
+#hs17b-auth :is(input, button):focus-visible {
+
+  outline: 2px solid #6250B4;
+  outline-offset: 3px;
+
+}
+
+
+/* ===== Status ===== */
+
+#hs17b-status {
+
+  min-height: 2.5em;
+  margin: 12px 0 0;
+
+}
+
+#hs17b-status[data-error="true"] {
+
+  color: #A03B4D;
+
+}
+
+
+/* ===== Mobile ===== */
+
+@media (max-width: 420px) {
+
+  #heartsync-login #hs17b-auth {
+    padding: 16px;
+  }
+
+}
+
+/* ===== End HeartSync Parent Authentication ===== */
