@@ -231,6 +231,75 @@
       <div class="hsa-pane"><h4><span class="hs15-en">Learning observations</span><span class="hs15-zh">學習觀察</span></h4><p class="hsa-result-text" id="hsa-observation"></p></div>
       <div class="hsa-pane"><h4><span class="hs15-en">What to try next</span><span class="hs15-zh">下一步學習建議</span></h4><p class="hsa-result-text" id="hsa-next"></p></div>
       <div class="hsa-pane"><h4><span class="hs15-en">Learn together</span><span class="hs15-zh">親子共學建議</span></h4><p class="hsa-result-text" id="hsa-together"></p></div>
+      
+<details class="hsa-pane">
+
+  <summary style="cursor:pointer;
+                  color:#6250B4;
+                  font-weight:600">
+
+    <span class="hs15-en">
+      Research &amp; Design
+    </span>
+
+    <span class="hs15-zh">
+      教育研究與設計依據
+    </span>
+
+  </summary>
+
+  <p>
+    <span class="hs15-en">
+      These sources inform our activity design.
+      They do not validate HeartSync or the
+      individual AI report.
+    </span>
+
+    <span class="hs15-zh">
+      以下資料為活動設計參考，
+      並不代表 HeartSync 或個別 AI
+      報告的成效已獲驗證。
+    </span>
+  </p>
+
+  <p>
+    <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/21"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:#6250B4">
+
+      IES (2016; revised 2019) —
+      Foundational Reading Skills
+
+    </a>
+  </p>
+
+  <p>
+    <a href="https://doi.org/10.3389/fpsyg.2015.01777"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:#6250B4">
+
+      Gordon et al. (2015) —
+      Music Training and Literacy
+
+    </a>
+  </p>
+
+  <p>
+    <span class="hs15-en">
+      Music training evidence is limited;
+      practice counts cannot measure
+      literacy improvement.
+    </span>
+
+    <span class="hs15-zh">
+      音樂訓練的成效證據有限；
+      完成練習次數不能衡量閱讀能力的進步。
+    </span>
+  </p>
+
+</details>
     </div>
     <p class="hsa-trust"><span class="hs15-en">AI may make mistakes. This is educational demonstration, not diagnosis or assessment. No names, emails, audio, individual words or stored learning history are sent by this feature. HeartSync does not save these reports. Requests are sent through OpenRouter to its selected provider; technical metadata and applicable retention policies may apply.</span><span class="hs15-zh">AI 可能出錯。此功能僅供教育展示，不作診斷或能力評估。此功能不傳送姓名、電郵、語音、個別單詞或過往學習記錄。HeartSync 不儲存本報告。請求經 OpenRouter 及其選用的模型服務商處理；技術記錄及服務商資料保留政策仍可能適用。</span></p>`;
   document.getElementById("hs18-intelligence")?.remove(); // Replace optional static preview.
@@ -746,6 +815,35 @@ if (s.themeCounts) {
 
   ));
 
+  
+// ===== Research References =====
+
+add("h2", tr(
+  "Research & Design",
+  "教育研究與設計依據"
+));
+
+add("p",
+  "IES (2016; revised 2019) — " +
+  "Foundational Reading Skills\n" +
+  "https://ies.ed.gov/ncee/wwc/PracticeGuide/21"
+);
+
+add("p",
+  "Gordon et al. (2015) — " +
+  "Music Training and Literacy\n" +
+  "https://doi.org/10.3389/fpsyg.2015.01777"
+);
+
+add("small", tr(
+
+  "These references inform activity design, not validation of HeartSync or this individual AI report.",
+
+  "以上資料為活動設計參考，並不代表 HeartSync 或本次個別 AI 報告的成效已獲驗證。"
+
+));
+
+// ===== End Research References =====
   add("p", "Music Lights Brighter Tomorrows.");
 
   win.focus();
