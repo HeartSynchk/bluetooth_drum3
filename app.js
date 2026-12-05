@@ -7536,4 +7536,208 @@ createBtn.disabled = false;
 
 // ===== End HeartSync 3.0 Trust Navigation =====
 
+// ===== HeartSync 3.0 Global Footer =====
+
+(() => {
+
+  const footer =
+    document.getElementById("hs12-footer");
+
+  const language =
+    document.getElementById("language-select");
+
+  if (!footer) return;
+
+  let pending = null;
+
+
+  function reveal(item) {
+
+    if (!item.target) return;
+
+    requestAnimationFrame(() => {
+
+      if (location.hash !== "#" + item.page) return;
+
+      const page =
+        document.getElementById(item.page);
+
+      if (!page || page.hidden) return;
+
+      const target =
+
+        page.querySelector(item.target) ||
+
+        (item.page === "about" &&
+         page.querySelector("#hs10-trust"));
+
+      if (!target) return;
+
+
+      const header =
+        document.querySelector("body > header");
+
+      const position = header
+
+        ? getComputedStyle(header).position
+
+        : "";
+
+      const offset =
+
+        header &&
+        ["sticky", "fixed"].includes(position)
+
+          ? header.getBoundingClientRect().height
+
+          : 0;
+
+
+      target.setAttribute("tabindex", "-1");
+
+      target.focus({
+        preventScroll: true
+      });
+
+      window.scrollTo({
+
+        top: Math.max(
+
+          0,
+
+          scrollY +
+          target.getBoundingClientRect().top -
+          offset - 20
+
+        ),
+
+        behavior: "instant"
+
+      });
+
+    });
+
+  }
+
+
+  window.addEventListener("hashchange", () => {
+
+    const item = pending;
+
+    pending = null;
+
+    if (
+      item &&
+      location.hash === "#" + item.page
+    ) {
+      reveal(item);
+    }
+
+  });
+
+
+  footer.querySelectorAll(
+    "a[data-hs12-page]"
+  ).forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
+
+      if (
+        typeof window.heartSyncNavigate
+        !== "function"
+      ) return;
+
+      event.preventDefault();
+
+      const item = {
+
+        page: link.dataset.hs12Page,
+
+        target: link.dataset.hs12Target
+
+      };
+
+      const samePage =
+        location.hash === "#" + item.page;
+
+      pending = samePage ? null : item;
+
+      window.heartSyncNavigate(item.page);
+
+      if (samePage) reveal(item);
+
+    });
+
+  });
+
+
+  // Use the existing bilingual system.
+
+  const buttons =
+    footer.querySelectorAll("[data-hs12-lang]");
+
+
+  function syncLanguage() {
+
+    buttons.forEach(button => {
+
+      button.setAttribute(
+
+        "aria-pressed",
+
+        String(
+          button.dataset.hs12Lang ===
+          language?.value
+        )
+
+      );
+
+    });
+
+  }
+
+
+  buttons.forEach(button => {
+
+    button.disabled = !language;
+
+    button.addEventListener("click", () => {
+
+      if (!language) return;
+
+      language.value =
+        button.dataset.hs12Lang;
+
+      language.dispatchEvent(
+
+        new Event("change", {
+          bubbles: true
+        })
+
+      );
+
+    });
+
+  });
+
+
+  language?.addEventListener(
+    "change",
+    syncLanguage
+  );
+
+  syncLanguage();
+
+})();
+
+// ===== End HeartSync 3.0 Global Footer =====
+
 
