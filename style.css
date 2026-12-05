@@ -8088,27 +8088,36 @@ html[lang="zh-Hant"] #play .hsp-intro h2 {
 /* ===== End HeartSync Play Entrance A+D ===== */
 
 
-/* ===== HeartSync Sensory Settings A+D ===== */
 
-body:has(
-  #play:not([hidden])
-  #sensory-settings:not([hidden])
-) {
-  background: #FCFAFB !important;
-}
+/* ===== HeartSync Live Sensory Setup Final ===== */
 
-#play #sensory-settings {
+/* ===== Shared Setup Design ===== */
 
-  max-width: 1120px;
-  margin: 0 auto 30px !important;
-  padding: 45px 30px !important;
+#play[id] #sensory-settings[id],
+#play[id] #drum-connection[id] {
 
-  background: #FCFAFB !important;
+  --setup-bg: #F4F2F8;
+  --setup-panel: #FFFFFF;
+  --setup-border: #DED9E8;
+  --setup-accent: #6250B4;
+  --setup-selected: #EFEBF6;
+  --setup-ink: #292648;
+  --setup-muted: #615E78;
 
-  border: 1px solid #E5E0ED;
-  border-radius: 24px !important;
+  width: 100% !important;
+  max-width: 960px !important;
 
-  color: #292648;
+  margin: 0 auto 24px !important;
+  padding: 28px 30px !important;
+
+  background: var(--setup-bg) !important;
+  color: var(--setup-ink) !important;
+
+  border: 1px solid var(--setup-border) !important;
+  border-radius: 20px !important;
+
+  box-shadow: none !important;
+  box-sizing: border-box;
 
   font-family:
     -apple-system,
@@ -8118,205 +8127,254 @@ body:has(
     "PingFang TC",
     sans-serif;
 
+  color-scheme: light;
+
 }
 
-#play #sensory-settings[hidden] {
-  display: none !important;
+
+/* ===== Gentle / Colourful Live Switch ===== */
+
+#play[id] #sensory-settings[id]:has(
+  input[name="visual-mode"][value="colourful"]:checked
+),
+
+#play[id].hs-colourful #drum-connection[id] {
+
+  --setup-bg: linear-gradient(
+    125deg,
+    #FADCE8 0%,
+    #E5D9F8 48%,
+    #D3E4FC 100%
+  );
+
+  --setup-panel: #FFF9FD;
+  --setup-border: #CEBCE9;
+  --setup-accent: #92468F;
+  --setup-selected: #F1DDF1;
+
+  background: var(--setup-bg) !important;
+
 }
 
-#play #sensory-settings * {
+
+/* ===== General Layout ===== */
+
+#play #sensory-settings *,
+#play #drum-connection * {
+
   box-sizing: border-box;
+
 }
 
+#play[id] #sensory-settings > h2,
+#play[id] #drum-connection > h2 {
 
-/* ===== Main Heading ===== */
+  color: var(--setup-ink) !important;
 
-#play #sensory-settings > h2 {
+  font-size: clamp(28px, 3.5vw, 38px) !important;
+  font-weight: 650 !important;
 
-  color: #292648 !important;
-
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 700;
+  line-height: 1.25 !important;
   letter-spacing: -.025em;
 
-  margin: 8px 0 18px;
+  margin: 8px 0 14px !important;
 
 }
 
-#play #selected-mode-label {
+#play[id] #sensory-settings > p,
+#play[id] #drum-connection > p {
 
-  display: inline-block;
+  color: var(--setup-muted) !important;
 
-  padding: 8px 16px;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
 
-  background: #EEEAF8;
-  color: #51458E !important;
-
-  border-radius: 30px;
-
-  font-size: 14px;
-  font-weight: 600;
-
-}
-
-#play #sensory-settings > p {
-
-  color: #615E78 !important;
-  line-height: 1.6;
+  margin: 10px auto !important;
 
 }
 
 
-/* ===== Settings Layout ===== */
+/* ===== Selected Mode Label ===== */
 
-#play #sensory-settings > div {
+#play[id] #selected-mode-label,
+#play[id] #connection-selected-mode {
 
-  max-width: 960px !important;
+  background: transparent !important;
+
+  padding: 4px 10px !important;
+  margin: 6px auto 10px !important;
+
+  color: var(--setup-muted) !important;
+
+  font-size: 13px !important;
+  font-weight: 500 !important;
+
+}
+
+
+/* ===== Sensory Settings Grid ===== */
+
+#play[id] #sensory-settings[id]
+> div:has(input[name="visual-mode"]) {
 
   display: grid !important;
 
   grid-template-columns:
     repeat(2, minmax(0, 1fr));
 
-  align-items: stretch;
+  max-width: 900px !important;
 
-  gap: 20px !important;
-
-  margin: 30px auto !important;
+  gap: 16px !important;
+  margin: 22px auto !important;
 
 }
 
 
-/* ===== Settings Panels ===== */
+/* ===== Unified Settings Panels ===== */
 
-#play #sensory-settings > div > div {
+#play[id] #sensory-settings[id]
+> div > div:nth-child(n) {
 
   min-width: 0;
 
-  background: #F5F2FA !important;
+  background: var(--setup-panel) !important;
 
-  border: 1px solid #E0D9EE;
+  border: 1px solid var(--setup-border) !important;
+  border-radius: 16px !important;
 
-  border-radius: 20px !important;
-  padding: 26px !important;
+  padding: 22px !important;
 
-}
-
-#play #sensory-settings
-> div > div:nth-child(2) {
-
-  background: #F0F3FC !important;
-
-  border-color: #DAE2F2;
+  box-shadow: none !important;
 
 }
 
-#play #sensory-settings
-> div > div:nth-child(3) {
+
+/* Sound Effects Panel */
+
+#play[id] #sensory-settings[id]
+> div > div:has(#sensory-sound) {
 
   grid-column: 1 / -1;
 
-}
-
-#play #sensory-settings h3 {
-
-  color: #292648 !important;
-
-  font-size: 23px;
-  font-weight: 650;
-
-  margin: 0 0 12px;
-
-}
-
-#play #sensory-settings > div p {
-
-  color: #615E78 !important;
-
-  font-size: 15px;
-
-  line-height: 1.65;
+  padding: 10px 22px !important;
 
 }
 
 
-/* ===== Radio & Checkbox Options ===== */
+/* ===== Settings Typography ===== */
 
-#play #sensory-settings
+#play[id] #sensory-settings h3 {
+
+  font-size: 20px !important;
+  font-weight: 650 !important;
+
+  color: var(--setup-ink) !important;
+
+  margin: 0 0 8px !important;
+
+}
+
+#play[id] #sensory-settings > div p {
+
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+
+  color: var(--setup-muted) !important;
+
+  margin: 8px 0 !important;
+
+}
+
+
+/* ===== Radio and Checkbox Options ===== */
+
+#play[id] #sensory-settings[id]
 label:has(> input[type="radio"]),
 
-#play #sensory-settings
+#play[id] #sensory-settings[id]
 label:has(> input[type="checkbox"]) {
 
   display: grid !important;
 
   grid-template-columns:
-    auto minmax(0, 1fr);
+    20px minmax(0, 1fr);
 
   align-items: center;
 
-  gap: 12px;
+  min-height: 44px;
 
-  min-height: 48px;
+  gap: 10px !important;
 
-  padding: 13px 15px;
+  margin: 8px 0 !important;
+  padding: 10px 12px !important;
 
-  margin: 12px 0 !important;
+  background: transparent !important;
 
-  background: #FFFFFF;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
 
-  border: 2px solid #E0D9EE;
+  color: var(--setup-ink) !important;
 
-  border-radius: 13px;
-
-  font-size: 16px;
-  font-weight: 500;
-
-  color: #292648;
+  font-size: 15px !important;
 
   cursor: pointer;
 
 }
 
-#play #sensory-settings
+
+/* Selected Option */
+
+#play[id] #sensory-settings[id]
 label:has(> input:checked) {
 
-  border-color: #8971CD;
+  background: var(--setup-selected) !important;
+
+  border-color: var(--setup-accent) !important;
 
 }
 
-#play #sensory-settings
+
+/* Native Controls */
+
+#play[id] #sensory-settings[id]
 input[type="radio"],
 
-#play #sensory-settings
+#play[id] #sensory-settings[id]
 input[type="checkbox"] {
 
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
 
   margin: 0;
 
-  accent-color: #6250B4;
+  accent-color: var(--setup-accent) !important;
 
-  cursor: pointer;
+  color-scheme: light;
 
 }
 
 
-/* ===== Gentle Colour Preview ===== */
+/* ===== Screen Colour Samples ===== */
 
-#play #sensory-settings
-label:has(
-  input[name="visual-mode"][value="gentle"]
-)::after {
+#play[id] #sensory-settings
+label:has(input[name="visual-mode"])::after {
 
   content: "";
 
+  display: block;
+
   grid-column: 2;
 
-  height: 16px;
+  height: 10px;
 
   border-radius: 5px;
+
+}
+
+#play[id] #sensory-settings
+label:has(
+  input[name="visual-mode"][value="gentle"]
+)::after {
 
   background: linear-gradient(
     90deg,
@@ -8328,135 +8386,350 @@ label:has(
 
 }
 
-
-/* ===== Colourful Colour Preview ===== */
-
-#play #sensory-settings
+#play[id] #sensory-settings
 label:has(
   input[name="visual-mode"][value="colourful"]
 )::after {
 
-  content: "";
-
-  grid-column: 2;
-
-  height: 16px;
-
-  border-radius: 5px;
-
   background: linear-gradient(
     90deg,
-    #F3A9B6 0% 25%,
-    #EFD078 25% 50%,
-    #94CDBD 50% 75%,
-    #A5B7EE 75% 100%
+    #F29AB8 0% 25%,
+    #F0CD65 25% 50%,
+    #7ECBB4 50% 75%,
+    #91A8ED 75% 100%
   );
 
 }
 
 
-/* ===== Brightness Control ===== */
+/* ===== Independent Drum Light Preview ===== */
 
-#play #sensory-settings
-label[for="drum-brightness"] {
+#play[id] #sensory-settings[id]
+> div > div:has(input[name="drum-light-mode"])::after {
 
-  color: #292648 !important;
+  content: "";
 
-  font-size: 15px;
-  font-weight: 600;
+  display: block;
 
-  margin-top: 22px;
+  width: 100%;
+  height: 18px;
+
+  margin-top: 16px;
+
+  border-radius: 9px;
+
+  background: linear-gradient(
+    90deg,
+    #D8B7CB,
+    #E8D6A4,
+    #B4D0C6,
+    #BAC5E8
+  );
 
 }
 
-#play #drum-brightness {
+#play[id] #sensory-settings[id]
+> div > div:has(
+  input[name="drum-light-mode"][value="colourful"]:checked
+)::after {
+
+  background: linear-gradient(
+    90deg,
+    #EF6A9F,
+    #F4B62F,
+    #32C5C0,
+    #7379E8
+  );
+
+}
+
+
+/* ===== Brightness ===== */
+
+#play[id] #sensory-settings
+label[for="drum-brightness"] {
+
+  display: block;
+
+  margin-top: 18px !important;
+
+  font-size: 14px;
+
+  color: var(--setup-ink) !important;
+
+}
+
+#play[id] #sensory-settings[id]
+#drum-brightness {
 
   width: 100%;
-
   height: 32px;
 
-  accent-color: #6250B4 !important;
+  accent-color: var(--setup-accent) !important;
+
+  color-scheme: light;
 
   cursor: pointer;
 
 }
 
-#play #drum-brightness-value {
+#play[id] #sensory-settings[id]
+#drum-brightness-value {
 
-  color: #51458E !important;
+  color: var(--setup-accent) !important;
 
-  font-size: 22px !important;
-  font-weight: 650;
-
-  margin: 4px 0 0;
-
-}
-
-#play #sensory-settings hr {
-
-  border: 0 !important;
-
-  border-top: 1px solid #E0D9EE !important;
-
-  margin: 18px 0;
+  font-size: 20px !important;
+  font-weight: 650 !important;
 
 }
 
-
-/* ===== Back & Continue ===== */
-
-#play #sensory-back-btn,
-
-#play #sensory-start-btn {
-
-  min-width: 130px;
-  min-height: 48px;
-
-  padding: 14px 28px !important;
+#play[id] #sensory-settings hr {
 
   border: none !important;
-  border-radius: 30px !important;
 
-  font-size: 16px !important;
-  font-weight: 600;
+  border-top: 1px solid
+    var(--setup-border) !important;
 
-}
-
-#play #sensory-back-btn {
-
-  background: #EEEAF8 !important;
-  color: #51458E !important;
+  margin: 12px 0 !important;
 
 }
 
-#play #sensory-start-btn {
 
-  background: #6250B4 !important;
+/* ===== Primary Buttons ===== */
+
+#play[id] #sensory-settings[id]
+#sensory-start-btn,
+
+#play[id] #drum-connection[id]
+#connection-connect-btn {
+
+  min-height: 46px !important;
+
+  padding: 12px 26px !important;
+
+  background: var(--setup-accent) !important;
   color: #FFFFFF !important;
 
-}
+  border: none !important;
+  border-radius: 26px !important;
 
-#play #sensory-start-btn:hover {
+  font-size: 15px !important;
+  font-weight: 650 !important;
 
-  background: #514097 !important;
-
-}
-
-
-/* ===== Colourful Mode ===== */
-
-#play.hs-colourful #sensory-settings {
-
-  background: #FFF1EA !important;
+  cursor: pointer;
 
 }
 
-#play.hs-colourful #sensory-settings
-#sensory-start-btn {
 
-  background: #A8466B !important;
+/* ===== Back Buttons ===== */
 
-  color: #FFFFFF !important;
+#play[id] #sensory-settings
+#sensory-back-btn,
+
+#play[id] #drum-connection
+#connection-back-btn {
+
+  min-height: 44px !important;
+
+  padding: 10px 22px !important;
+
+  background: transparent !important;
+  color: var(--setup-muted) !important;
+
+  border: none !important;
+
+  box-shadow: none !important;
+
+}
+
+
+/* ===== Drum Connection Page ===== */
+
+#play[id] #drum-connection[id] {
+
+  max-width: 900px !important;
+
+  text-align: center;
+
+}
+
+
+/* Compact Drum Icon */
+
+#play[id] #drum-connection
+> div:first-child {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 12px !important;
+
+  background: var(--setup-selected) !important;
+
+  border-radius: 14px !important;
+
+  font-size: 28px !important;
+
+}
+
+
+/* Drum Status Panel */
+
+#play[id] #drum-connection[id]
+> div:has(#drum-connection-status) {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  max-width: 620px !important;
+
+  margin: 20px auto !important;
+  padding: 22px !important;
+
+  background: var(--setup-panel) !important;
+
+  border: 1px solid var(--setup-border) !important;
+  border-radius: 16px !important;
+
+  box-shadow: none !important;
+
+}
+
+
+/* Status Heading */
+
+#play[id] #drum-connection h3 {
+
+  grid-column: 1;
+
+  margin: 0 !important;
+
+  font-size: 20px !important;
+  font-weight: 650;
+
+  text-align: left;
+
+  color: var(--setup-ink) !important;
+
+}
+
+
+/* Preserve Real Bluetooth Status */
+
+#play[id] #drum-connection
+#drum-connection-status {
+
+  grid-column: 2;
+
+  margin: 0 !important;
+  padding: 7px 12px !important;
+
+  background: var(--setup-selected) !important;
+
+  border-radius: 20px !important;
+
+  font-size: 13px !important;
+  font-weight: 650;
+
+}
+
+
+/* Last Drum Hit */
+
+#play[id] #drum-connection
+#drum-last-hit {
+
+  grid-column: 1 / -1;
+
+  margin: 0 !important;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--setup-border);
+
+  text-align: left;
+
+  font-size: 15px !important;
+
+}
+
+#play[id] #drum-connection
+[data-i18n="connectionHelp"] {
+
+  grid-column: 1 / -1;
+
+  margin: 0 !important;
+
+  color: var(--setup-muted) !important;
+
+  text-align: left;
+
+  font-size: 14px !important;
+
+}
+
+
+/* Connect Drum */
+
+#play[id] #drum-connection
+#connection-connect-btn {
+
+  grid-column: 1 / -1;
+
+  width: 100% !important;
+
+  margin: 6px auto 0 !important;
+
+}
+
+
+/* Continue Without Drum */
+
+#play[id] #drum-connection[id]
+#connection-demo-btn,
+
+#play[id] #drum-connection[id]
+#connection-learning-world-btn {
+
+  width: min(100%, 420px) !important;
+
+  min-height: 48px !important;
+
+  padding: 12px 20px !important;
+  margin: 12px auto !important;
+
+  background: #FFFFFF !important;
+  color: var(--setup-accent) !important;
+
+  border: 1px solid var(--setup-border) !important;
+  border-radius: 24px !important;
+
+}
+
+
+/* ===== Preserve Visibility ===== */
+
+#play #sensory-settings[hidden],
+#play #drum-connection[hidden],
+#play #drum-connection button[hidden] {
+
+  display: none !important;
+
+}
+
+#play #drum-connection button:disabled {
+
+  opacity: .65;
+  cursor: not-allowed !important;
 
 }
 
@@ -8464,554 +8737,75 @@ label[for="drum-brightness"] {
 /* ===== Keyboard Accessibility ===== */
 
 #play #sensory-settings input:focus-visible,
-
-#play #sensory-settings button:focus-visible {
-
-  outline: 3px solid #8971CD;
-
-  outline-offset: 4px;
-
-}
-
-
-/* ===== Mobile Layout ===== */
-
-@media (max-width: 700px) {
-
-  #play #sensory-settings {
-
-    padding: 30px 16px !important;
-
-    border-radius: 18px !important;
-
-  }
-
-  #play #sensory-settings > div {
-
-    grid-template-columns: 1fr;
-
-    gap: 16px !important;
-
-  }
-
-  #play #sensory-settings > div > div {
-
-    padding: 20px !important;
-
-  }
-
-  #play #sensory-settings h3 {
-
-    font-size: 21px;
-
-  }
-
-  #play #sensory-back-btn,
-  #play #sensory-start-btn {
-
-    min-width: 110px;
-
-    padding: 12px 20px !important;
-
-  }
-
-}
-
-
-/* ===== Reduced Motion ===== */
-
-#play:not(.hs-soft-motion)
-#sensory-settings * {
-
-  animation: none !important;
-  transition: none !important;
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  #play #sensory-settings * {
-
-    animation: none !important;
-    transition: none !important;
-
-  }
-
-}
-
-/* ===== End HeartSync Sensory Settings A+D ===== */
-
-
-/* ===== HeartSync Drum Connection A+D ===== */
-
-#play #drum-connection {
-
-  --connection-bg: #FCFAFB;
-  --connection-panel: #F5F2FA;
-  --connection-border: #E0D9EE;
-  --connection-accent: #6250B4;
-  --connection-text: #292648;
-  --connection-muted: #615E78;
-
-  width: 100%;
-  max-width: 1120px !important;
-
-  margin: 0 auto 30px !important;
-  padding: 40px 30px !important;
-
-  box-sizing: border-box;
-
-  background: var(--connection-bg) !important;
-
-  border: 1px solid var(--connection-border);
-  border-radius: 24px !important;
-
-  color: var(--connection-text);
-
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Arial,
-    "PingFang TC",
-    sans-serif;
-
-  text-align: center;
-
-}
-
-#play #drum-connection[hidden] {
-  display: none !important;
-}
-
-#play #drum-connection * {
-  box-sizing: border-box;
-}
-
-
-/* ===== Page Background ===== */
-
-body:has(
-  #play:not([hidden]):not([style*="display: none"]):not([style*="display:none"])
-  #drum-connection:not([hidden])
-) {
-
-  background: #FCFAFB !important;
-
-}
-
-
-/* ===== Drum Icon ===== */
-
-#play #drum-connection > div:first-child {
-
-  display: grid;
-  place-items: center;
-
-  width: 80px;
-  height: 80px;
-
-  margin: 0 auto 22px !important;
-
-  background: radial-gradient(
-    ellipse at 25% 20%,
-    #F6D6D5,
-    #EDE7F8 50%,
-    #DCE8FA
-  );
-
-  border: 1px solid #E0D9EE;
-  border-radius: 50%;
-
-  font-size: 36px !important;
-
-}
-
-
-/* ===== Page Title ===== */
-
-#play #drum-connection > h2 {
-
-  color: #292648 !important;
-
-  font-size: clamp(28px, 4vw, 46px) !important;
-
-  font-weight: 700;
-
-  letter-spacing: -.025em;
-  line-height: 1.2 !important;
-
-  margin: 12px 0 18px !important;
-
-}
-
-#play #drum-connection > p {
-
-  color: #615E78 !important;
-
-  font-size: 16px !important;
-  line-height: 1.65;
-
-  margin: 14px auto !important;
-
-}
-
-
-/* ===== Selected Mode ===== */
-
-#play #drum-connection #connection-selected-mode {
-
-  display: inline-block;
-
-  padding: 10px 20px;
-
-  background: #EEEAF8;
-
-  color: #51458E !important;
-
-  border-radius: 30px;
-
-  font-size: 14px !important;
-  font-weight: 600;
-
-}
-
-
-/* ===== Drum Status Panel ===== */
-
-#play #drum-connection > div:nth-of-type(2) {
-
-  width: 100%;
-  max-width: 720px !important;
-
-  margin: 24px auto !important;
-
-  padding: 28px 25px !important;
-
-  background: var(--connection-panel) !important;
-
-  border: 1px solid var(--connection-border) !important;
-
-  border-radius: 22px !important;
-
-  box-shadow:
-    0 8px 28px rgba(41, 38, 72, .035);
-
-}
-
-#play #drum-connection h3 {
-
-  margin: 0 0 18px;
-
-  font-size: 24px !important;
-
-  font-weight: 650;
-
-  color: #292648 !important;
-
-}
-
-
-/* ===== Live Bluetooth Status ===== */
-
-#play #drum-connection #drum-connection-status {
-
-  display: inline-block;
-
-  padding: 9px 18px;
-
-  margin: 5px auto 12px;
-
-  border: 1px solid #DDD5EE;
-  border-radius: 30px;
-
-  background: #FFFFFF;
-
-  color: #51458E !important;
-
-  font-size: 15px;
-  font-weight: 650;
-
-}
-
-#play #drum-connection #drum-last-hit {
-
-  color: #51458E !important;
-
-  font-size: 17px !important;
-
-  font-variant-numeric: tabular-nums;
-
-  margin: 12px 0 18px !important;
-
-}
-
-#play #drum-connection
-[data-i18n="connectionHelp"] {
-
-  color: #615E78 !important;
-
-  font-size: 14px !important;
-
-  line-height: 1.65;
-
-}
-
-
-/* ===== Shared Connection Buttons ===== */
-
-#play #drum-connection #connection-connect-btn,
-#play #drum-connection #connection-demo-btn,
-#play #drum-connection #connection-learning-world-btn {
-
-  display: block;
-
-  width: min(100%, 380px) !important;
-
-  min-height: 54px !important;
-
-  padding: 14px 22px !important;
-
-  margin: 16px auto !important;
-
-  border-radius: 30px !important;
-
-  font-size: 16px !important;
-  font-weight: 650 !important;
-
-  font-family: inherit !important;
-
-  line-height: 1.5 !important;
-
-  box-shadow: none !important;
-
-}
-
-
-/* ===== Connect Drum ===== */
-
-#play #drum-connection #connection-connect-btn {
-
-  background: #6250B4 !important;
-
-  color: #FFFFFF !important;
-
-  border: 1px solid #6250B4 !important;
-
-  cursor: pointer !important;
-
-}
-
-#play #drum-connection
-#connection-connect-btn:hover:not(:disabled) {
-
-  background: #514097 !important;
-
-}
-
-#play #drum-connection button:disabled {
-
-  opacity: .65;
-
-  cursor: not-allowed !important;
-
-}
-
-
-/* ===== Enter Learning World ===== */
-
-#play #drum-connection
-#connection-learning-world-btn {
-
-  background: #FFF3D8 !important;
-
-  color: #795827 !important;
-
-  border: 1px solid #EAD5A3 !important;
-
-}
-
-#play #drum-connection
-#connection-learning-world-btn:hover {
-
-  background: #F8E8BE !important;
-
-}
-
-
-/* ===== Demo Mode ===== */
-
-#play #drum-connection #connection-demo-btn {
-
-  background: #E9E5F8 !important;
-
-  color: #51458E !important;
-
-  border: 1px solid #D9D0EF !important;
-
-}
-
-
-/* ===== Back Button ===== */
-
-#play #drum-connection #connection-back-btn {
-
-  display: block;
-
-  min-height: 44px !important;
-
-  margin: 10px auto 0 !important;
-
-  padding: 10px 24px !important;
-
-  background: transparent !important;
-
-  color: #615E78 !important;
-
-  border: none !important;
-
-  box-shadow: none !important;
-
-  font-size: 15px !important;
-
-  cursor: pointer;
-
-}
-
-
-/* ===== Preserve Original Button Visibility ===== */
-
-#play #drum-connection button[hidden] {
-
-  display: none !important;
-
-}
-
-
-/* ===== Colourful Mode ===== */
-
-#play.hs-colourful
-#drum-connection:not([hidden]) {
-
-  --connection-panel: #F0EBFA;
-  --connection-border: #DCCFF2;
-
-  background:
-    radial-gradient(
-      ellipse at 15% 15%,
-      #FBE1E8,
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse at 85% 20%,
-      #DCE8FA,
-      transparent 55%
-    ),
-    #FFF1EA !important;
-
-}
-
-#play.hs-colourful #drum-connection
-#connection-connect-btn {
-
-  background: #6250B4 !important;
-
-  color: #FFFFFF !important;
-
-}
-
-#play.hs-colourful #drum-connection
-#connection-learning-world-btn {
-
-  background: #FFE6A6 !important;
-
-  color: #795827 !important;
-
-  border-color: #E6C575 !important;
-
-}
-
-#play.hs-colourful #drum-connection
-#connection-demo-btn {
-
-  background: #F4D9E8 !important;
-
-  color: #82435E !important;
-
-  border-color: #E9BDD3 !important;
-
-}
-
-
-/* ===== Keyboard Accessibility ===== */
-
+#play #sensory-settings button:focus-visible,
 #play #drum-connection button:focus-visible {
 
   outline: 3px solid #8971CD !important;
-
-  outline-offset: 4px;
+  outline-offset: 3px;
 
 }
 
 
-/* ===== Mobile Layout ===== */
+/* ===== Mobile ===== */
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
 
-  #play #drum-connection {
+  #play[id] #sensory-settings[id],
+  #play[id] #drum-connection[id] {
 
-    padding: 30px 16px !important;
-
-    border-radius: 18px !important;
-
-  }
-
-  #play #drum-connection > div:first-child {
-
-    width: 64px;
-    height: 64px;
-
-    font-size: 30px !important;
+    padding: 24px 16px !important;
 
   }
 
-  #play #drum-connection > div:nth-of-type(2) {
+  #play[id] #sensory-settings[id]
+  > div:has(input[name="visual-mode"]) {
 
-    padding: 22px 16px !important;
+    grid-template-columns: 1fr;
+
+    gap: 12px !important;
 
   }
 
-  #play #drum-connection > h2 {
+  #play[id] #sensory-settings[id]
+  > div > div:nth-child(n) {
 
-    font-size: 30px !important;
+    padding: 16px !important;
 
   }
 
 }
 
+@media (max-width: 380px) {
 
-/* ===== Reduced Motion ===== */
+  #play[id] #drum-connection[id]
+  > div:has(#drum-connection-status) {
 
-#play:not(.hs-soft-motion) #drum-connection,
-#play:not(.hs-soft-motion) #drum-connection * {
+    grid-template-columns: 1fr;
+
+  }
+
+  #play[id] #drum-connection
+  #drum-connection-status {
+
+    grid-column: 1;
+
+    justify-self: start;
+
+  }
+
+}
+
+
+/* ===== Instant Changes Without Animation ===== */
+
+#play[id] #sensory-settings[id],
+#play[id] #sensory-settings[id] *,
+#play[id] #drum-connection[id],
+#play[id] #drum-connection[id] * {
 
   animation: none !important;
-
   transition: none !important;
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  #play #drum-connection,
-  #play #drum-connection * {
-
-    animation: none !important;
-
-    transition: none !important;
-
-  }
-
-}
-
-/* ===== End HeartSync Drum Connection A+D ===== */
+/* ===== End HeartSync Live Sensory Setup Final ===== */
