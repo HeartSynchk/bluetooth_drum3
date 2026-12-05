@@ -7435,3 +7435,244 @@ createBtn.disabled = false;
 })();
 
 // ===== End HeartSync 3.0 Scroll Experience =====
+
+
+// ===== HeartSync 3.0 Chapter Motion =====
+
+(() => {
+
+  "use strict";
+
+  function initChapterMotion() {
+
+    const home =
+      document.getElementById("home");
+
+    if (!home) return;
+
+
+    const track =
+      home.querySelector(".hs3-scroll-track");
+
+    const number =
+      home.querySelector(".hsad-big-number");
+
+    const star =
+      home.querySelector(".hsad-star-visual");
+
+
+    if (!track || !number || !star) return;
+
+
+    const reduce =
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+
+    let frame = 0;
+
+
+    const clamp = n =>
+      Math.max(0, Math.min(1, n));
+
+
+    const ease = n => {
+
+      const t = clamp(n);
+
+      return t * t * (3 - 2 * t);
+
+    };
+
+
+    // Connect with the previous scroll system.
+
+    function render() {
+
+      frame = 0;
+
+
+      const active =
+
+        !home.hidden &&
+
+        track.classList.contains(
+          "hs3-is-moving"
+        ) &&
+
+        !reduce.matches;
+
+
+      home.classList.toggle(
+        "hs4-motion-active",
+        active
+      );
+
+
+      if (!active) return;
+
+
+      const vh =
+        Math.max(1, window.innerHeight);
+
+
+      const nr =
+        number.parentElement
+          .getBoundingClientRect();
+
+
+      const sr =
+        star.getBoundingClientRect();
+
+
+      // Statistics reveal.
+
+      const p = ease(
+        (vh - nr.top) / (vh * .65)
+      );
+
+
+      number.style.setProperty(
+        "--hs4-number-scale",
+        (0.94 + 0.06 * p).toFixed(4)
+      );
+
+
+      number.style.setProperty(
+        "--hs4-number-y",
+        `${14 * (1 - p)}px`
+      );
+
+
+      // Golden star parallax.
+
+      const q = clamp(
+        (vh - sr.top) /
+        (vh + sr.height)
+      );
+
+
+      star.style.setProperty(
+        "--hs4-star-y",
+        `${24 * (.5 - q)}px`
+      );
+
+
+      star.style.setProperty(
+        "--hs4-star-rotation",
+        `${-4 + 8 * q}deg`
+      );
+
+
+      star.style.setProperty(
+        "--hs4-star-scale",
+        (
+          1 + .035 *
+          Math.sin(Math.PI * q)
+        ).toFixed(4)
+      );
+
+    }
+
+
+    function schedule() {
+
+      if (!frame) {
+
+        frame =
+          requestAnimationFrame(render);
+
+      }
+
+    }
+
+
+    // Efficient scroll updates.
+
+    window.addEventListener(
+      "scroll",
+      schedule,
+      { passive: true }
+    );
+
+
+    window.addEventListener(
+      "resize",
+      schedule,
+      { passive: true }
+    );
+
+
+    window.addEventListener(
+      "hashchange",
+      schedule
+    );
+
+
+    // Respect system motion preferences.
+
+    if (reduce.addEventListener) {
+
+      reduce.addEventListener(
+        "change",
+        schedule
+      );
+
+    } else {
+
+      reduce.addListener(schedule);
+
+    }
+
+
+    // Synchronise with the existing motion button.
+
+    if ("MutationObserver" in window) {
+
+      const observer =
+        new MutationObserver(schedule);
+
+
+      observer.observe(track, {
+
+        attributes: true,
+
+        attributeFilter: ["class"]
+
+      });
+
+
+      observer.observe(home, {
+
+        attributes: true,
+
+        attributeFilter: ["hidden"]
+
+      });
+
+    }
+
+
+    schedule();
+
+  }
+
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initChapterMotion,
+      { once: true }
+    );
+
+  } else {
+
+    initChapterMotion();
+
+  }
+
+})();
+
+// ===== End HeartSync 3.0 Chapter Motion =====
