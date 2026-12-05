@@ -8954,3 +8954,432 @@ label[for="drum-brightness"] {
 }
 
 /* ===== End HeartSync Learning Journey V1 ===== */
+
+
+/* ===== HeartSync 3.0 Glass Navigation ===== */
+
+body:has(
+  > #home.hs-brand-ad:not([hidden]):not([style*="display: none"]):not([style*="display:none"])
+),
+body:has(
+  > #about.hs-about-ad:not([hidden]):not([style*="display: none"]):not([style*="display:none"])
+) {
+  padding: 0 !important;
+  background: #FCFAFB;
+}
+
+
+/* ===== Apple-inspired Glass Header ===== */
+
+body:has(
+  > #home.hs-brand-ad:not([hidden]):not([style*="display: none"]):not([style*="display:none"])
+) > header,
+
+body:has(
+  > #about.hs-about-ad:not([hidden]):not([style*="display: none"]):not([style*="display:none"])
+) > header {
+
+  position: sticky !important;
+  top: 0;
+  z-index: 100;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+
+  padding: 10px
+    max(24px, calc((100vw - 1310px) / 2))
+    !important;
+
+  border-radius: 0 !important;
+
+  background: rgba(252, 250, 251, .88)
+    !important;
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(145%);
+
+  backdrop-filter:
+    blur(20px) saturate(145%);
+
+  border: none !important;
+
+  border-bottom:
+    1px solid rgba(98, 80, 180, .12)
+    !important;
+
+  box-shadow:
+    0 6px 24px rgba(41, 38, 72, .035)
+    !important;
+
+}
+
+
+/* ===== Navigation Spacing ===== */
+
+#home [id],
+#about [id] {
+  scroll-margin-top: 150px;
+}
+
+
+/* ===== Responsive Navigation ===== */
+
+@media (max-width: 1050px) {
+
+  body:has(
+    > #home.hs-brand-ad:not([hidden])
+  ) > header,
+
+  body:has(
+    > #about.hs-about-ad:not([hidden])
+  ) > header {
+
+    padding: 10px 18px !important;
+    gap: 8px !important;
+
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  body:has(
+    > #home.hs-brand-ad:not([hidden])
+  ) > header,
+
+  body:has(
+    > #about.hs-about-ad:not([hidden])
+  ) > header {
+
+    position: relative !important;
+    padding: 10px 12px !important;
+
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Glass Navigation ===== */
+
+
+/* ===== HeartSync 3.0 Cinematic Hero ===== */
+
+#home.hs-brand-ad .hs3-hero {
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: calc(100vh - 76px);
+
+  padding: 55px 24px 32px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 23% 55%,
+      #F6D6D5 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 78% 55%,
+      #C4DAF7 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      #DDD0F6 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      #FCFAFB,
+      #F4EFF9 65%,
+      #FCFAFB
+    );
+
+}
+
+
+/* ===== Cinematic Typography ===== */
+
+#home .hs3-hero-copy {
+
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1100px;
+
+}
+
+
+#home.hs-brand-ad .hs3-eyebrow {
+
+  color: #6250B4;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: .15em;
+  text-transform: uppercase;
+
+  margin-bottom: 18px;
+
+}
+
+
+#home.hs-brand-ad .hs3-headline {
+
+  font-size: clamp(42px, 6.3vw, 90px);
+
+  font-weight: 730;
+  letter-spacing: -.045em;
+
+  line-height: 1.08;
+
+  color: #292648;
+
+}
+
+
+#home .hs3-headline em {
+
+  display: block;
+  font-style: normal;
+
+  color: #6250B4;
+
+}
+
+
+#home.hs-brand-ad .hs3-lead {
+
+  max-width: 700px;
+
+  margin: 20px auto 0;
+
+  font-size: clamp(16px, 1.8vw, 22px);
+
+  color: #615E78;
+  line-height: 1.6;
+
+}
+
+
+/* ===== Full-width Product Stage ===== */
+
+#home .hs3-stage {
+
+  position: relative;
+
+  width: min(100%, 1100px);
+
+  height: clamp(240px, 36vh, 390px);
+
+  margin: 20px auto;
+
+}
+
+
+#home .hs3-orbits {
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 110%;
+  height: 115%;
+
+  transform: translate(-50%, -50%);
+
+  overflow: visible;
+
+  pointer-events: none;
+
+}
+
+
+#home .hs3-halo {
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: min(75%, 450px);
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #FFFFFF 0%,
+      #FFFFFF88 35%,
+      transparent 72%
+    );
+
+  pointer-events: none;
+
+}
+
+
+/* ===== Original HeartSync Artwork ===== */
+
+#home .hs3-symbol,
+#home .hs3-product {
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  height: 85%;
+  width: auto;
+
+  max-width: 78%;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 15px 28px rgba(41, 38, 72, .09)
+    );
+
+}
+
+
+#home .hs3-product {
+
+  width: min(78%, 640px);
+  height: 90%;
+
+  border-radius: 20px;
+
+}
+
+
+#home .hs3-stage.hs3-has-photo .hs3-symbol {
+
+  display: none;
+
+}
+
+
+/* ===== Main Actions ===== */
+
+#home .hs3-hero .hs3-actions {
+
+  position: relative;
+  z-index: 2;
+
+  justify-content: center;
+
+  margin: 8px auto 0;
+
+  gap: 14px 28px;
+
+}
+
+
+/* ===== Scroll Indicator ===== */
+
+#home .hs3-scroll-hint {
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 30px;
+
+  color: #615E78;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  letter-spacing: .12em;
+
+}
+
+
+#home .hs3-scroll-line {
+
+  display: block;
+
+  width: 2px;
+  height: 24px;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #B9A4E8,
+      #8EBEE4,
+      transparent
+    );
+
+}
+
+
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 740px) {
+
+  #home.hs-brand-ad .hs3-hero {
+
+    min-height: auto;
+
+    padding: 46px 16px 30px;
+
+  }
+
+  #home.hs-brand-ad .hs3-headline {
+
+    font-size: clamp(35px, 8.5vw, 58px);
+
+    letter-spacing: -.035em;
+
+  }
+
+  #home .hs3-stage {
+
+    height: 245px;
+
+    margin: 12px auto;
+
+  }
+
+  #home .hs3-symbol {
+
+    height: 83%;
+
+  }
+
+  #home .hs3-hero .hs3-actions {
+
+    gap: 10px 16px;
+
+  }
+
+}
+
+
+/* ===== End HeartSync 3.0 Cinematic Hero ===== */
