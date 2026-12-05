@@ -5193,154 +5193,101 @@ button:disabled {
 
 /* ===== HeartSync My Words World V1 ===== */
 
-#learning-world-selection #world-mywords-btn {
+#learning-world-selection > #world-mywords-btn {
 
-  grid-column: 1 / -1;
+  position: relative;
+  z-index: 4;
 
-  width: 100%;
+  display: block !important;
 
-  max-width: 360px !important;
+  width: calc(100% - 100px);
+  max-width: 1360px;
 
-  justify-self: center;
+  margin: 0 auto 12px !important;
+  padding: 0 !important;
 
-  background: #EAF1E3;
+  height: auto !important;
 
-  border: 2px solid #B2C9A7;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 
-  border-radius: 24px;
-
-  color: #587C63;
-
-  font-family: inherit;
-
-  cursor: pointer;
+  overflow: visible;
 
   box-sizing: border-box;
 
-}
-
-
-/* ===== My Words Illustration ===== */
-
-#world-mywords-btn .hs-mywords-art {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 14px;
-
-  min-height: 120px;
-
-  margin: 0 auto 12px;
-
-  background: #F5F8EF;
-
-  border-radius: 18px;
+  cursor: pointer;
 
 }
 
 
-#world-mywords-btn .hs-mywords-book {
+/* ===== 完整水彩橫幅 ===== */
 
-  font-size: 72px;
+#world-mywords-btn .hs-mywords-banner {
 
-  line-height: 1.3;
+  display: block;
 
-}
+  width: 100% !important;
+  max-width: none !important;
 
+  height: auto !important;
 
-#world-mywords-btn .hs-mywords-sparkle {
+  margin: 0;
+  padding: 0;
 
-  font-size: 28px;
-
-  color: #D0AC65;
-
-}
-
-
-/* ===== Title and Description ===== */
-
-#world-mywords-btn .hs-mywords-title {
-
-  font-size: 24px;
-
-  color: #42684D;
-
-  margin: 8px 0;
+  object-fit: contain;
 
 }
 
 
-#world-mywords-btn .hs-mywords-subtitle {
-
-  font-size: 14px;
-
-  line-height: 1.6;
-
-  color: #63785D;
-
-  margin: 8px 0 12px;
-
-}
-
-
-#world-mywords-count {
-
-  display: inline-block;
-
-  background: #DCE9D6;
-
-  color: #42684D;
-
-  padding: 8px 14px;
-
-  border-radius: 30px;
-
-  font-size: 13px;
-
-  font-weight: 600;
-
-}
-
-
-/* ===== Colourful Mode ===== */
-
-#play.hs-colourful #world-mywords-btn {
-
-  background: #DDF1D6;
-
-  border-color: #8EBF80;
-
-}
-
-
-#play.hs-colourful
-#world-mywords-btn .hs-mywords-art {
-
-  background: #FFF1D6;
-
-}
-
-
-/* ===== Accessibility ===== */
+/* ===== 鍵盤操作 ===== */
 
 #world-mywords-btn:focus-visible {
 
   outline: 3px solid #587C63;
-
   outline-offset: 4px;
+  border-radius: 24px !important;
 
 }
 
 
+/* ===== 停用狀態 ===== */
+
 #world-mywords-btn:disabled {
 
   cursor: not-allowed;
+  opacity: 1;
 
-  opacity: 0.8;
+}
+
+
+/* ===== 錯誤提示 ===== */
+
+#learning-world-selection > #hs-mywords-status {
+
+  color: #A45F63;
+
+  font-size: 14px;
+
+  margin: 8px auto 12px;
+
+  text-align: center;
+
+}
+
+#hs-mywords-status[hidden] {
+
+  display: none !important;
+
+}
+
+
+/* ===== 八大世界間距 ===== */
+
+#learning-world-selection > .world-theme-grid {
+
+  margin-top: 12px !important;
 
 }
 
@@ -5349,28 +5296,15 @@ button:disabled {
 
 @media (max-width: 600px) {
 
-  #learning-world-selection #world-mywords-btn {
+  #learning-world-selection > #world-mywords-btn {
 
-    max-width: 100% !important;
-
-  }
-
-  #world-mywords-btn .hs-mywords-art {
-
-    min-height: 100px;
-
-  }
-
-  #world-mywords-btn .hs-mywords-book {
-
-    font-size: 56px;
+    width: calc(100% - 24px);
 
   }
 
 }
 
 /* ===== End HeartSync My Words World V1 ===== */
-
 /* ===== HeartSync Adaptive Word Progress ===== */
 
 #apple-learning
