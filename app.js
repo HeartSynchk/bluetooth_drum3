@@ -1391,6 +1391,277 @@ const { brightness, mode } =
       attributeFilter: ['hidden']
     }));
 
+  // ===== HeartSync Mode 1 Sound Garden =====
+
+  const soundGarden = document.createElement('div');
+
+  soundGarden.id = 'hs-free-sounds';
+
+  soundGarden.style.cssText =
+    'max-width:520px;margin:20px auto;' +
+    'padding:16px;background:#fff;' +
+    'border:1px solid #e3d8ed;' +
+    'border-radius:18px;color:#55418d;';
+
+  const soundTitle = document.createElement('label');
+
+  soundTitle.htmlFor = 'hs-free-instrument';
+
+  const instrument = document.createElement('select');
+
+  instrument.id = 'hs-free-instrument';
+
+  instrument.style.cssText =
+    'display:block;width:100%;margin:10px auto;' +
+    'padding:12px;border-radius:12px;' +
+    'border:1px solid #cfc3e7;' +
+    'color:#55418d;background:#fff;font:inherit;';
+
+  const soundHint = document.createElement('p');
+
+  soundHint.style.cssText =
+    'font-size:14px;color:#615e78;margin:8px 0 0;';
+
+  soundGarden.append(
+    soundTitle,
+    instrument,
+    soundHint
+  );
+
+  drumPad.before(soundGarden);
+
+  // ===== Instrument Library =====
+
+  const instruments = [
+
+    ['drum','Soft Drum','柔和鼓聲'],
+
+    ['wood','Wooden Notes','木質音色'],
+
+    ['bell','Little Bells','星光鈴聲']
+
+  ];
+
+  function refreshFreeSoundCopy() {
+
+    const chosen = instrument.value || 'drum';
+
+    instrument.replaceChildren(
+      ...instruments.map(([v,en,cn]) =>
+        new Option(demoText(en,cn),v)
+      )
+    );
+
+    instrument.value = chosen;
+
+    soundTitle.textContent = demoText(
+      'Choose your sound',
+      '選擇你的音色'
+    );
+
+    const enabled =
+      window.heartSyncSession?.sound === true;
+
+    instrument.disabled = !enabled;
+
+    soundHint.textContent = enabled
+
+      ? demoText(
+          'Every tap makes a little music.',
+          '每一下敲擊，都是一點音樂。'
+        )
+
+      : demoText(
+          'Sound Effects is off in Sensory Settings.',
+          '感官設定中的音效已關閉。'
+        );
+
+  }
+
+  instrument.addEventListener(
+    'change',
+    armFreeAudio
+  );
+
+  document.getElementById('language-select')
+    ?.addEventListener(
+      'change',
+      refreshFreeSoundCopy
+    );
+
+  // ===== Free Exploration Audio =====
+
+  playFreeSound = function() {
+
+    if(
+      window.heartSyncSession?.sound !== true ||
+      freeAudio?.state !== 'running'
+    ) return;
+
+    try {
+
+      const o = freeAudio.createOscillator();
+      const g = freeAudio.createGain();
+
+      const t = freeAudio.currentTime;
+      const type = instrument.value;
+
+      const notes = [
+        261.63,
+        293.66,
+        329.63,
+        392,
+        440
+      ];
+
+      const f =
+        notes[(hits-1+notes.length)%notes.length];
+
+      const duration =
+        type === 'bell' ? .25 : .15;
+
+      o.type =
+        type === 'bell' ? 'sine' : 'triangle';
+
+      o.frequency.setValueAtTime(
+
+        type === 'drum'
+          ? 180
+          : type === 'bell'
+            ? f*2
+            : f,
+
+        t
+
+      );
+
+      if(type === 'drum') {
+
+        o.frequency.exponentialRampToValueAtTime(
+          85,t+.12
+        );
+
+      }
+
+      g.gain.setValueAtTime(.001,t);
+
+      g.gain.linearRampToValueAtTime(
+        .035,t+.008
+      );
+
+      g.gain.exponentialRampToValueAtTime(
+        .001,t+duration
+      );
+
+      o.connect(g);
+      g.connect(freeAudio.destination);
+
+      o.onended = () => {
+
+        o.disconnect();
+        g.disconnect();
+
+      };
+
+      o.start(t);
+      o.stop(t+duration+.01);
+
+    } catch(error) {
+
+      console.warn('HeartSync sound:',error);
+
+    }
+
+  };
+
+  // ===== Physical Drum Idle Light =====
+
+  let freeIdleTimer = null;
+
+  function clearFreeTimer() {
+
+    clearTimeout(freeIdleTimer);
+    freeIdleTimer = null;
+
+  }
+
+  function dimFreeDrum() {
+
+    clearFreeTimer();
+
+    if(!freeVisible()) return;
+
+    const {brightness,mode} =
+      window.heartSyncReadDrumLight();
+
+    window.heartSyncSendDrumCommand?.(
+      `SYNC:0:4:${brightness}:${mode}`
+    );
+
+  }
+
+  const originalFreeTap = tapDrum;
+
+  tapDrum = function() {
+
+    if(!freeVisible() || document.hidden) return;
+
+    originalFreeTap();
+
+    clearFreeTimer();
+
+    freeIdleTimer =
+      setTimeout(dimFreeDrum,1000);
+
+  };
+
+  resetBtn.addEventListener(
+    'click',
+    clearFreeTimer
+  );
+
+  // ===== Mode 1 Lifecycle =====
+
+  const freeGardenObserver =
+    new MutationObserver(() => {
+
+      if(!freeVisible()) {
+
+        clearFreeTimer();
+
+      } else {
+
+        refreshFreeSoundCopy();
+
+      }
+
+    });
+
+  [demoPage,playPage,coursePage]
+    .filter(Boolean)
+    .forEach(el =>
+
+      freeGardenObserver.observe(el,{
+
+        attributes:true,
+        attributeFilter:['hidden']
+
+      })
+
+    );
+
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      if(document.hidden) dimFreeDrum();
+
+    }
+  );
+
+  refreshFreeSoundCopy();
+
+  // ===== End HeartSync Mode 1 Sound Garden =====
   // ===== End HeartSync Mode 1 Free Exploration =====
 
   // ===== End Virtual Drum Demo =====
@@ -9740,5 +10011,411 @@ if (
   });
 
   // ===== End HeartSync Activity Cards =====
+  
+  // ===== HeartSync Focused Practice =====
+
+  const practiceView = document.createElement('section');
+  practiceView.id = 'hs-practice-view';
+  practiceView.hidden = true;
+
+  practiceView.innerHTML = `
+    <h3 id="hs-practice-name" tabindex="-1"></h3>
+    <p id="hs-practice-guide"></p>
+
+    <div class="hs-progress-card">
+      <p id="hs-practice-progress-text"></p>
+      <progress id="hs-practice-progress"
+                max="100" value="0"></progress>
+    </div>
+
+    <p id="hs-practice-legend"></p>
+  `;
+
+  const intro = $('hs-rhythm-intro');
+
+  panel.insertBefore(
+    practiceView,
+    $('hs-rhythm-back')
+  );
+
+  const name = $('hs-practice-name');
+  const progress = $('hs-practice-progress');
+  const barText = $('hs-practice-progress-text');
+
+  practiceView.append(
+    tempo.parentElement,
+    track,
+    cue,
+    pad,
+    result
+  );
+
+  const actions = document.createElement('div');
+  actions.className = 'hs-practice-actions';
+  actions.append(watch, start, stop);
+
+  const another = document.createElement('button');
+  another.type = 'button';
+
+  practiceView.append(actions, another);
+
+  // ===== Practice Design =====
+
+  const focusStyle = document.createElement('style');
+
+  focusStyle.textContent = `
+
+    #hs-activity-library[hidden],
+    #hs-practice-view[hidden] {
+      display:none!important;
+    }
+
+    #hs-practice-view {
+      max-width:720px;
+      margin:24px auto;
+    }
+
+    #hs-practice-name {
+      color:#55418d;
+      font-size:clamp(22px,4vw,32px);
+    }
+
+    #hs-practice-guide,
+    #hs-practice-legend {
+      color:#615e78;
+      line-height:1.6;
+    }
+
+    .hs-progress-card {
+      padding:16px;
+      margin:20px auto;
+      background:white;
+      border:1px solid #e1d6ed;
+      border-radius:18px;
+    }
+
+    #hs-practice-progress {
+      width:100%;
+      height:12px;
+      accent-color:#8971cd;
+    }
+
+    #hs-practice-view #hs-rhythm-pad {
+      width:min(260px,72vw,100%);
+      border:10px solid #c7b3e2;
+      background:radial-gradient(
+        circle,#fffaf2,#f0e4d4
+      );
+      box-shadow:
+        0 8px 0 #b8a3d3,
+        0 14px 25px #65508d20;
+      color:#6250b4;
+    }
+
+    #hs-practice-view
+    #hs-rhythm-pad:disabled {
+      opacity:1;
+    }
+
+    #hs-practice-view
+    #hs-rhythm-pad.cue {
+      background:#e5d8f6;
+      border-color:#8971cd;
+    }
+
+    #play.hs-colourful
+    #hs-practice-view
+    #hs-rhythm-pad.cue {
+      background:#ffe6b5;
+      border-color:#bc884c;
+    }
+
+    .hs-practice-actions {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    #hs-practice-view[data-phase="finished"]
+    #hs-rhythm-result {
+      background:#fff6df;
+      color:#6d5428;
+      border-radius:16px;
+      padding:16px;
+    }
+
+    @keyframes hsPracticeWelcome {
+      from {opacity:.7;}
+      to {opacity:1;}
+    }
+
+    @media (prefers-reduced-motion:no-preference) {
+
+      #play.hs-soft-motion
+      #hs-practice-view[data-phase="finished"]
+      #hs-rhythm-result {
+        animation:hsPracticeWelcome .45s ease-out;
+      }
+
+    }
+
+  `;
+
+  panel.append(focusStyle);
+
+  let phase = 'idle';
+  let completedPractice = false;
+  let lastStep = -1;
+
+  // ===== Bilingual Practice Interface =====
+
+  function refreshPracticeCopy() {
+
+    const p = pattern();
+    const total = barsFor(p).length;
+
+    name.textContent = tr(p.en,p.cn);
+
+    $('hs-practice-guide').textContent = tr(
+      'Listen or watch first. Tap once at each note onset.',
+      '先聆聽或觀看，再於每個音符開始時敲一下。'
+    );
+
+    $('hs-practice-legend').textContent = tr(
+      '● Tap · ◆ Accent · ○ Rest',
+      '● 敲擊 · ◆ 重拍 · ○ 休止'
+    );
+
+    another.textContent = tr(
+      'Choose another activity',
+      '選擇其他活動'
+    );
+
+    progress.setAttribute(
+      'aria-label',
+      tr('Activity progress','活動進度')
+    );
+
+    practiceView.querySelector(
+      'label[for="hs-rhythm-bpm"]'
+    ).textContent =
+      tr('Tempo · BPM','速度 · BPM');
+
+    if(phase === 'finished') {
+
+      barText.textContent =
+        tr('Activity complete','活動完成') +
+        ` · ${total}/${total}`;
+
+      cue.textContent =
+        tr('Well done!','做得好！');
+
+      result.textContent = completedPractice
+
+        ? tr(
+            'Every attempt matters. Play again whenever you like.',
+            '每一次嘗試都有意義。想再玩時，隨時都可以。'
+          )
+
+        : tr(
+            'Ready to try? Take your time.',
+            '想試試嗎？慢慢來就好。'
+          );
+
+    } else if(run && run.current >= 0) {
+
+      const s = run.steps[run.current];
+
+      barText.textContent =
+        tr('Section ','段落 ') +
+        `${s.bar}/${total}`;
+
+      cue.textContent = s.kind
+
+        ? (
+            run.practice
+              ? tr('Tap once','敲一下')
+              : tr('Watch the beat','觀看節拍')
+          )
+
+        : tr('Rest · Wait','休止 · 等一等');
+
+    } else {
+
+      barText.textContent =
+        (
+          run
+            ? tr('Get ready','準備')
+            : tr('Ready','準備就緒')
+        ) + ` · 0/${total}`;
+
+      if(!run) {
+
+        cue.textContent = tr(
+          'Ready when you are.',
+          '準備好就可以開始。'
+        );
+
+      }
+
+    }
+
+  }
+
+  function setPracticePhase(next) {
+
+    phase = next;
+    practiceView.dataset.phase = next;
+
+    refreshPracticeCopy();
+
+  }
+
+  // ===== Library and Practice Navigation =====
+
+  function showLibrary(focusCard=false) {
+
+    if(run) finish();
+
+    practiceView.hidden = true;
+    library.hidden = false;
+    intro.hidden = false;
+
+    if(focusCard) {
+
+      library.querySelector(
+        '[aria-pressed="true"]'
+      )?.focus();
+
+    }
+
+  }
+
+  function showPractice() {
+
+    library.hidden = true;
+    intro.hidden = true;
+    practiceView.hidden = false;
+
+    progress.value = 0;
+
+    setPracticePhase('idle');
+
+    name.focus({preventScroll:true});
+
+    panel.scrollIntoView({
+      behavior:'instant',
+      block:'start'
+    });
+
+  }
+
+  library.addEventListener('click',event => {
+
+    const card = event.target.closest(
+      'button[data-pattern]'
+    );
+
+    if(card && !card.disabled && !run) {
+
+      showPractice();
+
+    }
+
+  });
+
+  another.onclick = () => showLibrary(true);
+
+  // ===== Reuse Existing Rhythm Clock =====
+
+  const originalBegin = begin;
+
+  begin = function(practice) {
+
+    if(practiceView.hidden || run) return;
+
+    originalBegin(practice);
+
+    if(!run) return;
+
+    lastStep = -1;
+    progress.value = 0;
+
+    setPracticePhase('playing');
+
+  };
+
+  const originalTick = tick;
+
+  tick = function(now) {
+
+    originalTick(now);
+
+    if(!run) return;
+
+    progress.value = Math.max(
+      0,
+      Math.min(
+        100,
+        Math.floor(
+          100*(now-run.startAt)/run.duration
+        )
+      )
+    );
+
+    if(run.current !== lastStep) {
+
+      lastStep = run.current;
+
+      refreshPracticeCopy();
+
+    }
+
+  };
+
+  // ===== Gentle Completion Feedback =====
+
+  const originalFinish = finish;
+
+  finish = function(
+    completed=false,
+    clearLight=true
+  ) {
+
+    const old = run;
+
+    originalFinish(completed,clearLight);
+
+    completedPractice = Boolean(old?.practice);
+
+    progress.value =
+      completed && old ? 100 : 0;
+
+    setPracticePhase(
+      completed && old ? 'finished' : 'idle'
+    );
+
+  };
+
+  // ===== Open Library First =====
+
+  const originalOpen = window.heartSyncOpenRhythm;
+
+  window.heartSyncOpenRhythm = () => {
+
+    originalOpen();
+
+    showLibrary();
+
+  };
+
+  $('language-select')?.addEventListener(
+    'change',
+    refreshPracticeCopy
+  );
+
+  showLibrary();
+
+  // ===== End HeartSync Focused Practice =====
 })();
 /* ===== End HeartSync Mode 2 ===== */
