@@ -9690,3 +9690,241 @@ body:has(#language-select option[value="zh"]:checked)
 }
 
 /* ===== End HeartSync 3.0 Touch the Light ===== */
+
+/* ===== HeartSync 3.0 Language Meets Rhythm ===== */
+
+#home.hs-brand-ad #hs-rhythm {
+  padding: clamp(84px, 12vw, 168px) 20px;
+  text-align: center;
+
+  background: linear-gradient(
+    180deg,
+    #FCFAFB,
+    #F4EFF9 48%,
+    #FCFAFB
+  );
+
+  overflow: hidden;
+}
+
+#home.hs-brand-ad #hs-rhythm .hs8-kicker {
+  color: #6250B4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  margin-bottom: 18px;
+}
+
+#home.hs-brand-ad #hs8-title {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: clamp(34px, 5.4vw, 76px);
+  font-weight: 660;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  color: #292648;
+}
+
+body:has(#language-select option[value="zh"]:checked)
+#home.hs-brand-ad #hs8-title {
+  font-size: clamp(32px, 4.8vw, 66px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+#home.hs-brand-ad #hs-rhythm .hs8-lead {
+  margin: 18px auto 0;
+  color: #615E78;
+  font-size: clamp(15px, 1.6vw, 18px);
+}
+
+
+/* ===== Word Stage ===== */
+
+#home #hs-rhythm .hs8-stage {
+  max-width: 860px;
+  margin: 0 auto;
+
+  padding: clamp(42px, 7vw, 90px) 0 24px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #E7DCF640,
+    transparent 70%
+  );
+}
+
+#home #hs-rhythm .hs8-word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  transition:
+    gap .65s cubic-bezier(.2,.75,.25,1);
+}
+
+#home #hs-rhythm:not([data-active="-1"]) .hs8-word {
+  gap: clamp(8px, 2.5vw, 38px);
+}
+
+
+/* ===== Interactive Syllables ===== */
+
+#home.hs-brand-ad #hs-rhythm .hs8-syllable {
+  --beat-color: #D890AA;
+
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  padding: 8px 0 20px;
+
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+
+  font-family: inherit;
+  color: #292648;
+
+  cursor: pointer;
+
+  transition: color .3s ease;
+}
+
+#home #hs-rhythm .hs8-syllable:nth-child(2) {
+  --beat-color: #A88ED7;
+}
+
+#home #hs-rhythm .hs8-syllable:nth-child(3) {
+  --beat-color: #83B3D6;
+}
+
+#home #hs-rhythm .hs8-letter {
+  font-size: clamp(48px, 10vw, 128px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+#home #hs-rhythm .hs8-dot {
+  display: block;
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+  background: var(--beat-color);
+
+  transition:
+    transform .45s ease,
+    box-shadow .45s ease;
+}
+
+#home #hs-rhythm:not([data-active="-1"])
+.hs8-syllable[aria-pressed="false"] {
+  color: #80758F;
+}
+
+#home #hs-rhythm .hs8-syllable[aria-pressed="true"] {
+  color: #6250B4;
+}
+
+#home #hs-rhythm
+.hs8-syllable[aria-pressed="true"] .hs8-dot {
+
+  transform: scale(1.5);
+
+  box-shadow:
+    0 0 0 10px #D8CCF750,
+    0 0 32px var(--beat-color);
+
+}
+
+#home #hs-rhythm .hs8-syllable:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#home #hs-rhythm .hs8-syllable:focus-visible,
+#home #hs-rhythm .hs8-link:focus-visible {
+  outline: 2px solid #6250B4;
+  outline-offset: 4px;
+}
+
+
+/* ===== Learning Message ===== */
+
+#home.hs-brand-ad #hs-rhythm .hs8-status {
+  color: #615E78;
+  font-size: 14px;
+  min-height: 3em;
+  margin-top: 12px;
+}
+
+#home.hs-brand-ad #hs-rhythm .hs8-summary {
+  color: #6250B4;
+  font-weight: 650;
+  font-size: clamp(20px, 2.4vw, 32px);
+}
+
+#home #hs-rhythm .hs8-link {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 24px;
+  color: #6250B4;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+#home #hs-rhythm .hs8-link:hover {
+  text-decoration: underline;
+}
+
+#home.hs-brand-ad #hs-rhythm .hs8-caption {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #726B83;
+}
+
+
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 740px) {
+
+  #home.hs-brand-ad #hs-rhythm {
+    padding: 76px 18px;
+  }
+
+  #home #hs-rhythm .hs8-stage {
+    padding-top: 48px;
+  }
+
+  #home #hs-rhythm .hs8-syllable {
+    gap: 18px;
+  }
+
+}
+
+
+/* ===== Sensory-friendly Motion ===== */
+
+#home:has([data-hsb-motion][aria-pressed="true"])
+#hs-rhythm * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #home #hs-rhythm * {
+    transition: none !important;
+  }
+
+}
+
+/* ===== End HeartSync 3.0 Language Meets Rhythm ===== */
