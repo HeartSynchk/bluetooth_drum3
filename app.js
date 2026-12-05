@@ -1148,18 +1148,9 @@ let firstBeatTime = null;
 
     if (!freeVisible()) return;
 
-    const raw = Number(
-      document.getElementById('drum-brightness')
-        ?.value ?? 30
-    );
 
-    const brightness = Number.isFinite(raw)
-      ? Math.max(0, Math.min(70, Math.round(raw)))
-      : 30;
-
-    const mode = document.querySelector(
-      'input[name="drum-light-mode"]:checked'
-    )?.value === 'colourful' ? 'C' : 'G';
+const { brightness, mode } =
+  window.heartSyncReadDrumLight();
 
     const completed =
       hits ? (hits - 1) % 4 + 1 : 0;
@@ -1397,47 +1388,142 @@ let firstBeatTime = null;
 })();
 
 
+
 /* ===== HeartSync Drum Brightness Control ===== */
 (function () {
-  const brightnessSlider =
-    document.getElementById('drum-brightness');
+  const slider = document.getElementById('drum-brightness');
+  const value = document.getElementById('drum-brightness-value');
+  const settings = document.getElementById('sensory-settings');
+  const play = document.getElementById('play');
 
-  const brightnessValue =
-    document.getElementById('drum-brightness-value');
+  const lightInputs = document.querySelectorAll(
+    'input[name="drum-light-mode"]'
+  );
 
-  if (!brightnessSlider || !brightnessValue) {
-    return;
+  if (!slider || !value || !settings || !play) return;
+
+  // Web: 0-100%. ESP32 protocol: 0-70.
+
+  window.heartSyncReadDrumLight = function () {
+
+    const raw = Number(slider.value);
+
+    const percent = Number.isFinite(raw)
+      ? Math.max(0, Math.min(100, Math.round(raw)))
+      : 30;
+
+    const mode = document.querySelector(
+      'input[name="drum-light-mode"]:checked'
+    )?.value === 'colourful' ? 'C' : 'G';
+
+    return {
+      percent,
+      brightness: Math.round(percent * 0.7),
+      mode
+    };
+
+  };
+
+  const visible = () =>
+    !play.hidden && !settings.hidden;
+
+  let previewed = false;
+  let timer = null;
+
+  function syncLight(preview) {
+
+    const send = window.heartSyncSendDrumCommand;
+
+    if (typeof send !== 'function') return;
+
+    const { brightness, mode } =
+      window.heartSyncReadDrumLight();
+
+    previewed = preview;
+
+    send(
+      `SYNC:${preview ? 4 : 0}:4:${brightness}:${mode}`
+    );
+
   }
+
+  window.heartSyncApplyDrumLight =
+    () => syncLight(visible());
 
   function updateBrightness() {
-    const brightness = Number(brightnessSlider.value);
 
-    // Update percentage immediately
-    brightnessValue.textContent = brightness + '%';
+    const { percent, mode } =
+      window.heartSyncReadDrumLight();
 
-    // Save the selected brightness for later use
+    value.textContent = percent + '%';
+
     window.heartSyncSession = {
       ...(window.heartSyncSession || {}),
-      drumBrightness: brightness
+      drumBrightness: percent,
+      drumLightMode:
+        mode === 'C' ? 'colourful' : 'gentle'
     };
+
+    if (visible() && timer === null) {
+
+      timer = setTimeout(() => {
+
+        timer = null;
+
+        if (visible()) syncLight(true);
+
+      }, 120);
+
+    }
+
   }
 
-  // Update while dragging the slider
-  brightnessSlider.addEventListener(
-    'input',
-    updateBrightness
+  slider.addEventListener('input', updateBrightness);
+  slider.addEventListener('change', updateBrightness);
+
+  lightInputs.forEach(input =>
+    input.addEventListener('change', updateBrightness)
   );
 
-  // Also update when the value changes
-  brightnessSlider.addEventListener(
-    'change',
-    updateBrightness
+  const observer = new MutationObserver(() => {
+
+    if (visible()) {
+
+      syncLight(true);
+
+    } else {
+
+      clearTimeout(timer);
+      timer = null;
+
+      if (previewed) {
+
+        previewed = false;
+
+        const inGame = !play.hidden &&
+          ['heartsync-demo', 'apple-learning']
+          .some(id =>
+            document.getElementById(id)?.hidden === false
+          );
+
+        if (!inGame) syncLight(false);
+
+      }
+
+    }
+
+  });
+
+  [settings, play].forEach(el =>
+    observer.observe(el, {
+      attributes: true,
+      attributeFilter: ['hidden']
+    })
   );
 
-  // Show the correct percentage when page loads
   updateBrightness();
-})();
 
+})();
 
 /* ===== HeartSync Screen Appearance ===== */
 (function () {
@@ -1831,6 +1917,8 @@ const sendDrumCommand = (command) => {
 };
 
 window.heartSyncSendDrumCommand = sendDrumCommand;
+      
+window.heartSyncApplyDrumLight?.();
 
 window.heartSyncResetPhysicalDrum = () =>
   sendDrumCommand("RESET");
@@ -2068,25 +2156,9 @@ function getCurrentTotalBeats() {
 
   if (visible()) {
 
-    const brightness = Math.round(
-      Math.min(
-        70,
-        Math.max(
-          0,
-          Number(
-            document.getElementById(
-              "drum-brightness"
-            )?.value ?? 30
-          )
-        )
-      )
-    );
-
- // ===== 使用獨立實體鼓燈光設定 =====
-
-const lightMode = document.querySelector(
-  'input[name="drum-light-mode"]:checked'
-)?.value === "colourful" ? "C" : "G";
+  
+const { brightness, mode: lightMode } =
+  window.heartSyncReadDrumLight();
 
     window.heartSyncSendDrumCommand?.(
       `SYNC:${completed}:${total}:${brightness}:${lightMode}`
