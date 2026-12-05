@@ -193,7 +193,7 @@ gameLoop();
       description: 'Learning English through rhythm, light and play.',
       aboutTitle: 'About HeartSync',
       aboutIntro: 'Discover how music, light and play come together in HeartSync.',
-      parentsTitle: 'Parents Area',
+   parentsTitle: 'Parents Studio',
       parentsIntro: "Your child's learning journey, all in one place.",
       parentsComing: 'Coming Soon',
       parentsMessage: 'Learning progress and activity records will be available in the future.',
@@ -460,7 +460,7 @@ appleWatchVoiceDone: 'Demo complete! Now try tapping twice at your own pace.',
       description: '透過節奏、燈光與遊戲，讓英語學習充滿樂趣。',
       aboutTitle: '關於 HeartSync',
       aboutIntro: '探索 HeartSync 如何將音樂、燈光與遊戲結合，讓學習充滿樂趣。',
-      parentsTitle: '家長專區',
+parentsTitle: '家長學習工作室',
       parentsIntro: '在這裡陪伴孩子的每一步學習旅程。',
       parentsComing: '即將推出',
       parentsMessage: '未來將提供學習進度與活動紀錄，方便家長了解孩子的成長。',
@@ -6737,6 +6737,80 @@ createBtn.disabled = false;
   }
 
 
+// ===== Parents Studio: local activity summary =====
+
+function renderStudio(rows) {
+
+  if (!$("hs15-overview")) return;
+
+  const available = Array.isArray(rows);
+
+  let wordCount = 0;
+  let musicCount = 0;
+  let last = null;
+
+  if (available) {
+
+    rows.forEach(r => {
+
+      if (r.kind === "word") {
+        wordCount += r.count;
+      }
+
+      if (r.kind === "music") {
+        musicCount += r.count;
+      }
+
+      if (
+        !last ||
+        Date.parse(r.last) > Date.parse(last)
+      ) {
+        last = r.last;
+      }
+
+    });
+
+  }
+
+  const total = wordCount + musicCount;
+
+  set(
+    "hs15-word-count",
+    available ? wordCount : "—"
+  );
+
+  set(
+    "hs15-music-count",
+    available ? musicCount : "—"
+  );
+
+  $("hs15-word-bar").style.width = total
+    ? `${100 * wordCount / total}%`
+    : "0%";
+
+  $("hs15-music-bar").style.width = total
+    ? `${100 * musicCount / total}%`
+    : "0%";
+
+  set(
+
+    "hs15-last",
+
+    last
+
+      ? new Date(last).toLocaleDateString(
+          zh() ? "zh-HK" : "en-GB"
+        )
+
+      : available
+
+        ? text("No record yet", "暫未有記錄")
+
+        : text("Unavailable", "暫無法讀取")
+
+  );
+
+}
   // ===== 顯示家長學習記錄 =====
 
   function render() {
@@ -6748,7 +6822,7 @@ createBtn.disabled = false;
 
     set(
       "hs-journey-practices-label",
-      text("Tap practices", "敲擊練習次數")
+     text("Completed practices", "已完成練習")
     );
 
     set(
@@ -6771,7 +6845,7 @@ createBtn.disabled = false;
     try {
 
       const rows = read();
-
+renderStudio(rows);
       const wordRows = rows.filter(
         r => r.kind === "word"
       );
@@ -6867,7 +6941,7 @@ createBtn.disabled = false;
       );
 
     } catch (error) {
-
+renderStudio(null);
       ["words", "practices", "worlds"].forEach(
         id => set("hs-journey-" + id, "—")
       );
