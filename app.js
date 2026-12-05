@@ -224,6 +224,38 @@ parentSyllablesHint: 'Leave blank for an automatic suggestion, or separate sylla
 parentGeneratePreview: 'Generate Preview',
 parentLearningPreview: 'LEARNING PREVIEW',
 parentSaveWord: 'Save to My Word Library',
+      parentLibrarySaved: 'Saved to My Word Library!',
+      parentLibraryEmptyTitle: 'Every word is a little beginning.',
+
+parentLibraryEmptyDesc: 'Create your first learning word and start growing your collection.',
+
+parentLibraryCountOne: '{n} Saved Word',
+
+parentLibraryCount: '{n} Saved Words',
+
+parentLibraryPlay: '▶ Play',
+
+parentLibraryEdit: 'Edit',
+parentLibraryEditTitle: 'Edit Learning Word',
+
+parentLibraryUpdate: 'Update Word',
+
+parentLibraryUpdated: 'Your learning word has been updated!',
+
+parentLibraryEditConflict: 'This word has changed or no longer exists. Please return to your library and open it again.',
+parentLibraryDelete: 'Delete',
+parentLibraryDeleteConfirm: 'Remove "{word}" from your word library? This action cannot be undone.',
+
+parentLibraryDeleted: '"{word}" has been removed from your word library.',
+
+parentLibraryDeleteConflict: 'This word has changed or no longer exists. Please check your library again.',
+parentLibraryLocalNotice: 'Your words are saved in this browser. Clearing website data will remove your library.',
+
+parentLibraryDuplicate: 'This word is already in your library.',
+
+parentLibraryStorageError: 'Unable to access your word library. Please check your browser storage settings.',
+
+parentLibraryInvalid: 'Please check the syllables and mark one main stressed syllable before saving.',
       // ===== Custom Learning Activity =====
 
 parentTryWord: '▶ Try Learning Activity',
@@ -231,6 +263,7 @@ parentTryWord: '▶ Try Learning Activity',
 parentCustomWorld: 'My Words',
 
 parentReturnToEditor: '← Back to Word Editor',
+      parentReturnToLibrary: '← Back to My Word Library',
 parentCustomStressRequired: 'Please mark exactly one main stressed syllable using capital letters.',
 
 parentCustomStartFailed: 'Unable to open this learning activity. Please try again.',
@@ -439,6 +472,39 @@ parentSyllablesHint: '留空即可自動建議音節，或使用圓點手動分�
 parentGeneratePreview: '生成學習預覽',
 parentLearningPreview: '學習預覽',
 parentSaveWord: '儲存至我的單詞庫',
+      parentLibrarySaved: '已成功儲存至我的單詞庫！',
+      parentLibraryEmptyTitle: '每一個單詞，都是小小的開始。',
+
+parentLibraryEmptyDesc: '建立第一個學習單詞，讓你的專屬單詞庫慢慢成長。',
+
+parentLibraryCountOne: '已儲存 {n} 個單詞',
+
+parentLibraryCount: '已儲存 {n} 個單詞',
+
+parentLibraryPlay: '▶ 開始學習',
+
+parentLibraryEdit: '編輯',
+parentLibraryEditTitle: '編輯學習單詞',
+
+parentLibraryUpdate: '更新單詞',
+
+parentLibraryUpdated: '學習單詞已成功更新！',
+
+parentLibraryEditConflict: '這個單詞已被修改或移除，請返回單詞庫重新開啟。',
+parentLibraryDelete: '刪除',
+      parentLibraryDeleteConfirm: '確定要從單詞庫移除「{word}」嗎？此操作無法復原。',
+
+parentLibraryDeleted: '已從單詞庫移除「{word}」。',
+
+parentLibraryDeleteConflict: '這個單詞已被修改或移除，請重新確認單詞庫。',
+
+parentLibraryLocalNotice: '單詞儲存於此瀏覽器。清除網站資料將會移除單詞庫。',
+
+parentLibraryDuplicate: '這個單詞已經在你的單詞庫中。',
+
+parentLibraryStorageError: '未能存取單詞庫，請檢查瀏覽器的儲存設定。',
+
+parentLibraryInvalid: '儲存前請確認音節，並標示一個主要重音。',
       // ===== Custom Learning Activity =====
 
 parentTryWord: '▶ 試玩學習活動',
@@ -446,6 +512,7 @@ parentTryWord: '▶ 試玩學習活動',
 parentCustomWorld: '我的單詞',
 
 parentReturnToEditor: '← 返回單詞編輯',
+      parentReturnToLibrary: '← 返回我的單詞庫',
       parentCustomStressRequired: '請使用大寫字母標示一個主要重音音節。',
 
 parentCustomStartFailed: '未能開啟學習活動，請再試一次。',
@@ -2742,11 +2809,24 @@ if (d.musicLevel === 3 && musicMode) {
 }
 const course = WORLD_COURSES[currentWorld];
 
+// ===== 自動判斷自訂課程返回位置 =====
+
+const customReturnKey =
+
+  document.getElementById(
+    "hs-parent-library-panel"
+  )?.hidden === false
+
+    ? "parentReturnToLibrary"
+
+    : "parentReturnToEditor";
+
+
 document.getElementById("apple-back").textContent =
 
   currentWorld === "custom"
 
-    ? appleText("parentReturnToEditor")
+    ? appleText(customReturnKey)
 
     : course.icon + " " + appleText(course.key);
 
@@ -2759,7 +2839,7 @@ if (mapButton) {
 
   mapButton.textContent =
     currentWorld === "custom"
-      ? appleText("parentReturnToEditor")
+      ? appleText(customReturnKey)
       : appleText("appleMap");
 
 }
@@ -4444,11 +4524,13 @@ function showMessage(key, params = {}) {
 
   message.textContent = content;
 
-  message.style.color = [
+message.style.color = [
     "parentAutoLoading",
     "parentAutoSuggested",
-    "parentAutoVariant"
-  ].includes(key) ? "#587C63" : "";
+    "parentAutoVariant",
+"parentLibrarySaved",
+"parentLibraryUpdated"
+].includes(key) ? "#587C63" : "";
 
 }
 
@@ -4660,6 +4742,37 @@ if (listenBtn) {
   // ===== 返回家長專區 =====
 
   backBtn.addEventListener("click", () => {
+    // ===== 編輯模式返回個人單詞庫 =====
+
+if (editingLibraryWord) {
+
+  editingLibraryWord = null;
+
+  wordInput.value = "";
+
+  syllablesInput.value = "";
+
+  invalidatePreview();
+
+
+  createPanel.hidden = true;
+
+  hero.hidden = true;
+
+  grid.hidden = true;
+
+  libraryPanel.hidden = false;
+
+
+  renderParentLibrary();
+
+  window.scrollTo(0, 0);
+
+  libraryBack.focus();
+
+  return;
+
+}
 
     createPanel.hidden = true;
 
@@ -4753,7 +4866,813 @@ if (tryBtn) {
 }
 
 // ===== End 試玩自訂學習課程 =====
+  // ===== HeartSync My Word Library V1 =====
+
+const LIBRARY_KEY =
+  "heartsync-word-library-v1";
+
+const saveBtn =
+  document.getElementById("hs-parent-save-word");
+  // ===== 目前正在編輯的單詞 =====
+
+let editingLibraryWord = null;
+
+
+function validLibraryWord(item) {
+
+  if (
+    !item ||
+    typeof item.word !== "string" ||
+    !/^[A-Za-z]{1,60}$/.test(item.word) ||
+    !Array.isArray(item.syllables) ||
+    !item.syllables.length
+  ) return false;
+
+  const parts = item.syllables;
+
+  return parts.every(part =>
+    typeof part === "string" &&
+    /^[A-Za-z]+$/.test(part)
+  ) &&
+
+    parts.join("").toLowerCase() ===
+      item.word.toLowerCase() &&
+
+    parts.filter(
+      part => part === part.toUpperCase()
+    ).length === 1 &&
+
+    item.totalBeats === parts.length;
+
+}
+
+
+// ===== 讀取個人單詞庫 =====
+
+function readParentWordLibrary() {
+
+  const raw = localStorage.getItem(LIBRARY_KEY);
+
+  if (raw === null) return [];
+
+  const words = JSON.parse(raw);
+
+  if (
+    !Array.isArray(words) ||
+    !words.every(validLibraryWord)
+  ) {
+
+    throw new Error("Invalid word library");
+
+  }
+
+  return words;
+
+}
+
+window.heartSyncReadWordLibrary =
+  readParentWordLibrary;
+
+
+// ===== 儲存自訂單詞 =====
+
+if (saveBtn) {
+
+  saveBtn.addEventListener("click", () => {
+
+    if (
+      !previewData ||
+      parents.hidden ||
+      createPanel.hidden
+    ) return;
+
+    const syllables = [...previewData.syllables];
+
+    if (syllables.length === 1) {
+
+      syllables[0] = syllables[0].toUpperCase();
+
+    }
+
+    const item = {
+
+      word: previewData.word,
+
+      syllables,
+
+      totalBeats: syllables.length,
+
+      createdAt: new Date().toISOString()
+
+    };
+
+
+    if (!validLibraryWord(item)) {
+
+      showMessage("parentLibraryInvalid");
+
+      message.scrollIntoView({
+        block: "nearest"
+      });
+
+      return;
+
+    }
+
+
+    try {
+
+      const words = readParentWordLibrary();
+// ===== 更新已儲存的單詞 =====
+
+if (editingLibraryWord) {
+
+  const editIndex = words.findIndex(saved =>
+
+    saved.word.toLowerCase() ===
+
+      editingLibraryWord.word.toLowerCase()
+
+  );
+
+
+  // ===== 保護原有資料 =====
+
+  if (
+
+    editIndex === -1 ||
+
+    JSON.stringify(words[editIndex]) !==
+      JSON.stringify(editingLibraryWord)
+
+  ) {
+
+    showMessage("parentLibraryEditConflict");
+
+  } else if (
+
+    words.some((saved, index) =>
+
+      index !== editIndex &&
+
+      saved.word.toLowerCase() ===
+        item.word.toLowerCase()
+
+    )
+
+  ) {
+
+    showMessage("parentLibraryDuplicate");
+
+  } else {
+
+
+    // ===== 更新原有紀錄 =====
+
+    const updated = {
+
+      ...words[editIndex],
+
+      ...item,
+
+      createdAt:
+        words[editIndex].createdAt ??
+        item.createdAt,
+
+      updatedAt: new Date().toISOString()
+
+    };
+
+
+    words[editIndex] = updated;
+
+
+    localStorage.setItem(
+
+      LIBRARY_KEY,
+
+      JSON.stringify(words)
+
+    );
+
+
+    editingLibraryWord = updated;
+
+    showMessage("parentLibraryUpdated");
+
+  }
+
+
+  message.scrollIntoView({
+
+    block: "nearest"
+
+  });
+
+  return;
+
+}
+
+// ===== End 更新已儲存的單詞 =====
+      if (words.some(saved =>
+
+        saved.word.toLowerCase() ===
+          item.word.toLowerCase()
+
+      )) {
+
+        showMessage("parentLibraryDuplicate");
+
+      } else {
+
+        words.push(item);
+
+        localStorage.setItem(
+          LIBRARY_KEY,
+          JSON.stringify(words)
+        );
+
+        showMessage("parentLibrarySaved");
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "HeartSync word library:",
+        error
+      );
+
+      showMessage("parentLibraryStorageError");
+
+    }
+
+    message.scrollIntoView({
+      block: "nearest"
+    });
+
+  });
+
+}
+
+// ===== End HeartSync My Word Library V1 =====
+  // ===== HeartSync My Word Library Display =====
+
+const libraryBtn =
+  document.getElementById("hs-parent-library-btn");
+
+const libraryPanel =
+  document.getElementById("hs-parent-library-panel");
+
+const libraryBack =
+  document.getElementById("hs-parent-library-back");
+
+const libraryAdd =
+  document.getElementById("hs-parent-library-add");
+
+const libraryCount =
+  document.getElementById("hs-parent-library-count");
+
+const libraryList =
+  document.getElementById("hs-parent-library-list");
+
+const libraryEmpty =
+  document.getElementById("hs-parent-library-empty");
+
+const libraryMessage =
+  document.getElementById("hs-parent-library-message");
+
+
+// ===== 生成單詞卡片 =====
+
+function createLibraryCard(item) {
+
+  const card = document.createElement("article");
+
+  card.className = "hs-library-card";
+
+
+  // ===== 單詞及拍數 =====
+
+  const heading = document.createElement("div");
+
+  heading.className =
+    "hs-library-card-heading";
+
+  const title = document.createElement("h3");
+
+  title.textContent = item.word;
+
+
+  const beats = document.createElement("span");
+
+  beats.className = "hs-library-beats";
+
+  beats.textContent = t(
+
+    item.totalBeats === 1
+
+      ? "parentBeatCountOne"
+
+      : "parentBeatCount"
+
+  ).replace("{n}", item.totalBeats);
+
+
+  heading.append(title, beats);
+
+  card.appendChild(heading);
+
+
+  // ===== 音節及主要重音 =====
+
+  const syllableRow =
+    document.createElement("div");
+
+  syllableRow.className =
+    "hs-library-syllables";
+
+
+  item.syllables.forEach(part => {
+
+    const span = document.createElement("span");
+
+    span.className = "hs-parent-syllable";
+
+    span.textContent = part;
+
+    if (part === part.toUpperCase()) {
+
+      span.classList.add("is-stressed");
+
+    }
+
+    syllableRow.appendChild(span);
+
+  });
+
+
+  card.appendChild(syllableRow);
+
+
+  // ===== 操作按鈕 =====
+
+  const actions = document.createElement("div");
+
+  actions.className = "hs-library-actions";
+
+
+  const playBtn = document.createElement("button");
+
+  playBtn.type = "button";
+
+  playBtn.className = "hs-library-play";
+
+  playBtn.textContent = t("parentLibraryPlay");
+
+
+  const editBtn = document.createElement("button");
+
+  editBtn.type = "button";
+
+  editBtn.className = "hs-library-edit";
+
+  editBtn.textContent = t("parentLibraryEdit");
+
+// ===== 編輯已儲存的單詞 =====
+
+editBtn.addEventListener("click", () => {
+
+  if (parents.hidden || libraryPanel.hidden) return;
+
+  invalidatePreview();
+
+
+  // ===== 記錄原有單詞資料 =====
+
+  editingLibraryWord = {
+
+    ...item,
+
+    syllables: [...item.syllables]
+
+  };
+
+
+  // ===== 自動填入原有內容 =====
+
+  wordInput.value = item.word;
+
+  syllablesInput.value =
+    item.syllables.join(" · ");
+
+
+  previewData = {
+
+    word: item.word,
+
+    syllables: [...item.syllables],
+
+    totalBeats: item.totalBeats
+
+  };
+
+
+  // ===== 開啟編輯介面 =====
+
+  libraryPanel.hidden = true;
+
+  createBtn.click();
+
+  renderPreview();
+
+});
+
+
+  const deleteBtn = document.createElement("button");
+
+  deleteBtn.type = "button";
+
+  deleteBtn.className = "hs-library-delete";
+
+  deleteBtn.textContent = t("parentLibraryDelete");
+
+// ===== 刪除已儲存的單詞 =====
+
+deleteBtn.addEventListener("click", () => {
+
+  if (parents.hidden || libraryPanel.hidden) return;
+
+
+  // ===== 刪除前確認 =====
+
+  const confirmed = window.confirm(
+
+    t("parentLibraryDeleteConfirm")
+      .replace("{word}", item.word)
+
+  );
+
+  if (!confirmed) return;
+
+
+  try {
+
+    const words = readParentWordLibrary();
+
+
+    // ===== 尋找原有單詞 =====
+
+    const index = words.findIndex(saved =>
+
+      saved.word.toLowerCase() ===
+        item.word.toLowerCase()
+
+    );
+
+
+    // ===== 防止誤刪已修改的資料 =====
+
+    if (
+
+      index === -1 ||
+
+      JSON.stringify(words[index]) !==
+        JSON.stringify(item)
+
+    ) {
+
+      renderParentLibrary();
+
+      libraryMessage.textContent =
+        t("parentLibraryDeleteConflict");
+
+      libraryAdd.focus();
+
+      return;
+
+    }
+
+
+    // ===== 移除指定單詞 =====
+
+    words.splice(index, 1);
+
+
+    // ===== 更新瀏覽器儲存資料 =====
+
+    localStorage.setItem(
+
+      LIBRARY_KEY,
+
+      JSON.stringify(words)
+
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      "HeartSync delete word:",
+      error
+    );
+
+    libraryMessage.textContent =
+      t("parentLibraryStorageError");
+
+    return;
+
+  }
+
+
+  // ===== 更新單詞庫畫面 =====
+
+  renderParentLibrary();
+
+  libraryMessage.textContent =
+    t("parentLibraryDeleted")
+      .replace("{word}", item.word);
+
+  libraryAdd.focus();
+
+});
+
+// ===== End 刪除已儲存的單詞 =====
+
+
+  // ===== 開啟已儲存單詞的學習課程 =====
+
+  playBtn.addEventListener("click", () => {
+
+    if (parents.hidden || libraryPanel.hidden) return;
+
+    libraryMessage.textContent = "";
+
+    stopParentSpeech();
+
+
+    try {
+
+      const opened =
+        window.heartSyncOpenCustomCourse?.(item);
+
+      if (!opened) {
+
+        libraryMessage.textContent =
+          t("parentCustomStartFailed");
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "HeartSync library activity:",
+        error
+      );
+
+      window.heartSyncNavigate?.("parents");
+
+      libraryMessage.textContent =
+        t("parentCustomStartFailed");
+
+    }
+
+  });
+
+
+  actions.append(playBtn, editBtn, deleteBtn);
+
+  card.appendChild(actions);
+
+  return card;
+
+}
+
+
+// ===== 讀取及顯示個人單詞庫 =====
+
+function renderParentLibrary() {
+
+  libraryList.replaceChildren();
+
+  libraryMessage.textContent = "";
+
+  libraryEmpty.hidden = true;
+
+  libraryCount.textContent = "";
+
+
+  try {
+
+    const words = readParentWordLibrary();
+
+
+    libraryCount.textContent = t(
+
+      words.length === 1
+
+        ? "parentLibraryCountOne"
+
+        : "parentLibraryCount"
+
+    ).replace("{n}", words.length);
+
+
+    // ===== 沒有已儲存單詞 =====
+
+    if (!words.length) {
+
+      libraryEmpty.hidden = false;
+
+      return;
+
+    }
+
+
+    // ===== 自動生成所有單詞卡片 =====
+
+    words.forEach(item => {
+
+      libraryList.appendChild(
+        createLibraryCard(item)
+      );
+
+    });
+
+
+  } catch (error) {
+
+    console.error(
+      "HeartSync read library:",
+      error
+    );
+
+    libraryMessage.textContent =
+      t("parentLibraryStorageError");
+
+  }
+
+}
+
+
+// ===== 開啟及關閉單詞庫 =====
+
+if (
+  libraryBtn &&
+  libraryPanel &&
+  libraryBack &&
+  libraryAdd &&
+  libraryCount &&
+  libraryList &&
+  libraryEmpty &&
+  libraryMessage
+) {
+
+
+  // ===== 開啟 My Word Library =====
+
+  libraryBtn.addEventListener("click", () => {
+
+    stopParentSpeech();
+
+    hero.hidden = true;
+
+    grid.hidden = true;
+
+    createPanel.hidden = true;
+
+    libraryPanel.hidden = false;
+
+    renderParentLibrary();
+
+    window.scrollTo(0, 0);
+
+    libraryBack.focus();
+
+  });
+
+
+  // ===== 返回家長專區 =====
+
+  libraryBack.addEventListener("click", () => {
+
+    libraryPanel.hidden = true;
+
+    hero.hidden = false;
+
+    grid.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    libraryBtn.focus();
+
+  });
+
+
+  // ===== 建立新單詞 =====
+
+  libraryAdd.addEventListener("click", () => {
+
+    libraryPanel.hidden = true;
+
+    wordInput.value = "";
+
+    syllablesInput.value = "";
+
+    invalidatePreview();
+
+    createBtn.click();
+
+  });
+
+
+  // ===== 中英文切換 =====
+
+  languageSelect?.addEventListener("change", () => {
+
+    if (!libraryPanel.hidden) {
+
+      renderParentLibrary();
+
+    }
+
+  });
+
+
+  // ===== 同步其他分頁的單詞庫更新 =====
+
+  window.addEventListener("storage", event => {
+
+    if (
+      (event.key === LIBRARY_KEY || event.key === null) &&
+      !libraryPanel.hidden
+    ) {
+
+      renderParentLibrary();
+
+    }
+
+  });
+
+
+  // ===== 正式啟用單詞庫按鈕 =====
+
+  libraryBtn.disabled = false;
+
+}
+
+// ===== End HeartSync My Word Library Display =====
   function renderPreview() {
+   // ===== 自動切換建立及編輯模式 =====
+
+const editing = editingLibraryWord !== null;
+
+const editorTitle = document.getElementById(
+  "hs-parent-create-title"
+);
+
+const titleKey = editing
+
+  ? "parentLibraryEditTitle"
+
+  : "parentsCreateTitle";
+
+
+if (editorTitle) {
+
+  editorTitle.dataset.i18n = titleKey;
+
+  editorTitle.textContent = t(titleKey);
+
+}
+
+
+const backKey = editing
+
+  ? "parentReturnToLibrary"
+
+  : "back";
+
+backBtn.dataset.i18n = backKey;
+
+backBtn.textContent = t(backKey);
+
+
+if (saveBtn) {
+
+  const saveKey = editing
+
+    ? "parentLibraryUpdate"
+
+    : "parentSaveWord";
+
+  saveBtn.dataset.i18n = saveKey;
+
+  saveBtn.textContent = t(saveKey);
+
+  saveBtn.disabled = !previewData;
+
+}
     if (tryBtn) {
 
   tryBtn.disabled = !previewData;
@@ -5045,14 +5964,15 @@ function invalidatePreview() {
 
   requestId++;
 
+  stopParentSpeech();
+
   previewData = null;
 
-  preview.hidden = true;
+  renderPreview();
 
   showMessage("");
 
 }
-
 
 // 更換單詞時清除舊音節
 
