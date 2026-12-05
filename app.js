@@ -4630,6 +4630,7 @@ function tapApple() {
     currentWorld !== "custom"
   ) {
 
+    journeyPracticed.add(currentWord);
     window.heartSyncRecordPractice?.(
       getCurrentWordData().word,
       currentWorld,
@@ -5072,7 +5073,7 @@ function openCourse(id) {
   if (!memoryPanel.hidden) {
     closeMemoryAdventure();
   }
-
+journeyPracticed.clear();
   currentWorld = id;
 
   wordOrder = WORLD_COURSES[id].words;
@@ -5356,19 +5357,10 @@ wordNext.addEventListener("click", () => {
   }
 
 
-  // ===== 保留八大世界記憶大冒險 =====
 
-  if (
-    currentWord === wordOrder[wordOrder.length - 1]
-  ) {
+  // ===== HeartSync Level Milestones =====
 
-    openMemoryAdventure();
-
-  } else {
-
-    changeWord(1);
-
-  }
+  advanceJourney();
 
 });
 
@@ -5549,34 +5541,145 @@ new MutationObserver(() => {
 
 });
 
-  // ===== Fruits Memory Adventure =====
+
+// ===== HeartSync Journey Milestones & Memory Adventure =====
+
+const journeyPracticed = new Set();
 
 const memoryPanel = document.createElement("section");
-
 memoryPanel.className = "hs-memory-panel";
 memoryPanel.hidden = true;
 
 memoryPanel.innerHTML = `
-  <h2 id="memory-title"></h2>
-  <p id="memory-position"></p>
+  <style>
+    #hs-journey-milestone .hs-level-strip {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:18px auto;
+    }
 
-  <img id="memory-host" class="memory-mascot" alt="">
+    #hs-journey-milestone .hs-level-strip span {
+      padding:8px 14px;
+      border-radius:20px;
+      background:#F4E9DB;
+    }
 
-  <h3 id="memory-question"></h3>
+    #hs-journey-milestone .hs-level-strip .current {
+      background:#F5DFA3;
+      font-weight:bold;
+    }
 
-  <button id="memory-listen"></button>
-  <button id="memory-hint"></button>
+    #hs-journey-milestone .hs-journey-primary,
+    #memory-confirm {
+      background:#E5EFDF;
+      color:#52754C;
+    }
 
-  <div id="memory-options"></div>
+    #memory-options .is-selected {
+      outline:3px solid #8971CD;
+      outline-offset:2px;
+    }
 
-  <div class="memory-guide">
-    <img src="assets/mascots/xingxing01_ready.png"
-         alt="Xingxing">
-    <p id="memory-feedback" role="status"></p>
+    #memory-drum-pad {
+      min-width:130px;
+      min-height:110px;
+      border-radius:50%;
+      border:5px solid #C8B5DF;
+      background:#F2E8FA;
+      color:#55418D;
+    }
+
+    #memory-taps {
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .hs-memory-panel button:disabled {
+      opacity:.55;
+      cursor:default;
+    }
+  </style>
+
+  <div id="hs-journey-milestone" hidden>
+
+    <div id="hs-level-strip"
+         class="hs-level-strip"></div>
+
+    <img class="memory-mascot"
+         src="assets/mascots/xingxing04_finish.png"
+         alt="">
+
+    <h2 id="hs-milestone-title"
+        tabindex="-1"></h2>
+
+    <h3 id="hs-milestone-praise"></h3>
+    <p id="hs-milestone-detail"></p>
+
+    <h3 id="hs-milestone-next-title"></h3>
+    <p id="hs-milestone-next-copy"></p>
+
+    <button type="button"
+            id="hs-milestone-continue"
+            class="hs-journey-primary"></button>
+
+    <button type="button"
+            id="hs-milestone-review"></button>
+
+    <button type="button"
+            id="hs-milestone-finish"></button>
+
   </div>
 
-  <button id="memory-back"></button>
-  <button id="memory-next"></button>
+  <div id="hs-memory-quiz" hidden>
+
+    <h2 id="memory-title" tabindex="-1"></h2>
+    <p id="memory-position"></p>
+
+    <img id="memory-host"
+         class="memory-mascot" alt="">
+
+    <h3 id="memory-question"></h3>
+
+    <button type="button"
+            id="memory-listen"></button>
+
+    <button type="button"
+            id="memory-hint"></button>
+
+    <div id="memory-options"></div>
+
+    <p id="memory-drum-guide"></p>
+
+    <button type="button"
+            id="memory-drum-pad"></button>
+
+    <p id="memory-taps"></p>
+
+    <button type="button"
+            id="memory-clear"></button>
+
+    <button type="button"
+            id="memory-confirm"></button>
+
+    <div class="memory-guide">
+
+      <img src="assets/mascots/xingxing01_ready.png"
+           alt="">
+
+      <p id="memory-feedback"
+         role="status"></p>
+
+    </div>
+
+    <button type="button"
+            id="memory-next"></button>
+
+    <button type="button"
+            id="memory-back"></button>
+
+  </div>
 `;
 
 applePage.appendChild(memoryPanel);
@@ -5584,280 +5687,956 @@ applePage.appendChild(memoryPanel);
 const mem = id =>
   memoryPanel.querySelector("#" + id);
 
+const say = (en, cn) => zh() ? cn : en;
+
+let journeyStage = "";
+let milestoneLevel = 1;
+let milestoneNext = null;
+
 let memoryQuestions = [];
 let memoryIndex = 0;
+let memorySelected = -1;
+let memoryTaps = 0;
 let memoryAnswered = false;
 let memoryTried = false;
 let memoryHint = false;
 
-function shuffleMemory(items) {
-  const list = [...items];
+// ===== Level Names =====
 
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
+const levelNames = [
 
-  return list;
+  ["Simple Beats","簡單節拍"],
+
+  ["Feel the Pause","感受停頓"],
+
+  ["Create a Rhythm","創造節奏"]
+
+];
+
+function levelName(n) {
+
+  return say(
+    "Level " + n + " · " + levelNames[n-1][0],
+    "第 " + n + " 關 · " + levelNames[n-1][1]
+  );
+
 }
 
-function openMemoryAdventure() {
+// ===== Physical Drum Control =====
+
+function quizVisible() {
+
+  return journeyStage === "quiz" &&
+    !memoryPanel.hidden &&
+    !applePage.hidden &&
+    !document.getElementById("play").hidden &&
+    !document.hidden;
+
+}
+
+function quizLight(n = 0, total = 4) {
+
+  const light =
+    window.heartSyncReadDrumLight?.();
+
+  if (!light) return;
+
+  window.heartSyncSendDrumCommand?.(
+    `SYNC:${Math.min(n,total)}:${total}:${light.brightness}:${light.mode}`
+  );
+
+}
+
+// ===== Journey Screen Management =====
+
+function showJourneyStage(stage) {
+
   stopAppleDemo();
   clearPoses();
 
-  memoryQuestions = shuffleMemory(wordOrder)
-    .map(word => ({
-      type: "fruit",
-      answer: word,
-      options: shuffleMemory([
-        word,
-        ...shuffleMemory(
-          wordOrder.filter(w => w !== word)
-        ).slice(0, 2)
-      ])
-    }));
-
-  memoryQuestions.push(
-    {
-      en: "Which note lasts one beat?",
-      zh: "哪個音符代表一拍？",
-      answer: "♩",
-      options: ["♩", "♪", "rest"]
-    },
-    {
-      en: "Which note lasts half a beat?",
-      zh: "哪個音符代表半拍？",
-      answer: "♪",
-      options: ["♩", "♪", "rest"]
-    },
-    {
-      en: "Which symbol means one beat of silence?",
-      zh: "哪個符號代表安靜一拍？",
-      answer: "rest",
-      options: ["♩", "♪", "rest"]
-    },
-    {
-      en: "Which rhythm lasts two beats?",
-      zh: "哪個節奏合起來是兩拍？",
-      answer: "♩ ♪ ♪",
-      options: ["♩", "♩ ♪ ♪", "♪ ♪"]
-    }
-  );
-
-  memoryIndex = 0;
-  memoryAnswered = false;
-  memoryTried = false;
-  memoryHint = false;
+  journeyStage = stage;
 
   applePage.classList.add("hs-memory-open");
+
   memoryPanel.hidden = false;
 
-  renderMemory();
-  memoryPanel.scrollIntoView();
+  mem("hs-journey-milestone").hidden =
+    stage !== "break";
+
+  mem("hs-memory-quiz").hidden =
+    stage !== "quiz";
+
+  window.heartSyncSendDrumCommand?.("FREE");
+
 }
-
-function renderMemory() {
-  const q = memoryQuestions[memoryIndex];
-  const fruit = q?.type === "fruit";
-
-mem("memory-title").textContent =
-  appleText(WORLD_COURSES[currentWorld].key) +
-  (zh() ? "記憶大冒險" : " Memory Adventure");
-
-  mem("memory-position").textContent = q
-    ? `${memoryIndex + 1} / ${memoryQuestions.length}`
-    : "⭐";
-
-  mem("memory-host").src = mascotFolder +
-    (!q
-      ? "xingxing04_finish.png"
-      : fruit
-        ? "XinXin_01_ready.png"
-        : "01_ready.png");
-
-  mem("memory-question").textContent = !q
-    ? zh()
-      ? "完成水果記憶大冒險！"
-      : "Adventure complete!"
-    : fruit
-      ? zh()
-        ? "聽一聽，找出正確的水果！"
-        : "Listen and find the fruit!"
-      : zh() ? q.zh : q.en;
-
-  mem("memory-listen").hidden = !fruit;
-  mem("memory-hint").hidden = !fruit;
-
-  mem("memory-listen").textContent = zh()
-    ? "🔊 聽一聽"
-    : "🔊 Listen";
-
-  mem("memory-hint").textContent =
-    fruit && memoryHint
-      ? WORD_RHYTHMS[q.answer].word
-      : zh() ? "看看單字" : "Show the Word";
-
-  mem("memory-back").textContent = zh()
-    ? "返回水果課程"
-    : "Back to Fruits";
-
-  mem("memory-next").textContent = !q
-    ? zh() ? "再玩一次" : "Play Again"
-    : memoryAnswered
-      ? zh() ? "下一題" : "Next"
-      : zh() ? "跳到下一題" : "Skip / Next";
-
-  const options = mem("memory-options");
-  options.replaceChildren();
-
-  if (q) {
-    q.options.forEach(value => {
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.className = "memory-option";
-
-      if (fruit) {
-        const d = WORD_RHYTHMS[value];
-
-        const picture = document.createElement("div");
-        picture.className = "memory-picture";
-
-        const img = document.createElement("img");
-img.src = coursePicture(d, true);
-        img.alt = d.word;
-
-        picture.appendChild(img);
-        button.appendChild(picture);
-
-      } else if (value === "rest") {
-        button.innerHTML = quarterRestSVG(48);
-
-        button.setAttribute(
-          "aria-label",
-          zh() ? "四分休止符" : "Quarter Rest"
-        );
-
-      } else {
-        button.textContent = value;
-      }
-
-      if (memoryAnswered && value === q.answer) {
-        button.classList.add("is-match");
-      }
-
-      button.addEventListener("click", () => {
-        if (memoryAnswered) return;
-
-        memoryAnswered = value === q.answer;
-        memoryTried = true;
-
-        renderMemory();
-      });
-
-      options.appendChild(button);
-    });
-  }
-
-  mem("memory-feedback").textContent = !q
-    ? zh()
-      ? "謝謝你和我們一起探索水果世界！"
-      : "Thank you for exploring the fruit world with us!"
-    : memoryAnswered
-      ? zh() ? "做得好！" : "Well done!"
-      : memoryTried
-        ? zh()
-          ? "我們可以再試一次！"
-          : "Let's try another one!"
-        : zh()
-          ? "慢慢來，按照自己的速度學習。"
-          : "Take your time. Learn at your own pace.";
-}
-
-mem("memory-listen").addEventListener("click", () => {
-  const q = memoryQuestions[memoryIndex];
-
-  if (q?.type !== "fruit") return;
-
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-
-    const voice = new SpeechSynthesisUtterance(
-      WORD_RHYTHMS[q.answer].word
-    );
-
-    voice.lang = "en-US";
-    voice.rate = 0.85;
-
-    voice.onerror = () => {
-      if (!memoryPanel.hidden &&
-          memoryQuestions[memoryIndex] === q) {
-        memoryHint = true;
-        renderMemory();
-      }
-    };
-
-    speechSynthesis.speak(voice);
-
-  } else {
-    memoryHint = true;
-    renderMemory();
-  }
-});
-
-mem("memory-hint").addEventListener("click", () => {
-  memoryHint = true;
-  renderMemory();
-});
-
-mem("memory-next").addEventListener("click", () => {
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-
-  if (memoryIndex >= memoryQuestions.length) {
-    openMemoryAdventure();
-    return;
-  }
-
-  memoryIndex++;
-  memoryAnswered = false;
-  memoryTried = false;
-  memoryHint = false;
-
-  renderMemory();
-});
 
 function closeMemoryAdventure() {
+
+  journeyStage = "";
+
   memoryPanel.hidden = true;
+
   applePage.classList.remove("hs-memory-open");
 
   if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
   }
+
+  window.heartSyncSendDrumCommand?.("FREE");
+
 }
 
-mem("memory-back").addEventListener("click", () => {
+function finishJourney() {
+
   closeMemoryAdventure();
-  refreshAppleText();
-  actualPoses();
-});
+
+  applePage.hidden = true;
+  worldPage.hidden = false;
+
+  worldPage.scrollIntoView();
+
+  document.getElementById(
+    "world-" + currentWorld + "-btn"
+  )?.focus({preventScroll:true});
+
+}
+
+// ===== Level Transition =====
+
+function advanceJourney() {
+
+  const i = wordOrder.indexOf(currentWord);
+
+  const next = wordOrder[i+1];
+
+  const level = getCurrentWordData().musicLevel;
+
+  if (
+    next &&
+    WORD_RHYTHMS[next].musicLevel === level
+  ) {
+
+    changeWord(1);
+
+    return;
+
+  }
+
+  milestoneLevel = level;
+
+  milestoneNext = next || null;
+
+  showJourneyStage("break");
+
+  renderMilestone();
+
+  memoryPanel.scrollIntoView();
+
+  mem("hs-milestone-title")
+    .focus({preventScroll:true});
+
+}
+
+// ===== Gentle Celebration =====
+
+function renderMilestone() {
+
+  const level = milestoneLevel;
+
+  const words = wordOrder.filter(
+    k => WORD_RHYTHMS[k].musicLevel === level
+  );
+
+  const complete = words.every(
+    k => journeyPracticed.has(k)
+  );
+
+  const strip = mem("hs-level-strip");
+
+  strip.replaceChildren(
+    ...[1,2,3].map(n => {
+
+      const node =
+        document.createElement("span");
+
+      node.textContent = say(
+        "Level " + n,
+        "第 " + n + " 關"
+      );
+
+      if (n === level) {
+        node.className = "current";
+      }
+
+      return node;
+
+    })
+  );
+
+  mem("hs-milestone-title").textContent = complete
+
+    ? say(
+        "Level " + level + " complete!",
+        "第 " + level + " 關練習完成！"
+      )
+
+    : say(
+        "Level " + level + " · Time for a break",
+        "第 " + level + " 關 · 休息一下"
+      );
+
+  mem("hs-milestone-praise").textContent = [
+
+    say(
+      "Great work!",
+      "做得好！"
+    ),
+
+    say(
+      "Wonderful exploring!",
+      "很棒的探索！"
+    ),
+
+    say(
+      "Look how far you've come!",
+      "看看你已走了多遠！"
+    )
+
+  ][level-1];
+
+  mem("hs-milestone-detail").textContent = say(
+    "Every attempt matters. Take your time.",
+    "每一次嘗試都值得肯定，慢慢來就好。"
+  );
+
+  mem("hs-milestone-next-title").textContent =
+    milestoneNext
+
+      ? levelName(
+          WORD_RHYTHMS[milestoneNext].musicLevel
+        )
+
+      : say(
+          "Memory Adventure · Optional",
+          "記憶大冒險 · 自願參加"
+        );
+
+  mem("hs-milestone-next-copy").textContent =
+    milestoneNext
+
+      ? say(
+          "Ready for a new discovery?",
+          "準備好探索下一關了嗎？"
+        )
+
+      : say(
+          "Try a little word and rhythm challenge, or finish for now.",
+          "可以試試單詞與節奏小挑戰，也可以現在結束。"
+        );
+
+  mem("hs-milestone-continue").textContent =
+    milestoneNext
+
+      ? say(
+          "Continue to Level " +
+          WORD_RHYTHMS[milestoneNext].musicLevel,
+
+          "進入第 " +
+          WORD_RHYTHMS[milestoneNext].musicLevel +
+          " 關"
+        )
+
+      : say(
+          "Try Memory Adventure",
+          "試玩記憶大冒險"
+        );
+
+  mem("hs-milestone-review").textContent = say(
+    "Practise this level again",
+    "重練這一關"
+  );
+
+  mem("hs-milestone-finish").textContent = say(
+    "Finish for now",
+    "今天先到這裏"
+  );
+
+}
+
+// ===== Continue or Review =====
+
+function goToJourneyWord(key) {
+
+  closeMemoryAdventure();
+
+  currentWord = key;
+
+  musicMode = false;
+
+  resetApple();
+
+  applePage.scrollIntoView();
+
+}
+
+mem("hs-milestone-continue").onclick = () => {
+
+  if (milestoneNext) {
+
+    goToJourneyWord(milestoneNext);
+
+  } else {
+
+    openMemoryAdventure();
+
+  }
+
+};
+
+mem("hs-milestone-review").onclick = () => {
+
+  const key = wordOrder.find(
+    k => WORD_RHYTHMS[k].musicLevel === milestoneLevel
+  );
+
+  if (key) goToJourneyWord(key);
+
+};
+
+mem("hs-milestone-finish").onclick =
+  finishJourney;
+
+// ===== Optional Memory Adventure =====
+
+function shuffleMemory(items) {
+
+  const list = [...items];
+
+  for (let i=list.length-1;i>0;i--) {
+
+    const j = Math.floor(
+      Math.random()*(i+1)
+    );
+
+    [list[i],list[j]] = [list[j],list[i]];
+
+  }
+
+  return list;
+
+}
+
+function resetMemoryAnswer() {
+
+  memorySelected = -1;
+  memoryTaps = 0;
+  memoryAnswered = false;
+  memoryTried = false;
+  memoryHint = false;
+
+  quizLight();
+
+}
+
+function openMemoryAdventure() {
+
+  // One real drum-count question from each level.
+
+  const tapKeys = new Set(
+
+    [1,2,3].map(level =>
+
+      wordOrder.filter(
+        k => WORD_RHYTHMS[k].musicLevel === level
+      )
+
+      .sort((a,b) =>
+        WORD_RHYTHMS[b].syllables.length -
+        WORD_RHYTHMS[a].syllables.length
+      )[0]
+
+    )
+
+  );
+
+  memoryQuestions =
+    shuffleMemory(wordOrder).map(word =>
+
+      tapKeys.has(word)
+
+        ? {
+
+            type:"tap",
+            word,
+            answer:WORD_RHYTHMS[word].syllables.length
+
+          }
+
+        : {
+
+            type:"word",
+            answer:word,
+
+            options:shuffleMemory([
+
+              word,
+
+              ...shuffleMemory(
+                wordOrder.filter(k=>k!==word)
+              ).slice(0,2)
+
+            ])
+
+          }
+
+    );
+
+  // Original music knowledge questions
+
+  memoryQuestions.push(
+
+    {
+      en:"Which note lasts one beat?",
+      zh:"哪個音符代表一拍？",
+      answer:"♩",
+      options:["♩","♪","rest"]
+    },
+
+    {
+      en:"Which note lasts half a beat?",
+      zh:"哪個音符代表半拍？",
+      answer:"♪",
+      options:["♩","♪","rest"]
+    },
+
+    {
+      en:"Which symbol means one beat of silence?",
+      zh:"哪個符號代表安靜一拍？",
+      answer:"rest",
+      options:["♩","♪","rest"]
+    },
+
+    {
+      en:"Which rhythm lasts two beats?",
+      zh:"哪個節奏合起來是兩拍？",
+      answer:"♩ ♪ ♪",
+      options:["♩","♩ ♪ ♪","♪ ♪"]
+    }
+
+  );
+
+  memoryIndex = 0;
+
+  showJourneyStage("quiz");
+
+  resetMemoryAnswer();
+
+  renderMemory();
+
+  memoryPanel.scrollIntoView();
+
+  mem("memory-title")
+    .focus({preventScroll:true});
+
+}
+
+// ===== Render Current Question =====
+
+function renderMemory() {
+
+  const q = memoryQuestions[memoryIndex];
+
+  const tap = q?.type === "tap";
+
+  const word = q?.type === "word";
+
+  mem("memory-title").textContent =
+
+    appleText(WORLD_COURSES[currentWorld].key) +
+
+    say(" Memory Adventure","記憶大冒險");
+
+  mem("memory-position").textContent = q
+
+    ? `${memoryIndex+1} / ${memoryQuestions.length}`
+
+    : "✦";
+
+  mem("memory-host").src = mascotFolder +
+
+    (!q
+
+      ? "xingxing04_finish.png"
+
+      : tap
+
+        ? "01_ready.png"
+
+        : "XinXin_01_ready.png");
+
+  mem("memory-question").textContent = !q
+
+    ? say(
+        "Thank you for exploring!",
+        "謝謝你的探索！"
+      )
+
+    : tap
+
+      ? say(
+          "Tap once for each syllable: ",
+          "每個音節敲一下："
+        ) + WORD_RHYTHMS[q.word].word
+
+      : word
+
+        ? say(
+            "Listen and choose the matching picture.",
+            "聽一聽，找出相應圖片。"
+          )
+
+        : say(q.en,q.zh);
+
+  mem("memory-listen").hidden = !(tap || word);
+
+  mem("memory-hint").hidden = !word;
+
+  mem("memory-listen").textContent = say(
+    "🔊 Listen",
+    "🔊 聽一聽"
+  );
+
+  mem("memory-hint").textContent = say(
+    "Show the word",
+    "看看單字"
+  );
+
+  mem("memory-back").textContent = say(
+    "Finish for now",
+    "今天先到這裏"
+  );
+
+  const options = mem("memory-options");
+
+  options.replaceChildren();
+
+  (q?.options || []).forEach((value,i) => {
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+    button.className = "memory-option";
+
+    if (word) {
+
+      const img = document.createElement("img");
+
+      img.src = coursePicture(
+        WORD_RHYTHMS[value],true
+      );
+
+      img.alt = WORD_RHYTHMS[value].word;
+
+      const picture =
+        document.createElement("div");
+
+      picture.className = "memory-picture";
+
+      picture.append(img);
+
+      button.append(picture);
+
+    } else if (value === "rest") {
+
+      button.innerHTML = quarterRestSVG(48);
+
+      button.setAttribute(
+        "aria-label",
+        say("Quarter Rest","四分休止符")
+      );
+
+    } else {
+
+      button.textContent = value;
+
+    }
+
+    button.onclick = () =>
+      selectMemoryOption(i);
+
+    options.append(button);
+
+  });
+
+  updateMemoryAnswer();
+
+}
+
+// ===== Answer and Drum Interface =====
+
+function updateMemoryAnswer() {
+
+  const q = memoryQuestions[memoryIndex];
+
+  const tap = q?.type === "tap";
+
+  mem("memory-drum-guide").textContent = !q
+
+    ? ""
+
+    : tap
+
+      ? say(
+          "Tap the real or on-screen drum, then confirm.",
+          "敲實體鼓或網頁鼓，完成後按確認。"
+        )
+
+      : say(
+          "Tap the drum to cycle through choices, or select on screen.",
+          "敲鼓切換選項，或直接點選圖片／音符，再按確認。"
+        );
+
+  mem("memory-drum-pad").hidden = !q;
+
+  mem("memory-drum-pad").textContent = tap
+
+    ? say("🥁 Tap","🥁 敲鼓")
+
+    : say("🥁 Next choice","🥁 下一個選項");
+
+  mem("memory-drum-pad").disabled =
+    memoryAnswered;
+
+  mem("memory-taps").textContent = !q
+
+    ? ""
+
+    : tap
+
+      ? say("Taps: ","敲擊次數：") + memoryTaps
+
+      : memorySelected < 0
+
+        ? say("Choose an answer","請選擇答案")
+
+        : say("Choice ","選項 ") +
+          (memorySelected+1);
+
+  mem("memory-clear").hidden = !tap;
+
+  mem("memory-clear").disabled =
+    memoryAnswered;
+
+  mem("memory-clear").textContent = say(
+    "Reset taps",
+    "重設敲擊"
+  );
+
+  mem("memory-confirm").hidden = !q;
+
+  mem("memory-confirm").disabled =
+    memoryAnswered ||
+
+    (tap
+      ? memoryTaps === 0
+      : memorySelected < 0);
+
+  mem("memory-confirm").textContent =
+    say("Confirm","確認");
+
+  mem("memory-next").hidden = !q;
+
+  mem("memory-next").textContent =
+    memoryAnswered
+
+      ? say("Next","下一題")
+
+      : say("Skip / Next","跳過／下一題");
+
+  [...mem("memory-options").children]
+    .forEach((button,i) => {
+
+      const selected = i === memorySelected;
+
+      button.classList.toggle(
+        "is-selected",selected
+      );
+
+      button.classList.toggle(
+        "is-match",selected && memoryAnswered
+      );
+
+      button.setAttribute(
+        "aria-pressed",String(selected)
+      );
+
+      button.disabled = memoryAnswered;
+
+    });
+
+  mem("memory-hint").textContent =
+
+    q?.type === "word" && memoryHint
+
+      ? WORD_RHYTHMS[q.answer].word
+
+      : say("Show the word","看看單字");
+
+  mem("memory-feedback").textContent = !q
+
+    ? say(
+        "Every attempt is worth celebrating.",
+        "每一次嘗試都值得肯定。"
+      )
+
+    : memoryAnswered
+
+      ? say(
+          "Well done!",
+          "做得好！"
+        )
+
+      : memoryTried
+
+        ? say(
+            "Try again, or move on.",
+            "可以再試，也可以跳過。"
+          )
+
+        : say(
+            "Take your time.",
+            "慢慢來就好。"
+          );
+
+}
+
+// ===== Select an Answer =====
+
+function selectMemoryOption(i) {
+
+  if (!quizVisible() || memoryAnswered) return;
+
+  const q = memoryQuestions[memoryIndex];
+
+  if (!q?.options || !q.options[i]) return;
+
+  memorySelected = i;
+
+  memoryTried = false;
+
+  quizLight(i+1,q.options.length);
+
+  updateMemoryAnswer();
+
+}
+
+// ===== Real and Virtual Drum Input =====
+
+function memoryDrumHit() {
+
+  if (!quizVisible() || memoryAnswered) return;
+
+  const q = memoryQuestions[memoryIndex];
+
+  if (!q) return;
+
+  if (q.type === "tap") {
+
+    memoryTaps = Math.min(20,memoryTaps+1);
+
+    memoryTried = false;
+
+    quizLight(memoryTaps,4);
+
+    updateMemoryAnswer();
+
+  } else {
+
+    selectMemoryOption(
+      (memorySelected+1)%q.options.length
+    );
+
+  }
+
+}
+
+window.addEventListener(
+  "heartsync:drum-hit",
+  memoryDrumHit
+);
+
+mem("memory-drum-pad").onclick =
+  memoryDrumHit;
+
+// ===== Reset and Confirm =====
+
+mem("memory-clear").onclick = () => {
+
+  if (!quizVisible() || memoryAnswered) return;
+
+  resetMemoryAnswer();
+
+  updateMemoryAnswer();
+
+};
+
+mem("memory-confirm").onclick = () => {
+
+  if (!quizVisible() || memoryAnswered) return;
+
+  const q = memoryQuestions[memoryIndex];
+
+  if (!q) return;
+
+  const tap = q.type === "tap";
+
+  if (tap ? !memoryTaps : memorySelected < 0) {
+    return;
+  }
+
+  memoryAnswered = tap
+
+    ? memoryTaps === q.answer
+
+    : q.options[memorySelected] === q.answer;
+
+  memoryTried = !memoryAnswered;
+
+  if (!memoryAnswered && tap) {
+
+    memoryTaps = 0;
+
+  }
+
+  quizLight();
+
+  updateMemoryAnswer();
+
+};
+
+// ===== Optional Listening =====
+
+mem("memory-listen").onclick = () => {
+
+  if (!quizVisible()) return;
+
+  const q = memoryQuestions[memoryIndex];
+
+  const key = q?.type === "tap"
+
+    ? q.word
+
+    : q?.type === "word"
+
+      ? q.answer
+
+      : null;
+
+  if (!key) return;
+
+  if ("speechSynthesis" in window) {
+
+    speechSynthesis.cancel();
+
+  }
+
+  if (!speakWord(WORD_RHYTHMS[key].word)) {
+
+    memoryHint = true;
+
+    updateMemoryAnswer();
+
+  }
+
+};
+
+mem("memory-hint").onclick = () => {
+
+  memoryHint = true;
+
+  updateMemoryAnswer();
+
+};
+
+// ===== Next, Skip and Finish =====
+
+mem("memory-next").onclick = () => {
+
+  if (!quizVisible()) return;
+
+  if ("speechSynthesis" in window) {
+
+    speechSynthesis.cancel();
+
+  }
+
+  memoryIndex++;
+
+  resetMemoryAnswer();
+
+  renderMemory();
+
+};
+
+mem("memory-back").onclick =
+  finishJourney;
+
+// ===== Bilingual Interface =====
 
 document.getElementById("language-select")
   .addEventListener("change", () => {
-    if (!memoryPanel.hidden) renderMemory();
+
+    if (memoryPanel.hidden) return;
+
+    if (journeyStage === "break") {
+
+      renderMilestone();
+
+    } else if (journeyStage === "quiz") {
+
+      renderMemory();
+
+    }
+
   });
 
+// ===== Navigation Cleanup =====
+
 new MutationObserver(() => {
+
   if (applePage.hidden && !memoryPanel.hidden) {
+
     closeMemoryAdventure();
+
   }
-}).observe(applePage, {
-  attributes: true,
-  attributeFilter: ["hidden"]
+
+}).observe(applePage,{
+
+  attributes:true,
+  attributeFilter:["hidden"]
+
 });
 
-// ===== End Fruits Memory Adventure =====
+document.addEventListener(
+  "visibilitychange", () => {
+
+    if (document.hidden && !memoryPanel.hidden) {
+
+      window.heartSyncSendDrumCommand?.("FREE");
+
+      if ("speechSynthesis" in window) {
+
+        speechSynthesis.cancel();
+
+      }
+
+    }
+
+  }
+);
+
+// ===== End HeartSync Journey Milestones & Memory Adventure =====
 updateLanguage();
 
 })();
