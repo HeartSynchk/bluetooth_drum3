@@ -1940,6 +1940,353 @@ if (freeVisible()) tapDrum(true);
 
   refreshEffects();
 
+  
+  // ===== HeartSync Personalised Colour Studio =====
+
+  const colourPanel =
+    document.createElement('section');
+
+  colourPanel.id = 'hs-colour-studio';
+
+  colourPanel.style.cssText =
+    'margin-bottom:20px;padding-bottom:16px;' +
+    'border-bottom:1px solid #e3d8ed;';
+
+  colourPanel.innerHTML = `
+
+    <h4 id="hs-colour-title"
+        style="color:#55418d;margin:0 0 12px">
+    </h4>
+
+    <div id="hs-colour-grid"
+      style="
+        display:grid;
+        grid-template-columns:
+          repeat(auto-fit,minmax(84px,1fr));
+        gap:8px;
+      ">
+    </div>
+
+    <div style="
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:10px;
+      margin-top:16px;
+    ">
+
+      <label for="hs-custom-colour"
+             id="hs-custom-colour-label">
+      </label>
+
+      <input type="color"
+             id="hs-custom-colour"
+             value="#b49aec"
+             style="
+               width:52px;
+               height:40px;
+               padding:3px;
+               border:1px solid #cfc3e7;
+               border-radius:10px;
+               background:white;
+               cursor:pointer;
+             ">
+
+      <button type="button"
+              id="hs-custom-colour-btn"
+              style="
+                border:1px solid #cfc3e7;
+                border-radius:12px;
+                background:white;
+                color:#55418d;
+                padding:10px;
+                cursor:pointer;
+              ">
+      </button>
+
+    </div>
+
+    <p id="hs-colour-status"
+       role="status"
+       style="font-size:14px;color:#55418d">
+    </p>
+
+    <p id="hs-colour-note"
+       style="font-size:13px;color:#615e78">
+    </p>
+
+  `;
+
+  studio.prepend(colourPanel);
+
+  const colourGrid =
+    document.getElementById('hs-colour-grid');
+
+  const colourPicker =
+    document.getElementById('hs-custom-colour');
+
+  const customColourButton =
+    document.getElementById('hs-custom-colour-btn');
+
+  const colourStatus =
+    document.getElementById('hs-colour-status');
+
+  // ===== HeartSync Signature Colours =====
+
+  const colourChoices = [
+
+    ['auto','Default','原有配色','#d9c8e8'],
+
+    ['#EE93B5','Rose','櫻花粉','#EE93B5'],
+
+    ['#B49AEC','Lavender','薰衣草紫','#B49AEC'],
+
+    ['#70B9ED','Ocean','海洋藍','#70B9ED'],
+
+    ['#79D4AF','Mint','薄荷綠','#79D4AF'],
+
+    ['#F3CE70','Sunshine','陽光金','#F3CE70'],
+
+    ['#F2AA83','Peach','蜜桃橙','#F2AA83'],
+
+    ['#F6EFE0','Moonlight','月光白','#F6EFE0'],
+
+    [
+      'spectrum',
+      'Spectrum',
+      '星光光譜',
+      'linear-gradient(135deg,' +
+      '#EE93B5,#B49AEC,#70B9ED,' +
+      '#79D4AF,#F3CE70)'
+    ]
+
+  ];
+
+  let selectedColour = 'auto';
+
+  // ===== Update Selection =====
+
+  function syncColourUI() {
+
+    colourGrid.querySelectorAll(
+      'button[data-colour]'
+    ).forEach(button => {
+
+      const active =
+        button.dataset.colour===selectedColour;
+
+      button.setAttribute(
+        'aria-pressed',
+        String(active)
+      );
+
+      button.style.borderColor =
+        active ? '#8971cd' : '#e3d8ed';
+
+      button.style.background =
+        active ? '#eee6f8' : '#ffffff';
+
+    });
+
+    customColourButton.setAttribute(
+      'aria-pressed',
+      String(selectedColour==='custom')
+    );
+
+    customColourButton.style.background =
+      selectedColour==='custom'
+        ? '#eee6f8'
+        : '#ffffff';
+
+    const item = colourChoices.find(
+      c => c[0]===selectedColour
+    );
+
+    const name = selectedColour==='custom'
+      ? fxText('Custom','自訂') +
+        ' ' + colourPicker.value.toUpperCase()
+      : item
+        ? fxText(item[1],item[2])
+        : '';
+
+    colourStatus.textContent =
+      fxText('Selected: ','已選擇：') + name;
+
+  }
+
+  function chooseColour(next) {
+
+    selectedColour = next;
+
+    syncColourUI();
+
+    // Reuse the physical drum brightness preview.
+
+    updateBrightness();
+
+  }
+
+  // ===== Render Colour Swatches =====
+
+  function renderColourStudio() {
+
+    document.getElementById(
+      'hs-colour-title'
+    ).textContent = fxText(
+      'Choose your colour',
+      '選擇你的燈光顏色'
+    );
+
+    document.getElementById(
+      'hs-custom-colour-label'
+    ).textContent = fxText(
+      'Custom Colour',
+      '自訂顏色'
+    );
+
+    customColourButton.textContent = fxText(
+      'Use this colour',
+      '使用此顏色'
+    );
+
+    document.getElementById(
+      'hs-colour-note'
+    ).textContent = fxText(
+      'Default follows Gentle or Colourful. ' +
+      'A selected colour overrides that palette ' +
+      'on the physical drum. Connect the drum ' +
+      'to preview it here.',
+      '原有配色跟隨 Gentle 或 Colourful。' +
+      '選擇指定顏色後，實體鼓會使用該顏色。' +
+      '連接實體鼓後可在這裏預覽。'
+    );
+
+    colourGrid.replaceChildren();
+
+    colourChoices.forEach(
+      ([key,en,cn,paint]) => {
+
+        const button =
+          document.createElement('button');
+
+        button.type = 'button';
+
+        button.dataset.colour = key;
+
+        button.style.cssText =
+          'display:flex;flex-direction:column;' +
+          'align-items:center;gap:8px;' +
+          'padding:12px 5px;' +
+          'min-height:82px;' +
+          'border:2px solid #e3d8ed;' +
+          'border-radius:14px;' +
+          'background:white;color:#55418d;' +
+          'font:inherit;font-size:12px;' +
+          'cursor:pointer;';
+
+        const swatch =
+          document.createElement('span');
+
+        swatch.style.cssText =
+          'display:block;width:34px;' +
+          'height:34px;border-radius:50%;' +
+          'border:1px solid #55418d22;';
+
+        swatch.style.background = paint;
+
+        swatch.setAttribute(
+          'aria-hidden','true'
+        );
+
+        const label =
+          document.createElement('span');
+
+        label.textContent = fxText(en,cn);
+
+        button.append(swatch,label);
+
+        button.onclick =
+          () => chooseColour(key);
+
+        colourGrid.append(button);
+
+      }
+    );
+
+    syncColourUI();
+
+  }
+
+  colourPicker.addEventListener(
+    'input',
+    () => chooseColour('custom')
+  );
+
+  customColourButton.onclick =
+    () => chooseColour('custom');
+
+  // ===== Compact BLE RGB Encoding =====
+
+  function encodeColour(hex) {
+
+    const bytes = hex.slice(1)
+      .match(/../g)
+      .map(x => parseInt(x,16));
+
+    return btoa(
+      String.fromCharCode(...bytes)
+    )
+      .replace(/\+/g,'-')
+      .replace(/\//g,'_');
+
+  }
+
+  // ===== Apply Colour to Every Game Mode =====
+
+  window.heartSyncColourCommand =
+    function(command) {
+
+      if (selectedColour==='auto') {
+
+        return command;
+
+      }
+
+      const lightCommand =
+        /^(SYNC:\d+:\d+:\d+|(?:FX|PULSE|PREVIEW):[RAHSC]:\d+):[GC]$/;
+
+      if (!lightCommand.test(command)) {
+
+        return command;
+
+      }
+
+      const token =
+        selectedColour==='spectrum'
+
+          ? 'C'
+
+          : encodeColour(
+
+              selectedColour==='custom'
+                ? colourPicker.value
+                : selectedColour
+
+            );
+
+      return command.slice(0,-1)+token;
+
+    };
+
+  document.getElementById('language-select')
+    ?.addEventListener(
+      'change',
+      renderColourStudio
+    );
+
+  renderColourStudio();
+
+  // ===== End HeartSync Personalised Colour Studio =====
   // ===== End HeartSync Light Effect Studio =====
 })();
 
@@ -2309,6 +2656,10 @@ let writeQueue = Promise.resolve();
 const encoder = new TextEncoder();
 
 const sendDrumCommand = (command) => {
+  
+  command =
+    window.heartSyncColourCommand?.(command)
+    || command;
 
   writeQueue = writeQueue.then(async () => {
 
