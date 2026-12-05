@@ -1298,6 +1298,15 @@ const { brightness, mode } =
   }
 
   demoBtn.addEventListener('click', () => {
+    
+    if (
+      window.heartSyncSession?.mode ===
+      'Mode 2 — Follow the Light' &&
+      typeof window.heartSyncOpenRhythm === 'function'
+    ) {
+      window.heartSyncOpenRhythm();
+      return;
+    }
 
     demoModeLabel.textContent = translateModeName(
       window.heartSyncSession?.mode ||
@@ -8466,3 +8475,734 @@ if (
 // ===== End HeartSync 3.0 Global Footer =====
 
 
+
+/* ===== HeartSync Mode 2: Follow the Light ===== */
+(() => {
+
+  const $ = id => document.getElementById(id);
+  const play = $('play');
+  const connection = $('drum-connection');
+  const demo = $('heartsync-demo');
+  const course = $('apple-learning');
+
+  const zh = () =>
+    $('language-select')?.value === 'zh';
+
+  const tr = (en, cn) => zh() ? cn : en;
+
+  // ===== Rhythm Library =====
+
+  const patterns = [
+    {
+      en: 'Steady Beat',
+      cn: '穩定四拍',
+      bpm: 70,
+      max: 80,
+      slots: [[1,1],[1,1],[1,1],[1,1]]
+    },
+    {
+      en: 'Waltz',
+      cn: '三拍子',
+      bpm: 68,
+      max: 80,
+      slots: [[1,2],[1,1],[1,1]]
+    },
+    {
+      en: 'Syllable Rhythm',
+      cn: '一長兩短',
+      bpm: 65,
+      max: 68,
+      slots: [[.5,1],[.25,1],[.25,1],[1,0]]
+    },
+    {
+      en: 'Tap & Rest',
+      cn: '敲擊與休止',
+      bpm: 72,
+      max: 80,
+      slots: [[1,1],[1,1],[1,2],[1,0]]
+    }
+  ];
+
+  // ===== Game Interface =====
+
+  const panel = document.createElement('section');
+
+  panel.id = 'hs-rhythm-game';
+  panel.hidden = true;
+
+  panel.innerHTML = `
+    <style>
+      #hs-rhythm-game[hidden] {
+        display:none!important;
+      }
+
+      #hs-rhythm-game {
+        padding:clamp(18px,4vw,36px);
+        border:1px solid #ded7eb;
+        border-radius:24px;
+        background:#f5f1fa;
+        color:#292648;
+        text-align:center;
+        margin:20px 0;
+        box-sizing:border-box;
+      }
+
+      #hs-rhythm-game h2 {
+        color:#292648;
+        margin:8px 0;
+        font-size:clamp(25px,4vw,36px);
+      }
+
+      #hs-rhythm-game button,
+      #hs-rhythm-game select {
+        font:inherit;
+        border-radius:14px;
+        padding:12px 18px;
+        cursor:pointer;
+        border:1px solid #cfc3e7;
+        background:white;
+        color:#55418d;
+        max-width:100%;
+        margin:5px;
+      }
+
+      #hs-rhythm-game button:disabled {
+        opacity:.55;
+        cursor:default;
+      }
+
+      #hs-rhythm-game #hs-rhythm-start {
+        background:#6250b4;
+        color:white;
+      }
+
+      #hs-rhythm-game #hs-rhythm-track {
+        display:flex;
+        gap:6px;
+        max-width:520px;
+        margin:20px auto;
+      }
+
+      #hs-rhythm-game .rh-slot {
+        min-width:0;
+        border:2px solid #cbbfdd;
+        background:white;
+        border-radius:12px;
+        padding:12px 3px;
+        font-weight:bold;
+        box-sizing:border-box;
+      }
+
+      #hs-rhythm-game .rh-slot.active {
+        background:#ded2f3;
+        border-color:#6250b4;
+        outline:2px solid #6250b4;
+      }
+
+      #hs-rhythm-game .rh-slot.rest {
+        border-style:dashed;
+      }
+
+      #hs-rhythm-game #hs-rhythm-pad {
+        display:block;
+        width:min(230px,70vw);
+        aspect-ratio:1;
+        border-radius:50%;
+        border:8px solid #c8b6e4;
+        background:#fffaf3;
+        font-size:30px;
+        margin:18px auto;
+        touch-action:manipulation;
+      }
+
+      #hs-rhythm-game #hs-rhythm-pad.cue {
+        background:#e3d8f5;
+        border-color:#8971cd;
+      }
+
+      #play.hs-colourful
+      #hs-rhythm-game
+      #hs-rhythm-pad.cue {
+        background:#ffe0a6;
+        border-color:#b87536;
+      }
+    </style>
+
+    <small>HEARTSYNC · MODE 2</small>
+
+    <h2 id="hs-rhythm-title"></h2>
+    <p id="hs-rhythm-intro"></p>
+
+    <label for="hs-rhythm-pattern"
+           id="hs-rhythm-label"></label>
+
+    <select id="hs-rhythm-pattern"></select>
+
+    <div style="margin:12px auto;max-width:400px">
+
+      <label for="hs-rhythm-bpm">
+        Tempo · BPM
+      </label>
+
+      <br>
+
+      <input id="hs-rhythm-bpm"
+             type="range"
+             min="65"
+             max="80"
+             step="1"
+             value="70"
+             style="width:90%;accent-color:#6250b4">
+
+      <output id="hs-rhythm-speed">70 BPM</output>
+
+    </div>
+
+    <div id="hs-rhythm-track"></div>
+
+    <p id="hs-rhythm-cue"
+       style="font-weight:bold;min-height:1.5em">
+    </p>
+
+    <button id="hs-rhythm-pad"
+            type="button"
+            disabled>
+    </button>
+
+    <p id="hs-rhythm-result"
+       role="status"
+       aria-live="polite"
+       style="min-height:1.5em">
+    </p>
+
+    <button id="hs-rhythm-watch"
+            type="button"></button>
+
+    <button id="hs-rhythm-start"
+            type="button"></button>
+
+    <button id="hs-rhythm-stop"
+            type="button"
+            disabled></button>
+
+    <button id="hs-rhythm-back"
+            type="button"></button>
+  `;
+
+  demo.after(panel);
+
+  const select = $('hs-rhythm-pattern');
+  const tempo = $('hs-rhythm-bpm');
+  const track = $('hs-rhythm-track');
+  const pad = $('hs-rhythm-pad');
+  const cue = $('hs-rhythm-cue');
+  const result = $('hs-rhythm-result');
+  const watch = $('hs-rhythm-watch');
+  const start = $('hs-rhythm-start');
+  const stop = $('hs-rhythm-stop');
+
+  let run = null;
+  let frame = 0;
+  let audio = null;
+
+  const visible = () =>
+    !panel.hidden &&
+    !play.hidden &&
+    course.hidden;
+
+  const pattern = () =>
+    patterns[Number(select.value) || 0];
+
+  // ===== Bilingual Interface =====
+
+  function language() {
+
+    const selected = select.value || '0';
+
+    select.replaceChildren(
+      ...patterns.map((p,i) =>
+        new Option(tr(p.en,p.cn),i)
+      )
+    );
+
+    select.value = selected;
+
+    $('hs-rhythm-title').textContent =
+      tr('Follow the Light','燈光引導');
+
+    $('hs-rhythm-intro').textContent = tr(
+      'Watch first, then tap along. A rest is a moment of silence.',
+      '先觀看，再跟拍。休止時，讓鼓安靜一下。'
+    );
+
+    $('hs-rhythm-label').textContent =
+      tr('Choose a rhythm','選擇節奏');
+
+    watch.textContent =
+      tr('Watch Rhythm','觀看示範');
+
+    start.textContent =
+      tr('Start Practice','開始跟拍');
+
+    stop.textContent =
+      tr('Stop','停止');
+
+    $('hs-rhythm-back').textContent =
+      tr('Back','返回');
+
+    pad.textContent =
+      tr('🥁 TAP','🥁 敲鼓');
+
+  }
+
+  // ===== Physical Drum Lighting =====
+
+  function led(n,total=4) {
+
+    const light =
+      window.heartSyncReadDrumLight();
+
+    window.heartSyncSendDrumCommand?.(
+      `SYNC:${n}:${total}:${light.brightness}:${light.mode}`
+    );
+
+  }
+
+  // ===== Rhythm Selection =====
+
+  function updatePattern(resetTempo=false) {
+
+    const p = pattern();
+
+    tempo.max = p.max;
+
+    if(resetTempo) {
+      tempo.value = p.bpm;
+    }
+
+    $('hs-rhythm-speed').textContent =
+      tempo.value + ' BPM';
+
+    track.replaceChildren(
+      ...p.slots.map(([length,kind]) => {
+
+        const node =
+          document.createElement('span');
+
+        node.className =
+          'rh-slot' + (!kind ? ' rest' : '');
+
+        node.style.flex = `${length} 1 0`;
+
+        node.textContent =
+          kind===2 ? '◆' :
+          kind===1 ? '●' : '○';
+
+        return node;
+
+      })
+    );
+
+    cue.textContent = tr(
+      'Ready when you are.',
+      '準備好就可以開始。'
+    );
+
+    result.textContent = '';
+
+  }
+
+  // ===== Optional Rhythm Sound =====
+
+  function sound(accent) {
+
+    if(
+      window.heartSyncSession?.sound !== true ||
+      audio?.state !== 'running'
+    ) return;
+
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    const t = audio.currentTime;
+
+    o.type = 'sine';
+    o.frequency.value = accent ? 480 : 320;
+
+    g.gain.setValueAtTime(.035,t);
+
+    g.gain.exponentialRampToValueAtTime(
+      .001,t+.09
+    );
+
+    o.connect(g);
+    g.connect(audio.destination);
+
+    o.start(t);
+    o.stop(t+.1);
+
+  }
+
+  function controls(active,practice=false) {
+
+    select.disabled =
+    tempo.disabled =
+    watch.disabled =
+    start.disabled = active;
+
+    stop.disabled = !active;
+
+    pad.disabled = !active || !practice;
+
+  }
+
+  // ===== Finish or Stop Rhythm =====
+
+  function finish(
+    completed=false,
+    clearLight=true
+  ) {
+
+    const old = run;
+
+    run = null;
+
+    cancelAnimationFrame(frame);
+
+    pad.classList.remove('cue');
+
+    [...track.children].forEach(n =>
+      n.classList.remove('active')
+    );
+
+    controls(false);
+
+    if(clearLight) led(0);
+
+    cue.textContent = completed
+      ? tr('Well done!','做得好！')
+      : tr('Ready when you are.','準備好就可以開始。');
+
+    if(completed && old?.practice) {
+
+      result.textContent = tr(
+        `Rhythm finished · ${old.matched.size} matched beats.`,
+        `完成節奏 · 配合了 ${old.matched.size} 拍。`
+      );
+
+    } else if(completed) {
+
+      result.textContent =
+        tr('Ready to try?','想試試嗎？');
+
+    } else {
+
+      result.textContent = '';
+
+    }
+
+  }
+
+  // ===== Real BPM Rhythm Clock =====
+
+  function tick(now) {
+
+    if(!run) return;
+
+    if(!visible() || document.hidden) {
+      finish();
+      return;
+    }
+
+    const t = now - run.startAt;
+
+    if(t < 0) {
+
+      cue.textContent =
+        tr('Get ready · ','準備 · ') +
+        Math.ceil(-t/run.beat);
+
+    } else if(t >= run.duration) {
+
+      finish(true);
+      return;
+
+    } else {
+
+      const i = run.steps.findIndex(
+        s => t >= s.at && t < s.end
+      );
+
+      if(i !== -1 && i !== run.current) {
+
+        run.current = i;
+
+        const s = run.steps[i];
+
+        [...track.children].forEach((n,k) =>
+          n.classList.toggle(
+            'active',
+            k === s.slot
+          )
+        );
+
+        pad.classList.toggle('cue',!!s.kind);
+
+        cue.textContent = s.kind
+          ? tr('Tap · Bar ','敲擊 · 第 ') +
+            s.bar + (zh() ? ' 小節' : '')
+          : tr('Rest · Wait','休止 · 等一等');
+
+        led(
+          s.kind ? s.progress : 0,
+          run.targetsPerBar
+        );
+
+        if(s.kind) {
+          sound(s.kind === 2);
+        }
+
+      }
+
+    }
+
+    frame = requestAnimationFrame(tick);
+
+  }
+
+  // ===== Start a Four-bar Activity =====
+
+  function begin(practice) {
+
+    if(!visible() || run) return;
+
+    if(window.heartSyncSession?.sound === true) {
+
+      try {
+
+        const Audio =
+          window.AudioContext ||
+          window.webkitAudioContext;
+
+        if(Audio) {
+
+          audio ||= new Audio();
+
+          audio.resume().catch(()=>{});
+
+        }
+
+      } catch {}
+
+    }
+
+    const p = pattern();
+
+    const beat =
+      60000 / Number(tempo.value);
+
+    const steps = [];
+
+    const targetsPerBar =
+      p.slots.filter(s => s[1]).length;
+
+    let offset = 0;
+
+    for(let bar=1;bar<=4;bar++) {
+
+      let progress = 0;
+
+      p.slots.forEach(([length,kind],slot) => {
+
+        if(kind) progress++;
+
+        const end = offset + length * beat;
+
+        steps.push({
+          at:offset,
+          end,
+          slot,
+          kind,
+          bar,
+          progress
+        });
+
+        offset = end;
+
+      });
+
+    }
+
+    result.textContent = '';
+
+    run = {
+      practice,
+      beat,
+      steps,
+      duration:offset,
+      targetsPerBar,
+      startAt:performance.now()+2*beat,
+      current:-1,
+      matched:new Set()
+    };
+
+    controls(true,practice);
+
+    led(0,targetsPerBar);
+
+    frame = requestAnimationFrame(tick);
+
+  }
+
+  // ===== Physical and Virtual Drum Hits =====
+
+  function hit() {
+
+    if(!visible() || !run?.practice) return;
+
+    const elapsed =
+      performance.now() - run.startAt;
+
+    const i = run.steps.findIndex(s =>
+      s.kind &&
+      elapsed >= s.at &&
+      elapsed < Math.min(s.end,s.at+320)
+    );
+
+    if(i >= 0 && !run.matched.has(i)) {
+
+      run.matched.add(i);
+
+      result.textContent = tr(
+        'Keep going at your own pace.',
+        '按自己的步調繼續。'
+      );
+
+    }
+
+  }
+
+  // ===== Open and Exit Mode 2 =====
+
+  window.heartSyncOpenRhythm = () => {
+
+    if(run) finish();
+
+    connection.hidden = true;
+    demo.hidden = true;
+    panel.hidden = false;
+
+    language();
+    updatePattern(true);
+    controls(false);
+    led(0);
+
+    panel.scrollIntoView({
+      behavior:'instant'
+    });
+
+  };
+
+  function back() {
+
+    finish();
+
+    panel.hidden = true;
+
+    connection.hidden = false;
+
+    if(!play.hidden) {
+
+      connection.scrollIntoView({
+        behavior:'instant'
+      });
+
+    }
+
+  }
+
+  watch.onclick = () => begin(false);
+  start.onclick = () => begin(true);
+
+  stop.onclick = () => finish();
+
+  $('hs-rhythm-back').onclick = back;
+
+  select.onchange = () => updatePattern(true);
+
+  tempo.oninput = () =>
+    $('hs-rhythm-speed').textContent =
+    tempo.value + ' BPM';
+
+  pad.onclick = hit;
+
+  window.addEventListener(
+    'heartsync:drum-hit',
+    hit
+  );
+
+  // Keyboard input
+
+  document.addEventListener('keydown',e => {
+
+    if(
+      !visible() ||
+      !run?.practice ||
+      e.key !== ' ' ||
+      e.repeat ||
+      e.target?.isContentEditable ||
+      ['INPUT','SELECT','BUTTON','TEXTAREA','A']
+        .includes(e.target?.tagName)
+    ) return;
+
+    e.preventDefault();
+
+    hit();
+
+  });
+
+  $('language-select')?.addEventListener(
+    'change',
+    language
+  );
+
+  // Stop when leaving the game
+
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      if(document.hidden && run) {
+        finish();
+      }
+
+    }
+  );
+
+  new MutationObserver(() => {
+
+    if(!panel.hidden && !course.hidden) {
+
+      panel.hidden = true;
+      finish(false,false);
+
+    } else if(!panel.hidden && play.hidden) {
+
+      back();
+
+    } else if(panel.hidden && run) {
+
+      finish(false,course.hidden);
+
+    }
+
+  }).observe(play,{
+    attributes:true,
+    subtree:true,
+    attributeFilter:['hidden']
+  });
+
+  language();
+  updatePattern(true);
+
+})();
+/* ===== End HeartSync Mode 2 ===== */
