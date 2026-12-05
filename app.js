@@ -1122,76 +1122,276 @@ let firstBeatTime = null;
       : 'background-color 0.2s ease, border-color 0.2s ease';
   }
 
+ 
+  // ===== HeartSync Mode 1 Free Exploration =====
+
+  const playPage = document.getElementById('play');
+  const coursePage = document.getElementById('apple-learning');
+
+  const demoVisible = () =>
+    !demoPage.hidden &&
+    !playPage.hidden &&
+    coursePage?.hidden !== false;
+
+  const freeVisible = () =>
+    demoVisible() &&
+    window.heartSyncSession?.mode ===
+      'Mode 1 — Free Exploration';
+
+  const demoText = (en, zh) =>
+    document.getElementById('language-select')
+      ?.value === 'zh' ? zh : en;
+
+  // Synchronise physical drum lighting
+
+  function syncFreeDrum() {
+
+    if (!freeVisible()) return;
+
+    const raw = Number(
+      document.getElementById('drum-brightness')
+        ?.value ?? 30
+    );
+
+    const brightness = Number.isFinite(raw)
+      ? Math.max(0, Math.min(70, Math.round(raw)))
+      : 30;
+
+    const mode = document.querySelector(
+      'input[name="drum-light-mode"]:checked'
+    )?.value === 'colourful' ? 'C' : 'G';
+
+    const completed =
+      hits ? (hits - 1) % 4 + 1 : 0;
+
+    window.heartSyncSendDrumCommand?.(
+      `SYNC:${completed}:4:${brightness}:${mode}`
+    );
+
+  }
+
+  // ===== Sound Effects =====
+
+  let freeAudio = null;
+
+  function armFreeAudio() {
+
+    if (
+      !freeVisible() ||
+      window.heartSyncSession?.sound !== true
+    ) return;
+
+    try {
+
+      const Audio =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+      if (!Audio) return;
+
+      freeAudio ||= new Audio();
+
+      if (freeAudio.state === 'suspended')
+        freeAudio.resume().catch(() => {});
+
+    } catch {}
+
+  }
+
+  function playFreeSound() {
+
+    if (
+      window.heartSyncSession?.sound !== true ||
+      freeAudio?.state !== 'running'
+    ) return;
+
+    try {
+
+      const oscillator =
+        freeAudio.createOscillator();
+
+      const gain = freeAudio.createGain();
+
+      const now = freeAudio.currentTime;
+
+      oscillator.type = 'triangle';
+
+      oscillator.frequency.setValueAtTime(
+        180, now
+      );
+
+      oscillator.frequency.exponentialRampToValueAtTime(
+        85, now + 0.12
+      );
+
+      gain.gain.setValueAtTime(0.035, now);
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001, now + 0.14
+      );
+
+      oscillator.connect(gain);
+      gain.connect(freeAudio.destination);
+
+      oscillator.start(now);
+      oscillator.stop(now + 0.15);
+
+    } catch {}
+
+  }
+
+  // ===== Shared Drum Feedback =====
+
   function tapDrum() {
-    hits += 1;
-    colorIndex += 1;
+
+    if (!demoVisible()) return;
+
+    hits++;
+    colorIndex++;
 
     tapCount.textContent = hits;
-    demoFeedback.textContent = 'Great job! ♪';
+
+    demoFeedback.textContent = demoText(
+      'Your own rhythm. ♪',
+      '你的專屬節奏。♪'
+    );
 
     updateDrumColor();
+
+    if (freeVisible()) {
+      syncFreeDrum();
+      playFreeSound();
+    }
+
   }
 
   function resetDemo() {
+
     hits = 0;
     colorIndex = 0;
 
     tapCount.textContent = '0';
-    demoFeedback.textContent = 'Ready to play!';
+
+    demoFeedback.textContent = demoText(
+      'Ready to play!',
+      '準備好，一起敲鼓！'
+    );
 
     updateDrumColor();
+    syncFreeDrum();
+
   }
 
-  // Connect Drum -> Demo Mode
-  demoBtn.addEventListener('click', function () {
-    const settings = window.heartSyncSession || {};
+  // ===== Mode Lifecycle =====
 
-demoModeLabel.textContent = translateModeName(
-  settings.mode || selectedMode || 'Mode 1 — Free Exploration'
-);
+  let wasFreeVisible = false;
+
+  function refreshFreeMode() {
+
+    const visible = freeVisible();
+
+    if (visible === wasFreeVisible) return;
+
+    wasFreeVisible = visible;
+
+    if (visible) {
+
+      syncFreeDrum();
+
+    } else if (coursePage?.hidden !== false) {
+
+      window.heartSyncSendDrumCommand?.('FREE');
+
+    }
+
+  }
+
+  demoBtn.addEventListener('click', () => {
+
+    demoModeLabel.textContent = translateModeName(
+      window.heartSyncSession?.mode ||
+      selectedMode ||
+      'Mode 1 — Free Exploration'
+    );
 
     connectionPage.hidden = true;
     demoPage.hidden = false;
 
+    armFreeAudio();
+
+    wasFreeVisible = freeVisible();
+
     resetDemo();
     demoPage.scrollIntoView();
+
   });
 
-  // Tap on the drum
-  drumPad.addEventListener('click', tapDrum);
+  // Virtual drum
 
-  // Keyboard: Space to tap
-  document.addEventListener('keydown', function (event) {
-    if (demoPage.hidden || event.key !== ' ') {
-      return;
-    }
+  drumPad.addEventListener('click', () => {
 
-    const active = document.activeElement;
-    const tag = active ? active.tagName : '';
+    armFreeAudio();
+    tapDrum();
 
-    // Do not interfere with buttons or form fields
-    if (tag === 'BUTTON' || tag === 'INPUT' ||
-        tag === 'TEXTAREA' || tag === 'SELECT') {
-      return;
-    }
+  });
+
+  // Physical BLE drum
+
+  window.addEventListener('heartsync:drum-hit', () => {
+
+    if (freeVisible()) tapDrum();
+
+  });
+
+  // Keyboard control
+
+  document.addEventListener('keydown', event => {
+
+    if (!demoVisible() || event.key !== ' ') return;
+
+    const target = document.activeElement;
+
+    if (
+      target?.isContentEditable ||
+      ['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'A']
+        .includes(target?.tagName)
+    ) return;
 
     event.preventDefault();
 
     if (!event.repeat) {
+
+      armFreeAudio();
       tapDrum();
+
     }
+
   });
 
-  // Reset hit counter
   resetBtn.addEventListener('click', resetDemo);
 
-  // Demo Mode -> Connect Drum
-  demoBackBtn.addEventListener('click', function () {
-    demoPage.hidden = true;
-    connectionPage.hidden = false;
+  demoBackBtn.addEventListener('click', () => {
 
+    demoPage.hidden = true;
+
+    refreshFreeMode();
+
+    connectionPage.hidden = false;
     connectionPage.scrollIntoView();
+
   });
+
+  const observer =
+    new MutationObserver(refreshFreeMode);
+
+  [demoPage, playPage, coursePage]
+    .filter(Boolean)
+    .forEach(page => observer.observe(page, {
+      attributes: true,
+      attributeFilter: ['hidden']
+    }));
+
+  // ===== End HeartSync Mode 1 Free Exploration =====
 
   // ===== End Virtual Drum Demo =====
 })();
