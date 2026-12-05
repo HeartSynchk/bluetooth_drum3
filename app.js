@@ -7676,3 +7676,266 @@ createBtn.disabled = false;
 })();
 
 // ===== End HeartSync 3.0 Chapter Motion =====
+
+
+// ===== HeartSync 3.1 Logo Orbital Reveal =====
+
+(() => {
+
+  "use strict";
+
+  function initLogoReveal() {
+
+    const home =
+      document.getElementById("home");
+
+    const stage =
+      home?.querySelector(".hs3-stage");
+
+    const logo =
+      stage?.querySelector(".hs3-symbol");
+
+    const ring =
+      stage?.querySelector(
+        ".hs3-orbits g ellipse:nth-of-type(2)"
+      );
+
+    if (!stage || !logo || !ring) return;
+
+    const reduce =
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+    let played = false;
+    let animation = null;
+
+    function motionReduced() {
+
+      return reduce.matches ||
+        home.querySelector(
+          '.hs3-motion-toggle[aria-pressed="true"]'
+        ) !== null;
+
+    }
+
+    function stopAnimation() {
+
+      if (animation) {
+
+        animation.cancel();
+        animation = null;
+
+      }
+
+    }
+
+    function playReveal() {
+
+      if (
+        played ||
+        motionReduced() ||
+        home.hidden ||
+        !logo.complete ||
+        !logo.naturalWidth ||
+        !logo.offsetWidth ||
+        typeof logo.animate !== "function"
+      ) return;
+
+      const rect =
+        stage.getBoundingClientRect();
+
+      if (
+        rect.bottom <= 0 ||
+        rect.top >= window.innerHeight
+      ) return;
+
+      const matrix = ring.getScreenCTM();
+
+      if (!matrix) return;
+
+      const length = ring.getTotalLength();
+
+      if (!length) return;
+
+      played = true;
+
+      const points = [];
+
+      // Follow the actual elliptical light ring.
+
+      for (let i = 0; i <= 48; i++) {
+
+        const point =
+          ring.getPointAtLength(
+            length * i / 48
+          ).matrixTransform(matrix);
+
+        points.push({
+
+          x: point.x -
+            (rect.left + rect.width / 2),
+
+          y: point.y -
+            (rect.top + rect.height / 2)
+
+        });
+
+      }
+
+      // Keep the moving Logo inside the stage.
+
+      const maxX = Math.max(
+        1,
+        ...points.map(p => Math.abs(p.x))
+      );
+
+      const maxY = Math.max(
+        1,
+        ...points.map(p => Math.abs(p.y))
+      );
+
+      const fit = Math.max(
+        0,
+        Math.min(
+          1,
+          (rect.width / 2 -
+            logo.offsetWidth * .17 - 8) / maxX,
+
+          (rect.height / 2 -
+            logo.offsetHeight * .17 - 8) / maxY
+        )
+      );
+
+      const frames = points.map((p, i) => ({
+
+        offset: .78 * i / 48,
+
+        transform:
+          `translate(-50%, -50%)
+           translate(${p.x * fit}px,
+                     ${p.y * fit}px)
+           scale(.32)`,
+
+        opacity: i === 0 ? .35 : 1
+
+      }));
+
+      // Complete the orbit, then return to centre.
+
+      frames[frames.length - 1].easing =
+        "cubic-bezier(.2,.75,.25,1)";
+
+      frames.push({
+
+        offset: 1,
+
+        transform:
+          "translate(-50%, -50%) scale(1)",
+
+        opacity: 1
+
+      });
+
+      animation = logo.animate(frames, {
+
+        duration: 1900,
+        easing: "linear",
+        iterations: 1
+
+      });
+
+    }
+
+    function scheduleReveal() {
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(playReveal);
+      });
+
+    }
+
+    // Run only once when the Logo becomes visible.
+
+    if ("IntersectionObserver" in window) {
+
+      const observer =
+        new IntersectionObserver(
+          entries => {
+
+            if (
+              entries.some(
+                entry => entry.isIntersecting
+              )
+            ) scheduleReveal();
+
+          },
+          { threshold: .15 }
+        );
+
+      observer.observe(stage);
+
+    } else {
+
+      scheduleReveal();
+
+    }
+
+    logo.addEventListener(
+      "load",
+      scheduleReveal,
+      { once: true }
+    );
+
+    // Respect reduced-motion settings.
+
+    if (reduce.addEventListener) {
+
+      reduce.addEventListener("change", () => {
+
+        if (reduce.matches) stopAnimation();
+
+      });
+
+    }
+
+    home.addEventListener("click", event => {
+
+      if (
+        event.target.closest(
+          ".hs3-motion-toggle"
+        ) &&
+        motionReduced()
+      ) stopAnimation();
+
+    });
+
+    // Do not interrupt visitors who start scrolling.
+
+    window.addEventListener(
+      "scroll",
+      stopAnimation,
+      { passive: true }
+    );
+
+    scheduleReveal();
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initLogoReveal,
+      { once: true }
+    );
+
+  } else {
+
+    initLogoReveal();
+
+  }
+
+})();
+
+// ===== End HeartSync 3.1 Logo Orbital Reveal =====
