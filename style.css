@@ -11903,3 +11903,368 @@ html[lang="zh-Hant"] #hs17b-auth .hs17b-zh {
 }
 
 /* ===== End HeartSync Exhibition Mode ===== */
+
+/* ===== HeartSync Learning World - One Screen ===== */
+
+@media (min-width: 900px)
+and (min-height: 520px)
+and (orientation: landscape) {
+
+  /* ===== Full Screen Layout ===== */
+
+  body:has(
+    > #play:not([hidden])
+    > #learning-world-selection:not([hidden])
+  ) {
+    display: flex !important;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    background: #FFF8EF !important;
+  }
+
+
+  /* ===== Compact Navigation ===== */
+
+  body:has(
+    > #play:not([hidden])
+    > #learning-world-selection:not([hidden])
+  ) > header {
+    position: relative !important;
+    top: auto !important;
+    flex: 0 0 auto;
+    flex-wrap: nowrap !important;
+
+    width: calc(100% - 32px) !important;
+    max-width: 1360px !important;
+
+    margin: 6px auto !important;
+    padding: 4px 14px !important;
+    gap: 8px !important;
+
+    border-radius: 32px !important;
+    background: #FFFCF7 !important;
+  }
+
+  body:has(
+    > #play:not([hidden])
+    > #learning-world-selection:not([hidden])
+  ) #hs-main-nav {
+    order: 0;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+
+  body:has(
+    > #play:not([hidden])
+    > #learning-world-selection:not([hidden])
+  ) #hs-main-nav > a {
+    padding: 7px 10px !important;
+    font-size: clamp(13px,1.1vw,16px) !important;
+  }
+
+  body:has(
+    > #play:not([hidden])
+    > #learning-world-selection:not([hidden])
+  ) #hs-main-nav > a[href="#play"] {
+    background: #F48E85 !important;
+    color: #FFFFFF !important;
+    border-radius: 24px;
+  }
+
+
+  /* ===== Game Container ===== */
+
+  body:has(
+    > #play:not([hidden])
+    > #learning-world-selection:not([hidden])
+  ) > #play {
+    flex: 1 1 0;
+    display: flex !important;
+    flex-direction: column;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    min-height: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #play[id] #learning-world-selection:not([hidden]) {
+
+    --world-gap: clamp(6px,1.1dvh,12px);
+    --world-width: min(calc(100% - 36px),1360px);
+
+    flex: 1 1 0;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--world-gap);
+
+    min-height: 0;
+
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+
+    box-sizing: border-box;
+
+  }
+
+
+  /* ===== Compact Storybook Hero ===== */
+
+  #learning-world-selection > div.world-hero {
+
+    flex: 1.05 1 0;
+
+    display: grid !important;
+
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) auto;
+
+    align-content: stretch !important;
+    align-items: stretch !important;
+    justify-items: center;
+
+    min-height: 0 !important;
+    height: auto !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background-position: center 52% !important;
+
+  }
+
+
+  /* ===== Mascots ===== */
+
+  #learning-world-selection .world-hero-mascots {
+
+    height: 100%;
+    min-height: 0;
+
+    padding: 0 !important;
+    gap: 0 !important;
+
+  }
+
+  #learning-world-selection > div.world-hero
+  .world-hero-mascots > img {
+
+    width: clamp(80px,14vw,210px) !important;
+
+    height: 100% !important;
+    max-height: 100%;
+
+    object-fit: contain !important;
+
+  }
+
+
+  /* ===== Welcome Copy ===== */
+
+  #learning-world-selection .world-hero-copy {
+
+    margin: -8px 0 0 !important;
+    padding: 7px 12px 6px !important;
+
+  }
+
+  #learning-world-selection .world-hero-copy h2 {
+
+    font-size: clamp(20px,3.7dvh,38px) !important;
+
+    margin: 0 0 2px !important;
+
+    line-height: 1.15 !important;
+
+  }
+
+  #learning-world-selection .world-hero-copy p {
+
+    font-size: clamp(12px,1.9dvh,17px) !important;
+
+    line-height: 1.25 !important;
+
+  }
+
+
+  /* ===== Compact My Words Banner ===== */
+
+  #learning-world-selection > #world-mywords-btn {
+
+    flex: .52 1 0;
+
+    width: var(--world-width) !important;
+
+    min-height: 0 !important;
+    max-height: 150px;
+
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 2px solid #A8C99B !important;
+    border-radius: 18px !important;
+
+    background: linear-gradient(
+      110deg,
+      #E8F2D9,
+      #FFF9E8,
+      #E8F2D9
+    ) !important;
+
+    overflow: hidden;
+
+  }
+
+  #world-mywords-btn .hs-mywords-banner {
+
+    height: 100% !important;
+
+    object-fit: contain !important;
+
+  }
+
+  #learning-world-selection > #hs-mywords-status {
+
+    flex: 0 0 auto;
+
+    margin: 0 !important;
+
+  }
+
+
+  /* ===== Eight Worlds: 4 Columns x 2 Rows ===== */
+
+  #learning-world-selection > .world-theme-grid {
+
+    flex: 1.65 1 0;
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(4,minmax(0,1fr)) !important;
+
+    grid-template-rows:
+      repeat(2,minmax(0,1fr));
+
+    width: var(--world-width) !important;
+
+    min-height: 0;
+
+    gap: var(--world-gap) !important;
+    margin: 0 !important;
+
+  }
+
+
+  /* ===== Responsive World Cards ===== */
+
+  #play #learning-world-selection
+  .world-theme-grid > button {
+
+    height: 100% !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 18px !important;
+
+  }
+
+  #play #learning-world-selection
+  .world-theme-grid > button > img {
+
+    height: 100% !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+
+  }
+
+
+  /* ===== Compact Card Labels ===== */
+
+  #play #learning-world-selection
+  .world-theme-grid > button > div:first-of-type {
+
+    min-height: 0 !important;
+
+    padding: 6px 9px !important;
+
+    font-size: clamp(14px,2.3dvh,20px) !important;
+
+    line-height: 1.2 !important;
+
+    border-radius: 0 !important;
+
+  }
+
+  #play #learning-world-selection
+  .world-theme-grid
+  > button:not(#world-fruits-btn)
+  > div:first-of-type {
+
+    padding-right: 85px !important;
+
+  }
+
+  #play #learning-world-selection
+  .world-theme-grid strong {
+
+    font-size: inherit !important;
+
+  }
+
+  #play #learning-world-selection
+  .world-theme-grid small {
+
+    font-size: 11px !important;
+
+    padding: 3px 6px !important;
+
+    white-space: nowrap;
+
+  }
+
+  #play #learning-world-selection
+  .world-theme-grid
+  > button:not(#world-fruits-btn)
+  > small {
+
+    right: 7px !important;
+    bottom: 5px !important;
+
+  }
+
+
+  /* ===== Bottom Navigation ===== */
+
+  #learning-world-selection > #world-back-btn {
+
+    flex: 0 0 auto;
+
+    min-height: 40px;
+
+    margin: 0 !important;
+    padding: 6px 24px !important;
+
+    font-size: 15px !important;
+
+  }
+
+}
+
+/* ===== End HeartSync Learning World - One Screen ===== */
