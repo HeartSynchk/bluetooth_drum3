@@ -6992,6 +6992,11 @@ updateLanguage();
 
   const syllablesInput =
     document.getElementById("hs-parent-syllables-input");
+  const meaningInput =
+  document.getElementById("hs-parent-meaning-input");
+
+const previewMeaning =
+  document.getElementById("hs-parent-preview-meaning");
 
   const message =
     document.getElementById("hs-parent-word-message");
@@ -7026,6 +7031,8 @@ updateLanguage();
     !form ||
     !wordInput ||
     !syllablesInput ||
+    !meaningInput ||
+!previewMeaning ||
     !message ||
     !preview ||
     !previewWord ||
@@ -8242,10 +8249,18 @@ if (saveBtn) {
 
     }
 
-    const { word, syllables } = previewData;
 
-    previewWord.textContent = word;
+const {
+  word,
+  meaning = "",
+  syllables
+} = previewData;
 
+previewWord.textContent = word;
+
+previewMeaning.textContent = meaning;
+
+previewMeaning.hidden = !meaning;
     previewSyllables.replaceChildren();
 
     previewNotes.replaceChildren();
@@ -8335,7 +8350,13 @@ previewData = null;
 renderPreview();
 
   const word = wordInput.value.trim();
+const meaning = meaningInput.value.trim();
 
+if (!meaning) {
+  showMessage("請輸入中文詞義！");
+  meaningInput.focus();
+  return;
+}
 
   // ===== 檢查英文單詞 =====
 
