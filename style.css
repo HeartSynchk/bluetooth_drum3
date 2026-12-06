@@ -13082,3 +13082,97 @@ and (orientation: landscape) {
 }
 
 /* ===== End HeartSync Learning World - Illustration Polish ===== */
+
+
+/* ===== Step 27C: My Words Layout Fix ===== */
+
+@media (min-width: 601px) {
+
+  #learning-world-selection > #world-mywords-btn {
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: clamp(16px, 2.5vw, 36px);
+
+    height: 116px !important;
+    max-height: 145px !important;
+
+    overflow: hidden !important;
+
+  }
+
+  /* Restore the complete illustration area */
+
+  #world-mywords-btn .hs-mywords-art {
+
+    display: block !important;
+
+    flex: 0 1 48% !important;
+
+    width: 48% !important;
+    max-width: 48% !important;
+
+    height: 100% !important;
+
+    aspect-ratio: auto !important;
+
+    overflow: hidden !important;
+
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+
+  }
+
+  #world-mywords-btn .hs-mywords-banner {
+
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-height: none !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    transform: none !important;
+
+  }
+
+  #world-mywords-btn .hs-mywords-copy {
+
+    display: flex !important;
+
+    flex: 0 1 36% !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    text-align: center !important;
+
+  }
+
+}
+
+
+/* ===== Keep Original Card Artwork Intact ===== */
+
+#learning-world-selection
+.world-theme-grid > button > img {
+
+  transform: none !important;
+
+  object-fit: contain !important;
+  object-position: center center !important;
+
+  padding: 0 !important;
+
+}
+
+
+/* ===== End Step 27C ===== */
