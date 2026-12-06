@@ -11904,6 +11904,370 @@ html[lang="zh-Hant"] #hs17b-auth .hs17b-zh {
 
 /* ===== End HeartSync Exhibition Mode ===== */
 
+/* ==================================================
+   HeartSync Step 27A
+   CSS-only Learning World Visual Refinement
+   Original artwork preserved — no image replacement
+   ================================================== */
+
+#learning-world-selection {
+  --hs-card-height: clamp(180px, 22vh, 220px);
+  --hs-label-height: 42px;
+}
+
+/* ===== 1. My Words Banner ===== */
+
+#learning-world-selection > #world-mywords-btn {
+  display: block !important;
+
+  width: calc(100% - 48px) !important;
+  max-width: 1360px !important;
+
+  margin: 0 auto 10px !important;
+  padding: 5px 12px !important;
+
+  height: auto !important;
+  max-height: 145px;
+
+  background: linear-gradient(
+    105deg,
+    #E5F0D8,
+    #FFF9E9 48%,
+    #E8F2DC
+  ) !important;
+
+  border: 2px solid #A5C58F !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    inset 0 0 0 3px rgba(255,255,255,.65),
+    0 3px 10px rgba(91,67,59,.06) !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#world-mywords-btn .hs-mywords-banner {
+  display: block !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  height: auto !important;
+  max-height: 125px !important;
+
+  margin: 0 auto !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+
+/* ===== 2. Four-column Storybook Grid ===== */
+
+#learning-world-selection > .world-theme-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr)) !important;
+
+  gap: 10px !important;
+
+  width: 100% !important;
+  margin: 10px auto 12px !important;
+}
+
+
+/* ===== 3. Unified World Cards ===== */
+
+#learning-world-selection .world-theme-grid > button {
+  position: relative !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  height: var(--hs-card-height) !important;
+
+  min-width: 0 !important;
+
+  padding: 0 !important;
+
+  border-width: 2px !important;
+  border-radius: 20px !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+
+  opacity: 1 !important;
+  text-align: left !important;
+
+  isolation: isolate;
+
+  box-shadow:
+    0 3px 9px rgba(117,72,57,.07) !important;
+
+  transition:
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+
+/* ===== 4. Individual Pastel Backgrounds ===== */
+
+#world-fruits-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #E3F0D7
+  ) !important;
+}
+
+#world-transport-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #E0EFF9
+  ) !important;
+}
+
+#world-animals-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #FCE8D7
+  ) !important;
+}
+
+#world-colors-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #F0E5FA
+  ) !important;
+}
+
+#world-numbers-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #FFF1CB
+  ) !important;
+}
+
+#world-food-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #FBE4E9
+  ) !important;
+}
+
+#world-shapes-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #DFF2E9
+  ) !important;
+}
+
+#world-family-btn {
+  background: radial-gradient(
+    ellipse at center,
+    #FFFFFF,
+    #F9E8D8
+  ) !important;
+}
+
+
+/* ===== 5. Original Illustrations ===== */
+
+#learning-world-selection
+.world-theme-grid > button > img {
+
+  position: absolute !important;
+
+  top: 0 !important;
+  left: 0 !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  height: calc(100% - var(--hs-label-height)) !important;
+
+  margin: 0 !important;
+  padding: 3px !important;
+
+  object-fit: contain !important;
+  object-position: center center !important;
+
+  border-radius: 0 !important;
+
+  background: transparent !important;
+
+  transform: scale(1.06);
+  transform-origin: center center;
+
+  z-index: 0;
+}
+
+
+/* ===== 6. Clean Bottom Labels ===== */
+
+#learning-world-selection
+.world-theme-grid > button > div:first-of-type {
+
+  position: absolute !important;
+
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  width: 100% !important;
+  height: var(--hs-label-height) !important;
+
+  min-height: var(--hs-label-height) !important;
+
+  padding: 5px 10px !important;
+
+  background: rgba(255,253,247,.94) !important;
+
+  border-top: 1px solid rgba(137,101,65,.10);
+
+  border-radius: 0 !important;
+
+  box-sizing: border-box !important;
+
+  z-index: 2;
+}
+
+
+/* Theme titles */
+
+#learning-world-selection
+.world-theme-grid > button strong {
+
+  font-size: clamp(14px, 1.35vw, 20px) !important;
+
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+
+  white-space: nowrap;
+}
+
+
+/* Hide duplicate Chinese line */
+
+#learning-world-selection
+.world-theme-grid > button > div:nth-of-type(2) {
+
+  display: none !important;
+}
+
+
+/* Available labels */
+
+#learning-world-selection
+.world-theme-grid > button small {
+
+  position: absolute !important;
+
+  right: 8px !important;
+  bottom: 9px !important;
+
+  padding: 4px 7px !important;
+
+  border-radius: 20px !important;
+
+  background: rgba(255,255,255,.96) !important;
+
+  font-size: 11px !important;
+
+  white-space: nowrap !important;
+
+  z-index: 3;
+}
+
+/* Fruits badge stays inside its label */
+
+#world-fruits-btn > div:first-of-type > small {
+
+  position: static !important;
+  margin-left: auto;
+}
+
+
+/* ===== 7. Responsive Tablet ===== */
+
+@media (max-width: 900px) {
+
+  #learning-world-selection > .world-theme-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #learning-world-selection {
+    --hs-card-height: clamp(170px, 24vw, 210px);
+  }
+
+}
+
+
+/* ===== 8. Responsive Mobile ===== */
+
+@media (max-width: 600px) {
+
+  #learning-world-selection > #world-mywords-btn {
+    width: calc(100% - 20px) !important;
+    padding: 4px !important;
+    border-radius: 16px !important;
+  }
+
+  #world-mywords-btn .hs-mywords-banner {
+    max-height: 100px !important;
+  }
+
+  #learning-world-selection > .world-theme-grid {
+    gap: 9px !important;
+    margin-top: 12px !important;
+  }
+
+  #learning-world-selection {
+    --hs-card-height: clamp(145px, 42vw, 190px);
+    --hs-label-height: 36px;
+  }
+
+  #learning-world-selection
+  .world-theme-grid > button {
+    border-radius: 15px !important;
+  }
+
+  #learning-world-selection
+  .world-theme-grid > button strong {
+    font-size: 14px !important;
+  }
+
+}
+
+
+/* ===== 9. Accessibility ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #learning-world-selection
+  .world-theme-grid > button {
+    transition: none !important;
+  }
+
+}
+
+/* ===== End HeartSync Step 27A ===== */
 /* ===== HeartSync Learning World - One Screen ===== */
 
 @media (min-width: 900px)
