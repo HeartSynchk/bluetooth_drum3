@@ -12531,3 +12531,190 @@ and (orientation: landscape) {
 }
 
 /* ===== End HeartSync Learning World - One Screen Polish ===== */
+
+/* ===== HeartSync Learning World - Illustration Polish ===== */
+
+@media (min-width: 900px)
+and (min-height: 520px)
+and (orientation: landscape) {
+
+  /* ===== Watercolour Theme Colours ===== */
+
+  #world-fruits-btn {
+    --world-tint: #E3F0D7;
+  }
+
+  #world-transport-btn {
+    --world-tint: #E0EFF9;
+  }
+
+  #world-animals-btn {
+    --world-tint: #FCE8D7;
+  }
+
+  #world-colors-btn {
+    --world-tint: #F0E5FA;
+  }
+
+  #world-numbers-btn {
+    --world-tint: #FFF1CB;
+  }
+
+  #world-food-btn {
+    --world-tint: #FBE4E9;
+  }
+
+  #world-shapes-btn {
+    --world-tint: #DFF2E9;
+  }
+
+  #world-family-btn {
+    --world-tint: #F9E8D8;
+  }
+
+
+  /* ===== Storybook Card Background ===== */
+
+  #play #learning-world-selection
+  .world-theme-grid > button {
+
+    isolation: isolate;
+
+    background: radial-gradient(
+      ellipse at 50% 45%,
+      #FFFFFF 25%,
+      var(--world-tint, #FFF5E9) 100%
+    ) !important;
+
+    box-shadow:
+      0 3px 8px rgba(117,72,57,.06);
+
+  }
+
+
+  /* ===== Enlarge World Illustrations ===== */
+
+  #play #learning-world-selection
+  .world-theme-grid > button > img {
+
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+
+    height: calc(100% - 30px) !important;
+
+    object-fit: contain !important;
+    object-position: center center !important;
+
+    transform: scale(1.28);
+
+    transform-origin: 50% 15%;
+
+    background: transparent !important;
+
+    mix-blend-mode: multiply;
+
+    z-index: 0;
+
+  }
+
+
+  /* ===== Clear Translucent Labels ===== */
+
+  #play #learning-world-selection
+  .world-theme-grid > button > div:first-of-type {
+
+    background:
+      rgba(255,253,247,.92) !important;
+
+    z-index: 2;
+
+    border-top:
+      1px solid rgba(117,72,57,.06);
+
+  }
+
+  #play #learning-world-selection
+  .world-theme-grid > button small {
+
+    z-index: 3;
+
+  }
+
+
+  /* ===== My Words: Balanced Composition ===== */
+
+  #learning-world-selection > #world-mywords-btn {
+
+    justify-content: center !important;
+
+    gap: clamp(15px,3vw,44px);
+
+    background: linear-gradient(
+      110deg,
+      #DFEDCF,
+      #FFFBEA 46%,
+      #FFFBEA 65%,
+      #E3EFD4
+    ) !important;
+
+  }
+
+  #world-mywords-btn .hs-mywords-art {
+
+    flex: 0 1 auto;
+
+    width: auto;
+
+    height: 100%;
+
+    max-width: 44%;
+
+    aspect-ratio: 3.35;
+
+  }
+
+  #world-mywords-btn .hs-mywords-banner {
+
+    height: 132% !important;
+
+  }
+
+  #world-mywords-btn .hs-mywords-copy {
+
+    flex: 0 1 35%;
+
+    align-items: center;
+
+  }
+
+  #world-mywords-btn .hs-mywords-arrow {
+
+    position: absolute;
+
+    right: clamp(12px,2vw,30px);
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    margin: 0;
+
+  }
+
+
+  /* ===== Keep the Wooden Sign Visible ===== */
+
+  #learning-world-selection > div.world-hero {
+
+    background-position:
+      center 30% !important;
+
+  }
+
+}
+
+/* ===== End HeartSync Learning World - Illustration Polish ===== */
